@@ -18,6 +18,7 @@ import net.minecraft.world.entity.animal.TropicalFish;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.saullmc.pezntz.client.BestiarioCliente;
 import net.saullmc.pezntz.item.ModTooltips;
@@ -196,6 +197,14 @@ public class EntidadMenu {
 
     public EntidadMenu imagenItem(Item item, float x, float y, float escala) {
         return this.imagenItem(new ItemStack(item), x, y, escala);
+    }
+
+    public EntidadMenu imagenItem(Block bloque, float x, float y) {
+        return this.imagenItem(new ItemStack(bloque), x, y, 1.0F);
+    }
+
+    public EntidadMenu imagenItem(Block bloque, float x, float y, float escala) {
+        return this.imagenItem(new ItemStack(bloque), x, y, escala);
     }
 
     public EntidadMenu imagenItem(ItemStack stack, float x, float y) {

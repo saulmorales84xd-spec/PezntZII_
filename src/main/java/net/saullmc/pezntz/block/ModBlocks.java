@@ -83,6 +83,42 @@ public class ModBlocks {
     public static final RegistryObject<Block> BRICKS_10 = registerBlock("bricks_10",
             () -> new Block(BlockBehaviour.Properties.copy(Blocks.STONE)));
 
+    public static final RegistryObject<Block> BRICKS_11 = registerBlock("bricks_11",
+            () -> new Block(BlockBehaviour.Properties.copy(Blocks.STONE)));
+
+    public static final RegistryObject<Block> BRICKS_12 = registerBlock("bricks_12",
+            () -> new Block(BlockBehaviour.Properties.copy(Blocks.STONE)));
+
+    public static final RegistryObject<Block> BRICKS_13 = registerBlock("bricks_13",
+            () -> new Block(BlockBehaviour.Properties.copy(Blocks.STONE)));
+
+    public static final RegistryObject<Block> BRICKS_14 = registerBlock("bricks_14",
+            () -> new Block(BlockBehaviour.Properties.copy(Blocks.STONE)));
+
+    public static final RegistryObject<Block> BRICKS_15 = registerBlock("bricks_15",
+            () -> new Block(BlockBehaviour.Properties.copy(Blocks.STONE)));
+
+    public static final RegistryObject<Block> BRICKS_16 = registerBlock("bricks_16",
+            () -> new Block(BlockBehaviour.Properties.copy(Blocks.STONE)));
+
+    public static final RegistryObject<Block> BRICKS_17 = registerBlock("bricks_17",
+            () -> new Block(BlockBehaviour.Properties.copy(Blocks.STONE)));
+
+    public static final RegistryObject<Block> BRICKS_18 = registerBlock("bricks_18",
+            () -> new Block(BlockBehaviour.Properties.copy(Blocks.STONE)));
+
+    public static final RegistryObject<Block> BRICKS_19 = registerBlock("bricks_19",
+            () -> new Block(BlockBehaviour.Properties.copy(Blocks.STONE)));
+
+    public static final RegistryObject<Block> BRICKS_20 = registerBlock("bricks_20",
+            () -> new Block(BlockBehaviour.Properties.copy(Blocks.STONE)));
+
+    public static final RegistryObject<Block> BRICKS_21 = registerBlock("bricks_21",
+            () -> new Block(BlockBehaviour.Properties.copy(Blocks.STONE)));
+
+    public static final RegistryObject<Block> BRICKS_22 = registerBlock("bricks_22",
+            () -> new Block(BlockBehaviour.Properties.copy(Blocks.STONE)));
+
     public static final RegistryObject<Block> PLANKS_1 = registerBlock("planks_1",
             () -> new Block(BlockBehaviour.Properties.copy(Blocks.OAK_WOOD)));
 
@@ -105,6 +141,18 @@ public class ModBlocks {
             () -> new Block(BlockBehaviour.Properties.copy(Blocks.STONE)));
 
     public static final RegistryObject<Block> WALL_7 = registerBlock("wall_7",
+            () -> new Block(BlockBehaviour.Properties.copy(Blocks.STONE)));
+
+    public static final RegistryObject<Block> WALL_8 = registerBlock("wall_8",
+            () -> new Block(BlockBehaviour.Properties.copy(Blocks.STONE)));
+
+    public static final RegistryObject<Block> WALL_9 = registerBlock("wall_9",
+            () -> new Block(BlockBehaviour.Properties.copy(Blocks.STONE)));
+
+    public static final RegistryObject<Block> WALL_10 = registerBlock("wall_10",
+            () -> new Block(BlockBehaviour.Properties.copy(Blocks.STONE)));
+
+    public static final RegistryObject<Block> WALL_11 = registerBlock("wall_11",
             () -> new Block(BlockBehaviour.Properties.copy(Blocks.STONE)));
 
     public static final RegistryObject<Block> PRENSA = registerBlockConItemPropio("prensa",

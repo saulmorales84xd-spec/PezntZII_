@@ -234,11 +234,12 @@ public class MenuSeccionScreen extends Screen {
                     new ItemMenu(ModItems.CHATARRA_REFORZADA.get()).en(20, -10).escala(1.25F),
                     new ItemMenu(ModItems.AGUJA_HILO.get()).en(50, -10).escala(1.25F).imagenItem(Items.STRING, 0.7F, 0.7F).imagenItem(Items.IRON_NUGGET,5.7F,0.7F).imagenItem(Items.STRING,10.7F,0.7F).imagenItem(Items.IRON_NUGGET,0.7F,5.7F).imagenItem(Items.STRING,5.7F,5.7F).imagenItem(Items.IRON_NUGGET,10.7F,5.7F).imagenItem(Items.LEATHER,5.7F,10.7F),
                     new ItemMenu(ModItems.PEZNSINITA_BRUTE.get()).en(80, -10).escala(1.25F),
-                    new ItemMenu(ModItems.PEZNSINITA_INGOT.get()).en(110, -10).escala(1.25F),
+                    new ItemMenu(ModItems.PEZNSINITA_INGOT.get()).en(110, -10).escala(1.25F).imagenItem(ModItems.PEZNSINITA_BRUTE.get(), 5.7F, 5.7F),
                     new ItemMenu(ModItems.TITANIUM_BRUTE.get()).en(140, -10).escala(1.25F),
-                    new ItemMenu(ModItems.TITANIUM_INGOT.get()).en(170, -10).escala(1.25F),
+                    new ItemMenu(ModItems.TITANIUM_INGOT.get()).en(170, -10).escala(1.25F).imagenItem(ModItems.TITANIUM_BRUTE.get(), 5.7F, 5.7F),
                     new ItemMenu(ModItems.AZUFRE.get()).en(200, -10).escala(1.25F),
                     new ItemMenu(ModItems.BACKPACK.get()).en(230, -10).escala(1.25F).imagenItem(Items.LEATHER, 0.7F, 0.7F).imagenItem(ModItems.TELA.get(),5.7F,0.7F).imagenItem(Items.LEATHER,10.7F,0.7F).imagenItem(Items.LEATHER,0.7F,5.7F).imagenItem(ModItems.AGUJA_HILO.get(),5.7F,5.7F).imagenItem(Items.LEATHER,10.7F,5.7F).imagenItem(Items.LEATHER,0.7F,10.7F).imagenItem(Items.LEATHER,5.7F,10.7F).imagenItem(Items.LEATHER,10.7F,10.7F),
+                    new ItemMenu(ModItems.PLACA_ACERO.get()).en(260, -10).escala(1.25F).imagenItem(Items.IRON_INGOT, 5.7F, 5.7F),
                     new ItemMenu(ModItems.CANDADO.get()).en(-40, 20).escala(1.25F).imagenItem(ModItems.PLACA_ACERO.get(),5.7F, 0.7F).imagenItem(Items.IRON_NUGGET, 0.7F, 5.7F).imagenItem(Items.QUARTZ,5.7F, 5.7F).imagenItem(Items.IRON_NUGGET, 10.7F, 5.7F),
                     new ItemMenu(ModItems.LLAVE_CANDADO.get()).en(-10, 20).escala(1.25F).imagenItem(Items.IRON_INGOT, 0.7F, 5.7F).imagenItem(Items.IRON_NUGGET,5.7F,5.7F).imagenItem(Items.IRON_NUGGET,10.7F, 5.7F),
                     new ItemMenu(ModItems.LLAVE_VEHICULO.get()).en(20, 20).escala(1.25F).imagenItem(Items.GOLD_INGOT, 0.7F, 5.7F).imagenItem(Items.GOLD_NUGGET,5.7F,5.7F).imagenItem(Items.GOLD_NUGGET,10.7F, 5.7F),
@@ -333,7 +334,7 @@ public class MenuSeccionScreen extends Screen {
                                     "",
                                     "Capacidad: " + ModTooltips.NUM + "360 Balas"),
 
-                    ItemMenu.caja("9mm", ItemMenu.CAJA_DIAMANTE, 0).en(125, 320).escala(1.5F).imagenItem(ModItems.TUERCA.get(),0.7F, 0.7F).imagenItem(ModItems.RESORTE.get(),5.7F, 0.7F).imagenItem(ModItems.CLAVOS.get(),10.7F, 0.7F).imagenItem(Items.DIAMOND,0.7F, 5.7F).imagenItem(ModItems.PEZNSINITA_BRUTE.get(),5.7F, 5.7F).imagenItem(Items.DIAMOND,10.7F, 5.7F).imagenItem(Blocks.DIAMOND_BLOCK.asItem(),0.7F, 10.7F).imagenItem(Items.DIAMOND,5.7F, 10.7F).imagenItem(Blocks.DIAMOND_BLOCK.asItem(), 10.7F, 10.7F)
+                    ItemMenu.caja("9mm", ItemMenu.CAJA_DIAMANTE, 0).en(125, 320).escala(1.5F).imagenItem(ModItems.TUERCA.get(),0.7F, 0.7F).imagenItem(ModItems.RESORTE.get(),5.7F, 0.7F).imagenItem(ModItems.CLAVOS.get(),10.7F, 0.7F).imagenItem(Items.DIAMOND,0.7F, 5.7F).imagenItem(ModItems.PEZNSINITA_BRUTE.get(),5.7F, 5.7F).imagenItem(Items.DIAMOND,10.7F, 5.7F).imagenItem(ModBlocks.METEORITO.get(),0.7F, 10.7F).imagenItem(Items.DIAMOND,5.7F, 10.7F).imagenItem(ModBlocks.METEORITO.get(), 10.7F, 10.7F)
                             .nombre("Caja de Munición Grande [☆☆☆]", 0x6b8178)
                             .tooltip(ModTooltips.KEYS + "[Click Izquierdo] " + ModTooltips.GRIS + "para arrastrar la caja hasta",
                                     "tus balas " + ModTooltips.GRIS + "en el inventario.",
@@ -429,13 +430,8 @@ public class MenuSeccionScreen extends Screen {
         };
     }
 
-    /** Cuantas secciones revisa menuDe (las que no existen salen vacias y no cuestan nada). */
     private static final int SECCIONES_A_BUSCAR = 8;
 
-    /**
-     * Busca en todas las secciones el render de este item que tiene menu de crafteo.
-     * Lo usan los menus de crafteo para que sus items lleven al menu de ese item.
-     */
     @Nullable
     public static ItemMenu menuDe(ItemStack stack) {
         if (stack.isEmpty()) return null;

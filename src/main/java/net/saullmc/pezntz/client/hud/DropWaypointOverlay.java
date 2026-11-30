@@ -49,10 +49,10 @@ public class DropWaypointOverlay {
 
     public static final float ESCALA_ICONO = 0.6F;
 
-    public static final float ESCALA_TEXTO = 0.6F;
+    public static final float ESCALA_TEXTO = 0.7F;
 
     public static final float ESCALA_NOMBRE = 1.0F;
-    public static final float ESCALA_DISTANCIA = 1.0F;
+    public static final float ESCALA_DISTANCIA = 2.0F;
     public static final float ESCALA_CONTADOR = 1.0F;
 
     public static final double SEPARACION_HITBOX = 0.3D;
@@ -63,25 +63,40 @@ public class DropWaypointOverlay {
     public static final float TEXTO_OFFSET_X = 0.0F;
     public static final float TEXTO_OFFSET_Y = 0.0F;
 
-    public static final float HUECO_TRAS_MARCA = 3.0F;
-    public static final float HUECO_ENTRE_LINEAS = 1.0F;
-
-    public static final boolean TEXTO_DEBAJO = true;
+    public static final float HUECO_TRAS_MARCA = 2.0F;
+    public static final float HUECO_ENTRE_LINEAS = 1.5F;
 
     public static final boolean A_TRAVES_DE_PAREDES = true;
     public static final boolean OCULTAR_CON_F1 = true;
 
-    public static final float OPACIDAD_ICONO = 0.6F;
+    /**
+     * true = si no lo miras solo se ve el icono (transparente). Al ponerle la mira encima, o muy
+     * cerca, aparecen el nombre, la distancia y el fondo.
+     * false = el nombre y la distancia se ven siempre.
+     */
+    public static final boolean INFO_SOLO_AL_MIRAR = true;
 
-    public static final float OPACIDAD_TEXTO = 0.6F;
-
-    public static final boolean OPACO_AL_MIRARLO = true;
+    /** Opacidad del icono cuando no lo miras (0 = invisible, 1 = solido). */
+    public static final float OPACIDAD_ICONO = 0.5F;
 
     public static final float OPACIDAD_ICONO_MIRANDO = 1.0F;
 
+    /** Opacidad del texto cuando no lo miras (solo se usa con INFO_SOLO_AL_MIRAR = false). */
+    public static final float OPACIDAD_TEXTO = 0.6F;
+
     public static final float OPACIDAD_TEXTO_MIRANDO = 1.0F;
 
-    public static final float MARGEN_MIRA = 2.0F;
+    /** Que tan cerca de la mira tiene que estar el icono para mostrar la info (pixeles de la pantalla). */
+    public static final float MARGEN_MIRA = 10.0F;
+
+    /** Fondo negro transparente detras del icono, el nombre y la distancia. */
+    public static final boolean FONDO = true;
+    public static final int COLOR_FONDO = 0x000000;
+    public static final float OPACIDAD_FONDO = 0.45F;
+
+    /** Espacio entre el borde del fondo y lo de adentro. */
+    public static final float FONDO_MARGEN_X = 3.0F;
+    public static final float FONDO_MARGEN_Y = 2.5F;
 
     public static final float TRANSICION_SEGUNDOS = 0.15F;
 
@@ -102,7 +117,7 @@ public class DropWaypointOverlay {
 
     public static final int DECIMALES_DISTANCIA = 1;
 
-    public static final String SUFIJO_DISTANCIA = " m";
+    public static final String SUFIJO_DISTANCIA = "m";
 
     public static final int COLOR_NOMBRE = 0xFFFFFFFF;
     public static final int COLOR_DISTANCIA = 0xFFFFFFFF;
@@ -117,7 +132,6 @@ public class DropWaypointOverlay {
     private record Linea(String texto, int color, float escala) {
     }
 
-    /** Todo lo que hace falta para dibujar un drop, calculado antes de dibujar para poder ordenarlos. */
     private static final class Marca {
         int id;
         int numero;
@@ -129,7 +143,13 @@ public class DropWaypointOverlay {
         float altoIcono;
         float altoTexto;
         float hueco;
+        float margenY;
         float total;
+
+        float iconoIzq;
+        float iconoDer;
+        float iconoSup;
+        float iconoInf;
 
         float izq;
         float der;
@@ -156,6 +176,22 @@ public class DropWaypointOverlay {
 
         double abajo() {
             return this.centroY - this.inf * this.tamanio;
+        }
+
+        double iconoIzquierda() {
+            return this.centroX + (this.iconoIzq + this.corrimiento) * this.tamanio;
+        }
+
+        double iconoDerecha() {
+            return this.centroX + (this.iconoDer + this.corrimiento) * this.tamanio;
+        }
+
+        double iconoArriba() {
+            return this.centroY - this.iconoSup * this.tamanio;
+        }
+
+        double iconoAbajo() {
+            return this.centroY - this.iconoInf * this.tamanio;
         }
     }
 
@@ -220,7 +256,8 @@ public class DropWaypointOverlay {
 
         if (SEPARAR_SI_SE_ENCIMAN) acomodar(marcas);
 
-        Marca enfocada = laQueMiras(marcas);
+        double margenMira = MARGEN_MIRA / Math.max(1.0E-3D, m11 * altoGui / 2.0D);
+        Marca enfocada = laQueMiras(marcas, margenMira);
 
         marcas.sort((a, b) -> Double.compare(b.profundidad, a.profundidad));
         if (enfocada != null) {
@@ -229,7 +266,7 @@ public class DropWaypointOverlay {
         }
 
         for (Marca marca : marcas) {
-            float mirando = OPACO_AL_MIRARLO ? suavizar(marca.id, marca == enfocada ? 1.0F : 0.0F, pasado) : 0.0F;
+            float mirando = suavizar(marca.id, marca == enfocada ? 1.0F : 0.0F, pasado);
             dibujar(pose, buffers, fuente, camara, marca, mirando);
         }
 
@@ -296,29 +333,29 @@ public class DropWaypointOverlay {
         float anchoTexto = 0.0F;
         for (int i = 0; i < lineas.size(); i++) {
             Linea linea = lineas.get(i);
-            altoTexto += fuente.lineHeight * ESCALA_TEXTO * linea.escala();
+            float escala = ESCALA_TEXTO * linea.escala();
+            altoTexto += altoLinea(fuente, escala);
             if (i > 0) altoTexto += HUECO_ENTRE_LINEAS;
-            anchoTexto = Math.max(anchoTexto, fuente.width(linea.texto()) * ESCALA_TEXTO * linea.escala());
+            anchoTexto = Math.max(anchoTexto, fuente.width(linea.texto()) * escala);
         }
+
+        float margenX = FONDO ? FONDO_MARGEN_X : 0.0F;
+        marca.margenY = FONDO ? FONDO_MARGEN_Y : 0.0F;
 
         marca.altoTexto = altoTexto;
         marca.hueco = lineas.isEmpty() ? 0.0F : HUECO_TRAS_MARCA;
-        marca.total = marca.altoIcono + marca.hueco + altoTexto;
+        marca.total = marca.margenY + marca.altoIcono + marca.hueco + altoTexto + marca.margenY;
 
-        float iconoY = TEXTO_DEBAJO ? -marca.total : -marca.total + altoTexto + marca.hueco;
-        float textoY = TEXTO_DEBAJO ? -marca.total + marca.altoIcono + marca.hueco : -marca.total;
+        float ancho = Math.max(marca.anchoIcono, anchoTexto) + margenX * 2.0F;
+        marca.izq = -ancho / 2.0F;
+        marca.der = ancho / 2.0F;
+        marca.sup = -marca.total;
+        marca.inf = 0.0F;
 
-        marca.izq = -marca.anchoIcono / 2.0F + ICONO_OFFSET_X;
-        marca.der = marca.izq + marca.anchoIcono;
-        marca.sup = iconoY + ICONO_OFFSET_Y;
-        marca.inf = marca.sup + marca.altoIcono;
-
-        if (!lineas.isEmpty()) {
-            marca.izq = Math.min(marca.izq, -anchoTexto / 2.0F + TEXTO_OFFSET_X);
-            marca.der = Math.max(marca.der, anchoTexto / 2.0F + TEXTO_OFFSET_X);
-            marca.sup = Math.min(marca.sup, textoY + TEXTO_OFFSET_Y);
-            marca.inf = Math.max(marca.inf, textoY + TEXTO_OFFSET_Y + altoTexto);
-        }
+        marca.iconoIzq = -marca.anchoIcono / 2.0F + ICONO_OFFSET_X;
+        marca.iconoDer = marca.iconoIzq + marca.anchoIcono;
+        marca.iconoSup = -marca.total + marca.margenY + ICONO_OFFSET_Y;
+        marca.iconoInf = marca.iconoSup + marca.altoIcono;
 
         double derechaRel = -(rel.x * izquierda.x() + rel.y * izquierda.y() + rel.z * izquierda.z());
         double altoRel = rel.x * arriba.x() + rel.y * arriba.y() + rel.z * arriba.z();
@@ -330,7 +367,6 @@ public class DropWaypointOverlay {
         return marca;
     }
 
-    /** Si dos o mas drops se tapan en la pantalla, los pone en fila (ordenados por numero) sin encimarse. */
     private static void acomodar(List<Marca> marcas) {
         if (marcas.size() < 2) return;
 
@@ -402,20 +438,24 @@ public class DropWaypointOverlay {
         grupo[raiz(grupo, a)] = raiz(grupo, b);
     }
 
-    /** El drop que tiene la mira encima; si hay varios, el que tenga el centro mas cerca de la mira. */
     @Nullable
-    private static Marca laQueMiras(List<Marca> marcas) {
+    private static Marca laQueMiras(List<Marca> marcas, double margen) {
         Marca mejor = null;
         double mejorDistancia = Double.MAX_VALUE;
 
         for (Marca m : marcas) {
-            double margen = MARGEN_MIRA * m.tamanio;
+            boolean abierta = !INFO_SOLO_AL_MIRAR || ENFOQUE.getOrDefault(m.id, 0.0F) > 0.5F;
 
-            if (m.izquierda() - margen > 0.0D || m.derecha() + margen < 0.0D) continue;
-            if (m.abajo() - margen > 0.0D || m.arriba() + margen < 0.0D) continue;
+            double izq = abierta ? m.izquierda() : m.iconoIzquierda();
+            double der = abierta ? m.derecha() : m.iconoDerecha();
+            double arr = abierta ? m.arriba() : m.iconoArriba();
+            double aba = abierta ? m.abajo() : m.iconoAbajo();
 
-            double cx = (m.izquierda() + m.derecha()) / 2.0D;
-            double cy = (m.arriba() + m.abajo()) / 2.0D;
+            if (izq - margen > 0.0D || der + margen < 0.0D) continue;
+            if (aba - margen > 0.0D || arr + margen < 0.0D) continue;
+
+            double cx = (m.iconoIzquierda() + m.iconoDerecha()) / 2.0D;
+            double cy = (m.iconoArriba() + m.iconoAbajo()) / 2.0D;
             double distancia = cx * cx + cy * cy;
 
             if (distancia < mejorDistancia) {
@@ -430,8 +470,13 @@ public class DropWaypointOverlay {
     private static void dibujar(PoseStack pose, MultiBufferSource buffers, Font fuente, Camera camara,
                                 Marca marca, float mirando) {
 
+        float info = INFO_SOLO_AL_MIRAR ? mirando : 1.0F;
+
         float alfaIcono = OPACIDAD_ICONO + (OPACIDAD_ICONO_MIRANDO - OPACIDAD_ICONO) * mirando;
-        float alfaTexto = OPACIDAD_TEXTO + (OPACIDAD_TEXTO_MIRANDO - OPACIDAD_TEXTO) * mirando;
+        float alfaTexto = INFO_SOLO_AL_MIRAR
+                ? OPACIDAD_TEXTO_MIRANDO * mirando
+                : OPACIDAD_TEXTO + (OPACIDAD_TEXTO_MIRANDO - OPACIDAD_TEXTO) * mirando;
+        float alfaFondo = FONDO ? OPACIDAD_FONDO * info : 0.0F;
 
         pose.pushPose();
         pose.translate(marca.dibujo.x, marca.dibujo.y, marca.dibujo.z);
@@ -439,19 +484,44 @@ public class DropWaypointOverlay {
         pose.scale(-marca.pixel, -marca.pixel, marca.pixel);
         pose.translate(marca.corrimiento, 0.0F, 0.0F);
 
-        float y = -marca.total;
+        if (alfaFondo > 0.004F) fondo(pose, buffers, marca, alfaFondo);
 
-        if (TEXTO_DEBAJO) {
-            icono(pose, buffers, marca.anchoIcono, marca.altoIcono, y, alfaIcono);
+        float y = -marca.total + marca.margenY;
+        icono(pose, buffers, marca.anchoIcono, marca.altoIcono, y, alfaIcono);
+
+        if (alfaTexto >= 0.1F) {
             y += marca.altoIcono + marca.hueco;
             textos(pose, buffers, fuente, marca.lineas, y, alfaTexto);
-        } else {
-            textos(pose, buffers, fuente, marca.lineas, y, alfaTexto);
-            y += marca.altoTexto + marca.hueco;
-            icono(pose, buffers, marca.anchoIcono, marca.altoIcono, y, alfaIcono);
         }
 
         pose.popPose();
+    }
+
+    private static void fondo(PoseStack pose, MultiBufferSource buffers, Marca marca, float opacidad) {
+        RenderType tipo = A_TRAVES_DE_PAREDES ? RenderType.textBackgroundSeeThrough() : RenderType.textBackground();
+        VertexConsumer vc = buffers.getBuffer(tipo);
+
+        Matrix4f m = pose.last().pose();
+
+        int r = (COLOR_FONDO >> 16) & 0xFF;
+        int g = (COLOR_FONDO >> 8) & 0xFF;
+        int b = COLOR_FONDO & 0xFF;
+        int a = Math.max(0, Math.min(255, Math.round(opacidad * 255.0F)));
+
+        float x0 = marca.izq;
+        float x1 = marca.der;
+        float y0 = marca.sup;
+        float y1 = marca.inf;
+        float z = 0.01F;
+
+        vc.vertex(m, x0, y0, z).color(r, g, b, a).uv2(LUZ_TOTAL).endVertex();
+        vc.vertex(m, x0, y1, z).color(r, g, b, a).uv2(LUZ_TOTAL).endVertex();
+        vc.vertex(m, x1, y1, z).color(r, g, b, a).uv2(LUZ_TOTAL).endVertex();
+        vc.vertex(m, x1, y0, z).color(r, g, b, a).uv2(LUZ_TOTAL).endVertex();
+    }
+
+    private static float altoLinea(Font fuente, float escala) {
+        return (fuente.lineHeight - 1) * escala;
     }
 
     private static double ajusteDeTamanio(double profundidad) {
@@ -518,7 +588,7 @@ public class DropWaypointOverlay {
 
             pose.popPose();
 
-            y += fuente.lineHeight * escala + HUECO_ENTRE_LINEAS;
+            y += altoLinea(fuente, escala) + HUECO_ENTRE_LINEAS;
         }
     }
 

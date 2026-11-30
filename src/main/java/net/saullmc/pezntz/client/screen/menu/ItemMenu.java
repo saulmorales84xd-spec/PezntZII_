@@ -11,6 +11,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.saullmc.pezntz.item.ModTooltips;
 
@@ -129,6 +130,10 @@ public class ItemMenu {
         this(new ItemStack(item));
     }
 
+    public ItemMenu(Block bloque) {
+        this(new ItemStack(bloque));
+    }
+
     public ItemMenu(ItemStack stack) {
         this.stack = stack;
         this.img.itemsEscala(ITEMS_IMAGEN_ESCALA);
@@ -181,6 +186,14 @@ public class ItemMenu {
 
     public ItemMenu imagenItem(Item item, float x, float y, float escala) {
         return this.imagenItem(new ItemStack(item), x, y, escala);
+    }
+
+    public ItemMenu imagenItem(Block bloque, float x, float y) {
+        return this.imagenItem(new ItemStack(bloque), x, y, 1.0F);
+    }
+
+    public ItemMenu imagenItem(Block bloque, float x, float y, float escala) {
+        return this.imagenItem(new ItemStack(bloque), x, y, escala);
     }
 
     public ItemMenu imagenItem(ItemStack stack, float x, float y) {
@@ -333,13 +346,11 @@ public class ItemMenu {
         return this;
     }
 
-    /** Los items de este menu ya no llevan al menu de su propia receta. */
     public ItemMenu menuSinEnlaces() {
         this.menu.sinEnlaces();
         return this;
     }
 
-    /** Este menu usa el fondo de horno (menu_horno.png) aunque su item no este en MenuCrafteo.ITEMS_HORNO. */
     public ItemMenu menuHorno() {
         this.menu.horno();
         return this;

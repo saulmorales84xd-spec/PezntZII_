@@ -172,6 +172,18 @@ public class ModCreativeModTabs {
                         pOutput.accept(ModBlocks.BRICKS_8.get());
                         pOutput.accept(ModBlocks.BRICKS_9.get());
                         pOutput.accept(ModBlocks.BRICKS_10.get());
+                        pOutput.accept(ModBlocks.BRICKS_11.get());
+                        pOutput.accept(ModBlocks.BRICKS_12.get());
+                        pOutput.accept(ModBlocks.BRICKS_13.get());
+                        pOutput.accept(ModBlocks.BRICKS_14.get());
+                        pOutput.accept(ModBlocks.BRICKS_15.get());
+                        pOutput.accept(ModBlocks.BRICKS_16.get());
+                        pOutput.accept(ModBlocks.BRICKS_17.get());
+                        pOutput.accept(ModBlocks.BRICKS_18.get());
+                        pOutput.accept(ModBlocks.BRICKS_19.get());
+                        pOutput.accept(ModBlocks.BRICKS_20.get());
+                        pOutput.accept(ModBlocks.BRICKS_21.get());
+                        pOutput.accept(ModBlocks.BRICKS_22.get());
                         pOutput.accept(ModBlocks.PLANKS_1.get());
                         pOutput.accept(ModBlocks.WALL_1.get());
                         pOutput.accept(ModBlocks.WALL_2.get());
@@ -180,6 +192,11 @@ public class ModCreativeModTabs {
                         pOutput.accept(ModBlocks.WALL_5.get());
                         pOutput.accept(ModBlocks.WALL_6.get());
                         pOutput.accept(ModBlocks.WALL_7.get());
+                        pOutput.accept(ModBlocks.WALL_8.get());
+                        pOutput.accept(ModBlocks.WALL_9.get());
+                        pOutput.accept(ModBlocks.WALL_10.get());
+                        pOutput.accept(ModBlocks.WALL_11.get());
+
 
                     })
                     .build());

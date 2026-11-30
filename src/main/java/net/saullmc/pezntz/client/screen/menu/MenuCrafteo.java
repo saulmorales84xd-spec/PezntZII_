@@ -102,7 +102,7 @@ public class MenuCrafteo {
     public static final float HORNO_MATERIAL_TAMANIO = 8.0F;
 
     /** Donde va el resultado (el item del boton) en menu_horno.png: del lado derecho. */
-    public static final float HORNO_RESULTADO_X = 34.0F;
+    public static final float HORNO_RESULTADO_X = 32.0F;
     public static final float HORNO_RESULTADO_Y = 20.0F;
     public static final float HORNO_RESULTADO_TAMANIO = 8.0F;
 

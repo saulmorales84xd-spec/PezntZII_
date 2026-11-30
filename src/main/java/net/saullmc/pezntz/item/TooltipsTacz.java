@@ -41,7 +41,6 @@ public class TooltipsTacz {
 
     public static final boolean QUITAR_DIBUJO_TACZ = false;
 
-    /** true = todas las balas de TACZ llevan las lineas de balas(...) en su tooltip, sin cambiarles el nombre. */
     public static final boolean TOOLTIP_BALAS = true;
 
     private static final ResourceLocation ID_CAJA = new ResourceLocation("tacz", "ammo_box");
@@ -73,16 +72,11 @@ public class TooltipsTacz {
         BALAS.put(id, new Texto(nombre, color, lineas));
     }
 
-    /** Lineas que salen debajo del nombre en todas las balas que no tengan las suyas (el nombre no cambia). */
     public static void balas(String... lineas) {
         lineasBalas = lineas;
         lineasBalasListas = null;
     }
 
-    /**
-     * Tooltip propio de una bala (sin cambiarle el nombre). Esa bala ya no usa las lineas de balas(...).
-     * Ejemplo: lineasBala("9mm", GRIS + "Bala ligera.", "Armas: " + ITEMS + "Glock 17");
-     */
     public static void lineasBala(String calibre, String... lineas) {
         String id = calibre.contains(":") ? calibre : "tacz:" + calibre;
         LINEAS_POR_BALA.put(id, lineas);
@@ -146,44 +140,40 @@ public class TooltipsTacz {
                 ROJO_OSCURO + "Importante: " + GRIS + "Solamente sirven para",
                 "armas de su mismo calibre.");
 
-        // Cada bala con su propio tooltip. Para cambiar uno, edita sus lineas; para que una bala
-        // vuelva a usar el tooltip general de arriba, borra su lineasBala(...).
 
         lineasBala("9mm",
                 GRIS + "Bala ligera de pistola y subfusil.",
                 "Poco retroceso y fácil de encontrar.",
                 "",
-                "Armas: " + ITEMS + "Glock 17" + GRIS + ", " + ITEMS + "MP5A5" + GRIS + ", " + ITEMS + "UZI");
+                "Armas: " + ITEMS + "Glock 17" + GRIS + ", " + ITEMS + "MP5A5" + GRIS + ", " + ITEMS + "M1911" + GRIS + ",",
+                ITEMS + "UMP45");
 
         lineasBala("45acp",
-                GRIS + "Bala gruesa de pistola y subfusil.",
+                GRIS + "Bala gruesa de subfusil y revólver.",
                 "Pega más fuerte que la de " + NUM + "9mm" + GRIS + ".",
                 "",
-                "Armas: " + ITEMS + "M1911" + GRIS + ", " + ITEMS + "UMP45");
+                "Armas: " + ITEMS + "UZI" + GRIS + ", " + ITEMS + "P90" + GRIS + ",",
+                ITEMS + "Revólver .22 Modelo 943");
 
         lineasBala("22wmr",
                 GRIS + "Bala pequeña de revólver.",
-                "Hace poco daño pero casi no patea.",
-                "",
-                "Arma: " + ITEMS + "Revólver .22 Modelo 943");
+                "Hace poco daño pero casi no patea.");
 
         lineasBala("357mag",
                 GRIS + "Bala Magnum de pistola.",
-                "Buen daño a corta distancia.",
-                "",
-                "Arma: " + ITEMS + "Desert Eagle .357 Dorada");
+                "Buen daño a corta distancia.");
 
         lineasBala("50ae",
-                GRIS + "Bala enorme de pistola.",
+                GRIS + "Bala enorme de pistola y revólver.",
                 "Mucho daño y mucho retroceso.",
                 "",
-                "Arma: " + ITEMS + "Desert Eagle .50");
+                "Armas: " + ITEMS + "Desert Eagle .50" + GRIS + ",",
+                ITEMS + "Desert Eagle .357 Dorada" + GRIS + ",",
+                ITEMS + "Taurus Raging Hunter");
 
         lineasBala("500mag",
                 GRIS + "De las balas de revólver más potentes.",
-                "Cada disparo cuenta.",
-                "",
-                "Arma: " + ITEMS + "Taurus Raging Hunter");
+                "Cada disparo cuenta.");
 
         lineasBala("12g",
                 GRIS + "Cartucho de escopeta.",
@@ -194,9 +184,7 @@ public class TooltipsTacz {
 
         lineasBala("57x28",
                 GRIS + "Bala pequeña y muy rápida.",
-                "Buena para atravesar armaduras.",
-                "",
-                "Arma: " + ITEMS + "P90");
+                "Buena para atravesar armaduras.");
 
         lineasBala("556x45",
                 GRIS + "Bala de rifle de asalto.",
@@ -204,31 +192,25 @@ public class TooltipsTacz {
                 "",
                 "Armas: " + ITEMS + "M16A1" + GRIS + ", " + ITEMS + "SCAR-L" + GRIS + ", " + ITEMS + "M4A1" + GRIS + ",",
                 ITEMS + "AUG" + GRIS + ", " + ITEMS + "M249" + GRIS + ", " + ITEMS + "HK-416A5" + GRIS + ",",
-                ITEMS + "SPR-15 HB" + GRIS + ", " + ITEMS + "G36K");
+                ITEMS + "AKM");
 
         lineasBala("762x39",
                 GRIS + "Bala pesada de rifle de asalto.",
-                "Más daño que la " + NUM + "5.56" + GRIS + ", pero patea más.",
-                "",
-                "Arma: " + ITEMS + "AKM");
+                "Más daño que la " + NUM + "5.56" + GRIS + ", pero patea más.");
 
         lineasBala("792x57",
                 GRIS + "Bala de rifle de cerrojo.",
-                "Potente y precisa.",
-                "",
-                "Arma: " + ITEMS + "Kar98k");
+                "Potente y precisa.");
 
         lineasBala("338",
                 GRIS + "Bala de francotirador.",
-                "Hecha para disparos muy lejanos.",
-                "",
-                "Arma: " + ITEMS + "AWM");
+                "Hecha para disparos muy lejanos.");
 
         lineasBala("50bmg",
-                GRIS + "Bala de rifle antimaterial.",
+                GRIS + "Bala de francotirador y antimaterial.",
                 "La más destructiva de todas.",
                 "",
-                "Arma: " + ITEMS + "M95");
+                "Armas: " + ITEMS + "M95" + GRIS + ", " + ITEMS + "AWM" + GRIS + ", " + ITEMS + "Kar98k");
 
         lineasBala("rpg_rocket",
                 GRIS + "Cohete explosivo.",

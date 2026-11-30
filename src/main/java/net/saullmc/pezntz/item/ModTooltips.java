@@ -9,11 +9,16 @@ import net.minecraft.network.chat.Style;
 import net.minecraft.network.chat.TextColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.saullmc.pezntz.PezntZMod;
+import net.saullmc.pezntz.block.ModBlocks;
+import net.saullmc.pezntz.block.custom.Prensa;
+import net.saullmc.pezntz.block.entity.ContenedorLootEntity;
+import net.saullmc.pezntz.block.entity.DropEntity;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -69,6 +74,16 @@ public class ModTooltips {
         COLORES_NOMBRE.put(item, rgb);
     }
 
+    public static void colorNombre(Block bloque, int rgb) {
+        Item item = bloque.asItem();
+        if (item != Items.AIR) colorNombre(item, rgb);
+    }
+
+    public static void registrar(Block bloque, String... lineas) {
+        Item item = bloque.asItem();
+        if (item != Items.AIR) registrar(item, lineas);
+    }
+
     public static void registrar(Item item, String... lineas) {
         List<List<Segmento>> escrito = new ArrayList<>();
 
@@ -80,6 +95,16 @@ public class ModTooltips {
 
         ESCRITO.put(item, escrito);
         LISTO.remove(item);
+    }
+
+    private static String[] contenedor(String verbo, String extra) {
+        List<String> lineas = new ArrayList<>();
+        lineas.add("Presiona " + KEYS + "[Click Derecho] " + GRIS + "para " + verbo);
+        lineas.add("y buscar recursos.");
+        if (extra != null) lineas.add(extra);
+        lineas.add("");
+        lineas.add("Se vuelve a llenar cada " + NUM + ContenedorLootEntity.MINUTOS_REGENERACION + " minutos" + GRIS + ".");
+        return lineas.toArray(new String[0]);
     }
 
     private static String limpiar(String texto) {
@@ -184,7 +209,7 @@ public class ModTooltips {
 
         registrar(ModItems.KIT_VEHICULOS.get(),
                 "Presiona " + KEYS + "Click Derecho " + GRIS + "sobre un " + BR + MOBS + "vehÍculo "+ GRIS + "para repararlo." + BR + BR +
-                "Este lo repará 1000 puntos de vida");
+                        "Este lo repará 1000 puntos de vida");
 
         registrar(ModItems.BATERIAS.get(),
                 "Coloca este objeto junto a una " + BR + ITEMS + "linterna " + GRIS + "para recargarla. ", "Esta la recargará un " + NUM + "20 %.");
@@ -491,6 +516,23 @@ public class ModTooltips {
         registrar(ModItems.INFO_PIERNAS.get(),
                 "Si recibes daño de Fuego, Lava, Caída, del Arrastrador", "o Explosiones, tendrás diferentes efectos según", "cúantos puntos de vida tengas en cada parte del", "cuerpo."
                         + BR + BR + PART +"ᗢ Efectos que puedes recibir si te hacen daño en las" + BR + PART + "piernas." + BR + BR + PART + "➤ Lentitud.");
+
+
+        registrar(ModBlocks.PRENSA.get(),
+                "Presiona " + KEYS + "[Click Derecho] " + GRIS + "con " + ITEMS + "Chatarra " + GRIS + "en",
+                "la mano para meterla en la prensa.",
+                "Cuando tenga " + NUM + Prensa.MAX_CHATARRA + " piezas" + GRIS + ", presiona",
+                KEYS + "[Click Derecho] " + NUM + Prensa.CLICKS_NECESARIOS + " veces " + GRIS + "para prensarla",
+                "y conseguir " + ITEMS + "Chatarra Reforzada" + GRIS + ".");
+
+        registrar(ModBlocks.METEORITO.get(),
+                "Roca que cayó del espacio.");
+
+        registrar(ModBlocks.METEORITO_PEZNSINITA.get(),
+                "Roca que cayó del espacio con",
+                PEZ + "Peznsinita " + GRIS + "en su interior.");
+
+        colorNombre(ModBlocks.METEORITO_PEZNSINITA.get(), 0xff7625);
 
         colorNombre(ModItems.BACKPACK.get(), 0xffff55);
         colorNombre(ModItems.PEZNSINITA_BRUTE.get(), 0xff7625);

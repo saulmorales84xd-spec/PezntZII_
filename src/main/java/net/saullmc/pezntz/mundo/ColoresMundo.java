@@ -16,33 +16,20 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegisterEvent;
 import net.saullmc.pezntz.PezntZMod;
 
-/**
- * Cambia los colores de todos los biomas que diga el archivo
- * data/pezntz/forge/biome_modifier/colores_mundo.json (por defecto todo el overworld).
- * Los cambios se ven al entrar al mundo (no con F3+T).
- */
 public record ColoresMundo(HolderSet<Biome> biomas) implements BiomeModifier {
 
-    /** Cielo del Pale Garden (#B9B9B9). Con lluvia el juego lo oscurece solo a #818181. */
     public static final boolean CAMBIAR_CIELO = true;
     public static final int COLOR_CIELO = 0xB9B9B9;
 
-    /** Niebla del horizonte del Pale Garden (#817770). Si no se cambia, abajo el cielo se ve azul. */
     public static final boolean CAMBIAR_NIEBLA = true;
     public static final int COLOR_NIEBLA = 0x817770;
 
-    /**
-     * Todo el pasto de un solo color, sin manchas: el verde mas oscuro del pantano (#4C763C).
-     * El otro verde del pantano (el oliva) es #6A7039.
-     */
     public static final boolean CAMBIAR_PASTO = true;
-    public static final int COLOR_PASTO = 0x4C763C;
+    public static final int COLOR_PASTO = 0xBFB755;
 
-    /** Hojas y enredaderas como en el pantano (#6A7039). */
     public static final boolean FOLLAJE_DE_PANTANO = false;
     public static final int COLOR_FOLLAJE = 0x6A7039;
 
-    /** Agua del pantano (#617B64) y su color por dentro (#232317). */
     public static final boolean AGUA_DE_PANTANO = true;
     public static final int COLOR_AGUA = 0x617B64;
     public static final int COLOR_AGUA_NIEBLA = 0x232317;

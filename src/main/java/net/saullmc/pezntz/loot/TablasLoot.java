@@ -95,8 +95,7 @@ public class TablasLoot {
     public static final String[] ARMAS = {
             "glock_17", "taurus943", "taurus500", "deagle_golden", "m95", "ai_awp", "kar98",
             "db_short", "m870", "spas_12", "hk_mp5a5", "uzi", "p90", "m16a1", "scar_l", "ak47",
-            "m4a1", "aug", "m249", "deagle", "m1911", "m1014", "ump45", "hk416d", "spr15hb",
-            "g36k"
+            "m4a1", "aug", "m249", "deagle", "m1911", "m1014", "ump45", "hk416d"
     };
 
     public static final boolean RPG = true;

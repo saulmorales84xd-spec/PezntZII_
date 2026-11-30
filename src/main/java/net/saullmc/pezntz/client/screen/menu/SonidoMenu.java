@@ -16,10 +16,6 @@ import net.saullmc.pezntz.PezntZMod;
 
 import java.util.Set;
 
-/**
- * Mientras el menu de la G esta abierto, todos los botones suenan como la hoja de un libro.
- * Cambia el sonido al momento de sonar, asi que sirve para todos los botones del menu (los de ahora y los que agregues).
- */
 @Mod.EventBusSubscriber(modid = PezntZMod.MOD_ID, value = Dist.CLIENT)
 public class SonidoMenu {
 
@@ -27,11 +23,9 @@ public class SonidoMenu {
 
     public static final String SONIDO = "minecraft:item.book.page_turn";
 
-    /** Los botones del juego suenan a 0.25; la hoja de libro se oye mas bajito, por eso va un poco mas alto. */
     public static final float VOLUMEN = 0.6F;
     public static final float TONO = 1.0F;
 
-    /** Sonidos que no se cambian (el de abrir el menu con la G). */
     private static final Set<String> SIN_CAMBIAR = Set.of(
             "minecraft:ui.toast.in",
             "minecraft:ui.toast.out",
