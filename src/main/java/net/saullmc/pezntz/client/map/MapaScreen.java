@@ -6,6 +6,7 @@ import com.mojang.blaze3d.vertex.BufferUploader;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.Tesselator;
 import com.mojang.blaze3d.vertex.VertexFormat;
+import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
@@ -83,6 +84,18 @@ public class MapaScreen extends Screen {
 
     public static final float ICONO_MINIMO = 6.0F;
     public static final float ICONO_MAXIMO = 64.0F;
+
+    public static final boolean MOSTRAR_JUGADOR = true;
+
+    public static final int COLOR_FLECHA = 0xFFFF0000;
+
+    public static final float TAMANIO_FLECHA = 9.0F;
+
+    public static final float ANCHO_FLECHA = 0.8F;
+
+    public static final boolean CONTORNO_FLECHA = false;
+    public static final int COLOR_CONTORNO_FLECHA = 0xFF000000;
+    public static final float GROSOR_CONTORNO_FLECHA = 1.0F;
 
     private static String vistaId = null;
     private static double vistaX;
@@ -220,6 +233,8 @@ public class MapaScreen extends Screen {
         if (MOSTRAR_TEXTURAS && this.zoom >= ZOOM_TEXTURAS) dibujarTexturas(g, d);
 
         String encima = dibujarMarcadores(g, d, mouseX, mouseY, partialTick);
+
+        if (MOSTRAR_JUGADOR) dibujarJugador(g, d, partialTick);
 
         g.disableScissor();
 
@@ -384,6 +399,65 @@ public class MapaScreen extends Screen {
         }
 
         return encima;
+    }
+
+    private void dibujarJugador(GuiGraphics g, DatosMapa d, float partialTick) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player == null || mc.level == null) return;
+        if (!mc.level.dimension().location().toString().equals(d.dimension)) return;
+
+        Vec3 pos = mc.player.getPosition(partialTick);
+        float x = pantallaX(pos.x);
+        float y = pantallaY(pos.z);
+        if (!visible(x, y, TAMANIO_FLECHA)) return;
+
+        float angulo = mc.player.getViewYRot(partialTick) + 180.0F;
+
+        g.pose().pushPose();
+        g.pose().translate(x, y, 300.0F);
+        g.pose().mulPose(Axis.ZP.rotationDegrees(angulo));
+
+        if (CONTORNO_FLECHA) flecha(g, TAMANIO_FLECHA + GROSOR_CONTORNO_FLECHA * 2.0F, COLOR_CONTORNO_FLECHA);
+        flecha(g, TAMANIO_FLECHA, COLOR_FLECHA);
+
+        g.pose().popPose();
+    }
+
+    private static void flecha(GuiGraphics g, float largo, int color) {
+        float mitad = largo / 2.0F;
+        float ancho = largo * ANCHO_FLECHA / 2.0F;
+
+        float puntaY = -mitad;
+        float coladaY = mitad * 0.8F;
+        float muescaY = mitad * 0.3F;
+
+        int a = (color >>> 24) & 0xFF;
+        int r = (color >> 16) & 0xFF;
+        int v = (color >> 8) & 0xFF;
+        int b = color & 0xFF;
+
+        RenderSystem.setShader(GameRenderer::getPositionColorShader);
+        RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+        RenderSystem.enableBlend();
+        RenderSystem.defaultBlendFunc();
+        RenderSystem.disableCull();
+
+        Matrix4f m = g.pose().last().pose();
+        BufferBuilder bb = Tesselator.getInstance().getBuilder();
+        bb.begin(VertexFormat.Mode.TRIANGLES, DefaultVertexFormat.POSITION_COLOR);
+
+        bb.vertex(m, 0.0F, puntaY, 0.0F).color(r, v, b, a).endVertex();
+        bb.vertex(m, -ancho, coladaY, 0.0F).color(r, v, b, a).endVertex();
+        bb.vertex(m, 0.0F, muescaY, 0.0F).color(r, v, b, a).endVertex();
+
+        bb.vertex(m, 0.0F, puntaY, 0.0F).color(r, v, b, a).endVertex();
+        bb.vertex(m, 0.0F, muescaY, 0.0F).color(r, v, b, a).endVertex();
+        bb.vertex(m, ancho, coladaY, 0.0F).color(r, v, b, a).endVertex();
+
+        BufferUploader.drawWithShader(bb.end());
+
+        RenderSystem.enableCull();
+        RenderSystem.disableBlend();
     }
 
     private static float tamanio(float factor) {

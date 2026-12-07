@@ -25,7 +25,7 @@ public record ColoresMundo(HolderSet<Biome> biomas) implements BiomeModifier {
     public static final int COLOR_NIEBLA = 0x817770;
 
     public static final boolean CAMBIAR_PASTO = true;
-    public static final int COLOR_PASTO = 0xBFB755;
+    public static final int COLOR_PASTO = 0x878254;
 
     public static final boolean FOLLAJE_DE_PANTANO = false;
     public static final int COLOR_FOLLAJE = 0x6A7039;

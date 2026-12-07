@@ -361,6 +361,9 @@ public class ModItems {
     public static final RegistryObject<Item> INFO_PIERNAS = ITEMS.register("info_piernas",
             () -> new Item(new Item.Properties()));
 
+    public static final RegistryObject<Item> PEZNTZ = ITEMS.register("pezntz",
+            () -> new Item(new Item.Properties()));
+
     public static void register (IEventBus eventBus) {
         ITEMS.register(eventBus);
     }

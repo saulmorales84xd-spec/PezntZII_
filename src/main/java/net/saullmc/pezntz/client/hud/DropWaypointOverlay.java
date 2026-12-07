@@ -37,22 +37,28 @@ public class DropWaypointOverlay {
     public static final int TEXTURA_ANCHO = 16;
     public static final int TEXTURA_ALTO = 16;
 
-    public static final boolean TAMANIO_FIJO_EN_EL_MUNDO = true;
+    public static final boolean TAMANIO_FIJO_EN_EL_MUNDO = false;
+
+    public static final float TAMANIO_EN_PANTALLA = 1.0F;
+
+    public static final double DISTANCIA_TAMANIO_COMPLETO = 2.0D;
+
+    public static final float TAMANIO_LEJOS = 0.5F;
 
     public static final float BLOQUES_POR_PIXEL = 1.0F / 16.0F;
 
-    public static final boolean NO_ACHICAR_DE_LEJOS = true;
+    public static final boolean NO_ACHICAR_DE_LEJOS = false;
 
     public static final boolean NO_CRECER_DE_CERCA = false;
 
     public static final double DISTANCIA_TAMANIO_NORMAL = 12.0D;
 
-    public static final float ESCALA_ICONO = 0.6F;
+    public static final float ESCALA_ICONO = 1F;
 
     public static final float ESCALA_TEXTO = 0.7F;
 
     public static final float ESCALA_NOMBRE = 1.0F;
-    public static final float ESCALA_DISTANCIA = 2.0F;
+    public static final float ESCALA_DISTANCIA = 2F;
     public static final float ESCALA_CONTADOR = 1.0F;
 
     public static final double SEPARACION_HITBOX = 0.3D;
@@ -69,33 +75,24 @@ public class DropWaypointOverlay {
     public static final boolean A_TRAVES_DE_PAREDES = true;
     public static final boolean OCULTAR_CON_F1 = true;
 
-    /**
-     * true = si no lo miras solo se ve el icono (transparente). Al ponerle la mira encima, o muy
-     * cerca, aparecen el nombre, la distancia y el fondo.
-     * false = el nombre y la distancia se ven siempre.
-     */
     public static final boolean INFO_SOLO_AL_MIRAR = true;
 
-    /** Opacidad del icono cuando no lo miras (0 = invisible, 1 = solido). */
     public static final float OPACIDAD_ICONO = 0.5F;
-
     public static final float OPACIDAD_ICONO_MIRANDO = 1.0F;
 
-    /** Opacidad del texto cuando no lo miras (solo se usa con INFO_SOLO_AL_MIRAR = false). */
     public static final float OPACIDAD_TEXTO = 0.6F;
 
     public static final float OPACIDAD_TEXTO_MIRANDO = 1.0F;
 
-    /** Que tan cerca de la mira tiene que estar el icono para mostrar la info (pixeles de la pantalla). */
     public static final float MARGEN_MIRA = 10.0F;
 
-    /** Fondo negro transparente detras del icono, el nombre y la distancia. */
     public static final boolean FONDO = true;
     public static final int COLOR_FONDO = 0x000000;
     public static final float OPACIDAD_FONDO = 0.45F;
 
-    /** Espacio entre el borde del fondo y lo de adentro. */
-    public static final float FONDO_MARGEN_X = 3.0F;
+    public static final float FONDO_MARGEN_X = 0.7F;
+
+    public static final boolean FONDO_PEGADO = true;
     public static final float FONDO_MARGEN_Y = 2.5F;
 
     public static final float TRANSICION_SEGUNDOS = 0.15F;
@@ -304,7 +301,7 @@ public class DropWaypointOverlay {
 
         marca.pixel = TAMANIO_FIJO_EN_EL_MUNDO
                 ? (float) (BLOQUES_POR_PIXEL * factor * ajusteDeTamanio(profundidad))
-                : (float) (2.0D * profundidad * factor / (m11 * altoGui));
+                : (float) (2.0D * profundidad * factor * TAMANIO_EN_PANTALLA * tamanioPorDistancia(distancia) / (m11 * altoGui));
         if (marca.pixel <= 0.0F) return null;
 
         List<Linea> lineas = new ArrayList<>();
@@ -484,7 +481,7 @@ public class DropWaypointOverlay {
         pose.scale(-marca.pixel, -marca.pixel, marca.pixel);
         pose.translate(marca.corrimiento, 0.0F, 0.0F);
 
-        if (alfaFondo > 0.004F) fondo(pose, buffers, marca, alfaFondo);
+        if (alfaFondo > 0.004F) fondo(pose, buffers, fuente, marca, alfaFondo);
 
         float y = -marca.total + marca.margenY;
         icono(pose, buffers, marca.anchoIcono, marca.altoIcono, y, alfaIcono);
@@ -497,7 +494,7 @@ public class DropWaypointOverlay {
         pose.popPose();
     }
 
-    private static void fondo(PoseStack pose, MultiBufferSource buffers, Marca marca, float opacidad) {
+    private static void fondo(PoseStack pose, MultiBufferSource buffers, Font fuente, Marca marca, float opacidad) {
         RenderType tipo = A_TRAVES_DE_PAREDES ? RenderType.textBackgroundSeeThrough() : RenderType.textBackground();
         VertexConsumer vc = buffers.getBuffer(tipo);
 
@@ -508,10 +505,48 @@ public class DropWaypointOverlay {
         int b = COLOR_FONDO & 0xFF;
         int a = Math.max(0, Math.min(255, Math.round(opacidad * 255.0F)));
 
-        float x0 = marca.izq;
-        float x1 = marca.der;
-        float y0 = marca.sup;
-        float y1 = marca.inf;
+        if (!FONDO_PEGADO) {
+            cuadro(vc, m, marca.izq, marca.sup, marca.der, marca.inf, r, g, b, a);
+            return;
+        }
+
+        int filas = 1 + marca.lineas.size();
+        float arriba = marca.sup;
+        float contenido = marca.sup + marca.margenY;
+
+        for (int i = 0; i < filas; i++) {
+            float izq;
+            float der;
+            float alto;
+            float hueco;
+
+            if (i == 0) {
+                izq = -marca.anchoIcono / 2.0F + ICONO_OFFSET_X;
+                der = izq + marca.anchoIcono;
+                alto = marca.altoIcono;
+                hueco = marca.hueco;
+            } else {
+                Linea linea = marca.lineas.get(i - 1);
+                float escala = ESCALA_TEXTO * linea.escala();
+                float ancho = fuente.width(linea.texto()) * escala;
+                izq = -ancho / 2.0F + TEXTO_OFFSET_X;
+                der = izq + ancho - escala;
+                alto = altoLinea(fuente, escala);
+                hueco = HUECO_ENTRE_LINEAS;
+            }
+
+            boolean ultima = i == filas - 1;
+            float abajo = ultima ? contenido + alto + marca.margenY : contenido + alto + hueco / 2.0F;
+
+            cuadro(vc, m, izq - FONDO_MARGEN_X, arriba, der + FONDO_MARGEN_X, abajo, r, g, b, a);
+
+            arriba = abajo;
+            contenido += alto + hueco;
+        }
+    }
+
+    private static void cuadro(VertexConsumer vc, Matrix4f m, float x0, float y0, float x1, float y1,
+                               int r, int g, int b, int a) {
         float z = 0.01F;
 
         vc.vertex(m, x0, y0, z).color(r, g, b, a).uv2(LUZ_TOTAL).endVertex();
@@ -522,6 +557,12 @@ public class DropWaypointOverlay {
 
     private static float altoLinea(Font fuente, float escala) {
         return (fuente.lineHeight - 1) * escala;
+    }
+
+    private static double tamanioPorDistancia(double distancia) {
+        if (DISTANCIA_TAMANIO_COMPLETO <= 0.0D || distancia <= DISTANCIA_TAMANIO_COMPLETO) return 1.0D;
+
+        return Math.max(TAMANIO_LEJOS, DISTANCIA_TAMANIO_COMPLETO / distancia);
     }
 
     private static double ajusteDeTamanio(double profundidad) {

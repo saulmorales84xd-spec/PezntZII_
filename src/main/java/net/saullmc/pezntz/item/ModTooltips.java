@@ -517,6 +517,8 @@ public class ModTooltips {
                 "Si recibes daño de Fuego, Lava, Caída, del Arrastrador", "o Explosiones, tendrás diferentes efectos según", "cúantos puntos de vida tengas en cada parte del", "cuerpo."
                         + BR + BR + PART +"ᗢ Efectos que puedes recibir si te hacen daño en las" + BR + PART + "piernas." + BR + BR + PART + "➤ Lentitud.");
 
+        registrar(ModItems.PEZNTZ.get(),
+                "");
 
         registrar(ModBlocks.PRENSA.get(),
                 "Presiona " + KEYS + "[Click Derecho] " + GRIS + "con " + ITEMS + "Chatarra " + GRIS + "en",

@@ -99,8 +99,8 @@ public class MenuSeccionScreen extends Screen {
         return switch (seccion) {
 
             case 0 -> List.of(
-                    new EntidadMenu(EntityType.TROPICAL_FISH).en(90, -70).tamanio(50).variante(EntidadMenu.PEZ_PAYASO).giro(220, 0F)
-                            .titulo("Pez payaso"));
+
+            );
 
             case 2 -> List.of(
 
@@ -212,16 +212,16 @@ public class MenuSeccionScreen extends Screen {
                     new ItemMenu(ModItems.INFO_REGLAS.get()).en(40, -40).escala(1.35F),
                     new ItemMenu(ModItems.INFO_SERVER.get()).en(140, -37).escala(1F),
                     new ItemMenu(ModItems.MARCADOR_MINAS_AZUFRE.get()).en(40, 0).escala(1.25F),
-                    new ItemMenu(ModItems.MARCADOR_DROP.get()).en(90, 0).escala(1.25F).imagenItem(ModItems.CHATARRA.get(), 0, 0),
+                    new ItemMenu(ModItems.MARCADOR_DROP.get()).en(90, 0).escala(1.25F),
                     new ItemMenu(ModItems.MARCADOR_MINAS_TITANIO.get()).en(140, 0).escala(1.25F),
-                    new ItemMenu(ModItems.INFO_CABEZA.get()).en(90, 40).escala(1.25F),
-                    new ItemMenu(ModItems.INFO_CUERPO.get()).en(90, 70).escala(1.25F),
-                    new ItemMenu(ModItems.INFO_BRAZOS.get()).en(110, 70).escala(1.25F),
-                    new ItemMenu(ModItems.INFO_BRAZOS.get()).en(70, 70).escala(1.25F),
-                    new ItemMenu(ModItems.INFO_VIDA.get()).en(40, 70).escala(1.35F),
-                    new ItemMenu(ModItems.INFO_SUPERVIVENCIA.get()).en(140, 70).escala(1.3F),
-                    new ItemMenu(ModItems.INFO_PIERNAS.get()).en(91, 100).escala(1.25F));
-
+                    new ItemMenu(ModItems.INFO_CABEZA.get()).en(90, 40).escala(1.35F),
+                    new ItemMenu(ModItems.INFO_CUERPO.get()).en(90, 70).escala(1.35F),
+                    new ItemMenu(ModItems.INFO_BRAZOS.get()).en(105, 70).escala(1.35F),
+                    new ItemMenu(ModItems.INFO_BRAZOS.get()).en(75, 70).escala(1.35F),
+                    new ItemMenu(ModItems.INFO_VIDA.get()).en(40, 67).escala(1.35F),
+                    new ItemMenu(Items.TORCH).en(140, 67).escala(1.35F).nombre("Iluminacion"),
+                    new ItemMenu(ModItems.INFO_PIERNAS.get()).en(91, 100).escala(1.35F),
+                    new ItemMenu(ModItems.PEZNTZ.get()).en(90, -40).escala(1.25F));
 
             case 1 -> List.of(
 
@@ -229,6 +229,7 @@ public class MenuSeccionScreen extends Screen {
                     new ItemMenu(ModItems.FISHY.get()).en(90, -60).escala(1.5F),
                     new ItemMenu(ModItems.DOCUMENTOS_PEZNT.get()).en(120, -60).escala(1.5F),
 
+                    new ItemMenu(Items.GUNPOWDER).en(-70, -10).escala(1.25F).imagenItem(ModItems.CARBON_NITRIDO.get(), 0.7F,5.7F).imagenItem(ModItems.AZUFRE.get(), 5.7F,5.7F),
                     new ItemMenu(ModItems.TELA.get()).en(-40, -10).escala(1.25F),
                     new ItemMenu(ModItems.CHATARRA.get()).en(-10, -10).escala(1.25F),
                     new ItemMenu(ModItems.CHATARRA_REFORZADA.get()).en(20, -10).escala(1.25F),
@@ -249,7 +250,7 @@ public class MenuSeccionScreen extends Screen {
                     new ItemMenu(ModItems.LANTERN.get()).en(140, 20).escala(1.25F).imagenItem(ModItems.CHATARRA.get(),5.7F, 0.7F).imagenItem(Items.IRON_INGOT, 0.7F, 5.7F).imagenItem(ModItems.BATERIAS.get(),5.7F, 5.7F).imagenItem(Items.IRON_INGOT,10.7F, 5.7F).imagenItem(Items.IRON_INGOT,5.7F, 10.7F),
                     new ItemMenu(ModItems.ABRELATAS.get()).en(170, 20).escala(1.25F).imagenItem(ModItems.CHATARRA.get(),10.7F, 0.7F).imagenItem(Items.IRON_INGOT,5.7F, 5.7F).imagenItem(Items.IRON_INGOT, 0.7F, 10.7F),
                     new ItemMenu(ModItems.BIDON_GASOLINA.get()).en(200, 20).escala(1.25F).imagenItem(ModItems.BOTELLA_ALCOHOL.get(),0.7F, 0.7F).imagenItem(Items.IRON_INGOT,5.7F, 0.7F).imagenItem(ModItems.BOTELLA_ALCOHOL.get(), 10.7F, 0.7F).imagenItem(Items.LEATHER, 0.7F, 5.7F).imagenItem(ModItems.CINTA.get(), 5.7F, 5.7F).imagenItem(Items.LEATHER, 10.7F, 5.7F).imagenItem(Items.LEATHER, 0.7F, 10.7F).imagenItem(Items.LEATHER, 5.7F, 10.7F).imagenItem(Items.LEATHER, 10.7F, 10.7F),
-                    new ItemMenu(ModItems.KIT_VEHICULOS.get()).en(230, 20).escala(1.25F).imagenItem(ModItems.CHATARRA_REFORZADA.get(), 0.7F, 0.7F).imagenItem(ModItems.CHATARRA_REFORZADA.get(), 10.7F, 0.7F).imagenItem(ModItems.TUERCA.get(), 0.7F, 5.7F).imagenItem(ModItems.CHATARRA_REFORZADA.get(), 5.7F, 5.7F).imagenItem(ModItems.RESORTE.get(), 10.7F, 5.7F).imagenItem(Items.IRON_INGOT, 0.7F, 10.7F).imagenItem(Items.GOLD_INGOT, 5.7F, 10.7F).imagenItem(Items.IRON_INGOT, 10.7F, 10.7F),
+                    new ItemMenu(ModItems.KIT_VEHICULOS.get()).en(230, 20).escala(1.25F).imagenItem(ModItems.CHATARRA_REFORZADA.get(), 0.7F, 0.7F).imagenItem(ModItems.CHATARRA_REFORZADA.get(), 10.7F, 0.7F).imagenItem(ModItems.TUERCA.get(), 0.7F, 5.7F).imagenItem(ModItems.CHATARRA_ELECTRONICA.get(), 5.7F, 5.7F).imagenItem(ModItems.RESORTE.get(), 10.7F, 5.7F).imagenItem(Items.IRON_INGOT, 0.7F, 10.7F).imagenItem(Items.GOLD_INGOT, 5.7F, 10.7F).imagenItem(Items.IRON_INGOT, 10.7F, 10.7F),
 
                     new ItemMenu(Item.byBlock(ModBlocks.PRENSA.get())).en(-40, 60).escala(1.25F).imagenItem(ModItems.TUERCA.get(),0.7F, 0.7F).imagenItem(ModItems.RESORTE.get(),5.7F, 0.7F).imagenItem(ModItems.CLAVOS.get(),10.7F, 0.7F).imagenItem(Items.IRON_INGOT,0.7F, 5.7F).imagenItem(Items.COPPER_INGOT,5.7F, 5.7F).imagenItem(Items.IRON_INGOT,10.7F, 5.7F).imagenItem(Blocks.COPPER_BLOCK.asItem(),0.7F, 10.7F).imagenItem(Items.IRON_INGOT,5.7F, 10.7F).imagenItem(Blocks.COPPER_BLOCK.asItem(),10.7F, 10.7F),
                     new ItemMenu(Item.byBlock(ModBlocks.BARRIL_1.get())).en(-10, 60).escala(1.25F),
@@ -261,32 +262,32 @@ public class MenuSeccionScreen extends Screen {
                     new ItemMenu(Item.byBlock(ModBlocks.STONE_TITANIUM.get())).en(170, 60).escala(1.25F),
                     new ItemMenu(Item.byBlock(ModBlocks.METEORITO_PEZNSINITA.get())).en(200, 60).escala(1.25F),
 
-                    new ItemMenu(ModItems.ADRENALINA.get()).en(35, 100).escala(1.25F).imagenItem(ModItems.PEZNSINITA_INGOT.get(),0.7F, 5.7F).imagenItem(ModItems.JERINGA_VACIA.get(),5.7F, 5.7F).imagenItem(ModItems.FRUTO_ESTIMULANTE.get(),10.7F, 5.7F).imagenItem(ModItems.BATERIAS.get(),5.7F, 10.7F),
-                    new ItemMenu(ModItems.MORFINA.get()).en(65, 100).escala(1.25F).imagenItem(ModItems.VENDAS.get(),0.7F, 5.7F).imagenItem(ModItems.JERINGA_VACIA.get(),5.7F, 5.7F).imagenItem(ModItems.FRUTO_ESTIMULANTE.get(),10.7F, 5.7F).imagenItem(ModItems.BOTELLA_ALCOHOL.get(),5.7F, 10.7F),
-                    new ItemMenu(ModItems.COAGULANTE.get()).en(95, 100).escala(1.25F).imagenItem(Items.BONE_MEAL,0.7F, 5.7F).imagenItem(ModItems.JERINGA_VACIA.get(),5.7F, 5.7F).imagenItem(ModItems.ESPORAS.get(),10.7F, 5.7F).imagenItem(ModItems.GLANDULA_APESTOSA.get(),5.7F, 10.7F),
-                    new ItemMenu(ModItems.QUELANTE.get()).en(125, 100).escala(1.25F).imagenItem(ModItems.AZUFRE.get(),0.7F, 5.7F).imagenItem(ModItems.JERINGA_VACIA.get(),5.7F, 5.7F).imagenItem(ModItems.AZUFRE.get(),10.7F, 5.7F).imagenItem(ModItems.TITANIUM_INGOT.get(),5.7F, 10.7F),
-                    new ItemMenu(ModItems.CURA.get()).en(155, 100).escala(1.25F),
+                    new ItemMenu(ModItems.ADRENALINA.get()).en(30, 100).escala(1.25F).imagenItem(ModItems.PEZNSINITA_INGOT.get(),0.7F, 5.7F).imagenItem(ModItems.JERINGA_VACIA.get(),5.7F, 5.7F).imagenItem(ModItems.FRUTO_ESTIMULANTE.get(),10.7F, 5.7F).imagenItem(ModItems.BATERIAS.get(),5.7F, 10.7F),
+                    new ItemMenu(ModItems.MORFINA.get()).en(60, 100).escala(1.25F).imagenItem(ModItems.VENDAS.get(),0.7F, 5.7F).imagenItem(ModItems.JERINGA_VACIA.get(),5.7F, 5.7F).imagenItem(ModItems.FRUTO_ESTIMULANTE.get(),10.7F, 5.7F).imagenItem(ModItems.BOTELLA_ALCOHOL.get(),5.7F, 10.7F),
+                    new ItemMenu(ModItems.COAGULANTE.get()).en(90, 100).escala(1.25F).imagenItem(Items.BONE_MEAL,0.7F, 5.7F).imagenItem(ModItems.JERINGA_VACIA.get(),5.7F, 5.7F).imagenItem(ModItems.ESPORAS.get(),10.7F, 5.7F).imagenItem(ModItems.GLANDULA_APESTOSA.get(),5.7F, 10.7F),
+                    new ItemMenu(ModItems.QUELANTE.get()).en(120, 100).escala(1.25F).imagenItem(ModItems.AZUFRE.get(),0.7F, 5.7F).imagenItem(ModItems.JERINGA_VACIA.get(),5.7F, 5.7F).imagenItem(ModItems.AZUFRE.get(),10.7F, 5.7F).imagenItem(ModItems.TITANIUM_INGOT.get(),5.7F, 10.7F),
+                    new ItemMenu(ModItems.CURA.get()).en(150, 100).escala(1.25F),
 
-                    new ItemMenu(ModItems.HELMET_TRAJE_BIOSEGURIDAD.get()).en(35, 140).escala(1.25F).imagenItem(Items.COPPER_INGOT,0.7F, 0.7F).imagenItem(Items.COPPER_INGOT,5.7F, 0.7F).imagenItem(Items.COPPER_INGOT,10.7F, 0.7F).imagenItem(ModItems.TELA.get(),0.7F, 5.7F).imagenItem(ModItems.TELA.get(),10.7F, 5.7F).imagenItem(ModItems.AGUJA_HILO.get(),5.7F, 5.7F),
-                    new ItemMenu(ModItems.CHESTPLATE_TRAJE_BIOSEGURIDAD.get()).en(35, 160).escala(1.25F).imagenItem(Items.LEATHER,0.7F, 0.7F).imagenItem(Items.LEATHER,10.7F, 0.7F).imagenItem(Items.LEATHER,0.7F, 5.7F).imagenItem(ModItems.AGUJA_HILO.get(),5.7F, 5.7F).imagenItem(Items.LEATHER,10.7F, 5.7F).imagenItem(Items.GOLD_INGOT,0.7F, 10.7F).imagenItem(Items.GOLD_INGOT,5.7F, 10.7F).imagenItem(Items.GOLD_INGOT,10.7F, 10.7F),
-                    new ItemMenu(ModItems.LEGGINS_TRAJE_BIOSEGURIDAD.get()).en(35, 180).escala(1.25F).imagenItem(Items.LEATHER,0.7F, 0.7F).imagenItem(Items.LEATHER,5.7F, 0.7F).imagenItem(Items.LEATHER,10.7F, 0.7F).imagenItem(Items.LEATHER,0.7F, 5.7F).imagenItem(ModItems.AGUJA_HILO.get(),5.7F, 5.7F).imagenItem(Items.LEATHER,10.7F, 5.7F).imagenItem(Items.GOLD_INGOT,0.7F, 10.7F).imagenItem(Items.GOLD_INGOT,10.7F, 10.7F),
-                    new ItemMenu(ModItems.BOOTS_TRAJE_BIOSEGURIDAD.get()).en(35, 200).escala(1.25F).imagenItem(Items.COPPER_INGOT,0.7F, 0.7F).imagenItem(Items.COPPER_INGOT,10.7F, 0.7F).imagenItem(ModItems.TELA.get(),0.7F, 5.7F).imagenItem(ModItems.AGUJA_HILO.get(),5.7F, 5.7F).imagenItem(ModItems.TELA.get(),10.7F, 5.7F),
-                    new ItemMenu(ModItems.HELMET_ARMADURA_TACTICA.get()).en(65, 140).escala(1.25F).imagenItem(Items.IRON_INGOT,0.7F, 0.7F).imagenItem(Items.IRON_INGOT,5.7F, 0.7F).imagenItem(Items.IRON_INGOT,10.7F, 0.7F).imagenItem(ModItems.TELA.get(),0.7F, 5.7F).imagenItem(ModItems.AGUJA_HILO.get(),5.7F, 5.7F).imagenItem(ModItems.TELA.get(),10.7F, 5.7F),
-                    new ItemMenu(ModItems.CHESTPLATE_ARMADURA_TACTICA.get()).en(65, 160).escala(1.25F).imagenItem(Items.IRON_INGOT,0.7F, 0.7F).imagenItem(ModItems.AGUJA_HILO.get(),5.7F, 5.7F).imagenItem(Items.IRON_INGOT,10.7F, 0.7F).imagenItem(ModItems.TELA.get(),0.7F, 5.7F).imagenItem(Items.IRON_INGOT,10.7F, 10.7F).imagenItem(Items.IRON_INGOT,0.7F, 10.7F).imagenItem(Items.IRON_INGOT,5.7F, 10.7F).imagenItem(ModItems.TELA.get(),10.7F, 5.7F),
-                    new ItemMenu(ModItems.LEGGINS_ARMADURA_TACTICA.get()).en(65, 180).escala(1.25F).imagenItem(Items.IRON_INGOT,0.7F, 0.7F).imagenItem(Items.IRON_INGOT,5.7F, 0.7F).imagenItem(Items.IRON_INGOT,10.7F, 0.7F).imagenItem(Items.IRON_INGOT,0.7F, 5.7F).imagenItem(ModItems.AGUJA_HILO.get(),5.7F, 5.7F).imagenItem(Items.IRON_INGOT,10.7F, 5.7F).imagenItem(ModItems.TELA.get(),0.7F, 10.7F).imagenItem(ModItems.TELA.get(),10.7F, 10.7F),
-                    new ItemMenu(ModItems.BOOTS_ARMADURA_TACTICA.get()).en(65, 200).escala(1.25F).imagenItem(Items.IRON_INGOT,0.7F, 0.7F).imagenItem(Items.IRON_INGOT,10.7F, 0.7F).imagenItem(ModItems.TELA.get(),0.7F, 5.7F).imagenItem(ModItems.AGUJA_HILO.get(),5.7F, 5.7F).imagenItem(ModItems.TELA.get(),10.7F, 5.7F),
-                    new ItemMenu(ModItems.HELMET_ARMADURA_CHATARRA_REFORZADA.get()).en(95, 140).escala(1.25F).imagenItem(Items.DIAMOND,0.7F, 0.7F).imagenItem(ModItems.CHATARRA_REFORZADA.get(),5.7F, 0.7F).imagenItem(Items.DIAMOND,10.7F, 0.7F).imagenItem(ModItems.CHATARRA_REFORZADA.get(),0.7F, 5.7F).imagenItem(ModItems.HELMET_ARMADURA_TACTICA.get(),5.7F, 5.7F).imagenItem(ModItems.CHATARRA_REFORZADA.get(),10.7F, 5.7F),
-                    new ItemMenu(ModItems.CHESTPLATE_ARMADURA_CHATARRA_REFORZADA.get()).en(95, 160).escala(1.25F).imagenItem(ModItems.CHATARRA_REFORZADA.get(),0.7F, 0.7F).imagenItem(ModItems.CHESTPLATE_ARMADURA_TACTICA.get(),5.7F, 0.7F).imagenItem(ModItems.CHATARRA_REFORZADA.get(),10.7F, 0.7F).imagenItem(Items.DIAMOND,0.7F, 5.7F).imagenItem(ModItems.CHATARRA_REFORZADA.get(),5.7F, 5.7F).imagenItem(Items.DIAMOND,10.7F, 5.7F).imagenItem(ModItems.CHATARRA_REFORZADA.get(),0.7F, 10.7F).imagenItem(Items.DIAMOND,5.7F, 10.7F).imagenItem(ModItems.CHATARRA_REFORZADA.get(),10.7F, 10.7F),
-                    new ItemMenu(ModItems.LEGGINS_ARMADURA_CHATARRA_REFORZADA.get()).en(95, 180).escala(1.25F).imagenItem(ModItems.CHATARRA_REFORZADA.get(),0.7F, 0.7F).imagenItem(ModItems.CHATARRA_REFORZADA.get(),5.7F, 0.7F).imagenItem(ModItems.CHATARRA_REFORZADA.get(),10.7F, 0.7F).imagenItem(ModItems.CHATARRA_REFORZADA.get(),0.7F, 5.7F).imagenItem(ModItems.LEGGINS_ARMADURA_TACTICA.get(),5.7F, 5.7F).imagenItem(ModItems.CHATARRA_REFORZADA.get(),10.7F, 5.7F).imagenItem(Items.DIAMOND,0.7F, 10.7F).imagenItem(Items.DIAMOND,10.7F, 10.7F),
-                    new ItemMenu(ModItems.BOOTS_ARMADURA_CHATARRA_REFORZADA.get()).en(95, 200).escala(1.25F).imagenItem(ModItems.CHATARRA_REFORZADA.get(),0.7F, 0.7F).imagenItem(ModItems.CHATARRA_REFORZADA.get(),10.7F, 0.7F).imagenItem(Items.DIAMOND,0.7F, 5.7F).imagenItem(ModItems.BOOTS_ARMADURA_TACTICA.get(),5.7F, 5.7F).imagenItem(Items.DIAMOND,10.7F, 5.7F),
-                    new ItemMenu(ModItems.HELMET_ARMADURA_CONTENCION.get()).en(125, 140).escala(1.25F).imagenItem(ModItems.TITANIUM_INGOT.get(),0.7F, 0.7F).imagenItem(ModItems.PEZNSINITA_BRUTE.get(),5.7F, 0.7F).imagenItem(ModItems.TITANIUM_INGOT.get(),10.7F, 0.7F).imagenItem(ModItems.TITANIUM_INGOT.get(),0.7F, 5.7F).imagenItem(ModItems.HELMET_ARMADURA_CHATARRA_REFORZADA.get(),5.7F, 5.7F).imagenItem(ModItems.TITANIUM_INGOT.get(),10.7F, 5.7F),
-                    new ItemMenu(ModItems.CHESTPLATE_ARMADURA_CONTENCION.get()).en(125, 160).escala(1.25F).imagenItem(ModItems.TITANIUM_INGOT.get(),0.7F, 0.7F).imagenItem(ModItems.PEZNSINITA_BRUTE.get(),5.7F, 0.7F).imagenItem(ModItems.TITANIUM_INGOT.get(),10.7F, 0.7F).imagenItem(ModItems.TITANIUM_INGOT.get(),0.7F, 5.7F).imagenItem(ModItems.CHESTPLATE_ARMADURA_CHATARRA_REFORZADA.get(),5.7F, 5.7F).imagenItem(ModItems.TITANIUM_INGOT.get(),10.7F, 5.7F).imagenItem(ModItems.TITANIUM_INGOT.get(),0.7F, 10.7F).imagenItem(ModItems.TITANIUM_INGOT.get(),5.7F, 10.7F).imagenItem(ModItems.TITANIUM_INGOT.get(),10.7F, 10.7F),
-                    new ItemMenu(ModItems.LEGGINS_ARMADURA_CONTENCION.get()).en(125, 180).escala(1.25F).imagenItem(ModItems.TITANIUM_INGOT.get(),0.7F, 0.7F).imagenItem(ModItems.PEZNSINITA_BRUTE.get(),5.7F, 0.7F).imagenItem(ModItems.TITANIUM_INGOT.get(),10.7F, 0.7F).imagenItem(ModItems.TITANIUM_INGOT.get(),0.7F, 5.7F).imagenItem(ModItems.LEGGINS_ARMADURA_CHATARRA_REFORZADA.get(),5.7F, 5.7F).imagenItem(ModItems.TITANIUM_INGOT.get(),10.7F, 5.7F).imagenItem(ModItems.TITANIUM_INGOT.get(),0.7F, 10.7F).imagenItem(ModItems.TITANIUM_INGOT.get(),10.7F, 10.7F),
-                    new ItemMenu(ModItems.BOOTS_ARMADURA_CONTENCION.get()).en(125, 200).escala(1.25F).imagenItem(ModItems.TITANIUM_INGOT.get(),0.7F, 0.7F).imagenItem(ModItems.PEZNSINITA_BRUTE.get(),5.7F, 0.7F).imagenItem(ModItems.TITANIUM_INGOT.get(),10.7F, 0.7F).imagenItem(ModItems.TITANIUM_INGOT.get(),0.7F, 5.7F).imagenItem(ModItems.BOOTS_ARMADURA_CHATARRA_REFORZADA.get(),5.7F, 5.7F).imagenItem(ModItems.TITANIUM_INGOT.get(),10.7F, 5.7F),
-                    new ItemMenu(ModItems.HELMET_ARMADURA_BLINDADA.get()).en(155, 140).escala(1.25F).imagenItem(ModItems.PEZNSINITA_INGOT.get(),0.7F, 0.7F).imagenItem(ModItems.PEZNSINITA_INGOT.get(),5.7F, 0.7F).imagenItem(ModItems.PEZNSINITA_INGOT.get(),10.7F, 0.7F).imagenItem(ModItems.PEZNSINITA_INGOT.get(),0.7F, 5.7F).imagenItem(ModItems.HELMET_ARMADURA_CONTENCION.get(),5.7F, 5.7F).imagenItem(ModItems.PEZNSINITA_INGOT.get(),10.7F, 5.7F),
-                    new ItemMenu(ModItems.CHESTPLATE_ARMADURA_BLINDADA.get()).en(155, 160).escala(1.25F).imagenItem(ModItems.PEZNSINITA_INGOT.get(),0.7F, 0.7F).imagenItem(ModItems.CHESTPLATE_ARMADURA_CONTENCION.get(),5.7F, 0.7F).imagenItem(ModItems.PEZNSINITA_INGOT.get(),10.7F, 0.7F).imagenItem(ModItems.PEZNSINITA_INGOT.get(),0.7F, 5.7F).imagenItem(ModItems.PEZNSINITA_INGOT.get(),5.7F, 5.7F).imagenItem(ModItems.PEZNSINITA_INGOT.get(),10.7F, 5.7F).imagenItem(ModItems.PEZNSINITA_INGOT.get(),0.7F, 10.7F).imagenItem(ModItems.PEZNSINITA_INGOT.get(),5.7F, 10.7F).imagenItem(ModItems.PEZNSINITA_INGOT.get(),10.7F, 10.7F),
-                    new ItemMenu(ModItems.LEGGINS_ARMADURA_BLINDADA.get()).en(155, 180).escala(1.25F).imagenItem(ModItems.PEZNSINITA_INGOT.get(),0.7F, 0.7F).imagenItem(ModItems.PEZNSINITA_INGOT.get(),5.7F, 0.7F).imagenItem(ModItems.PEZNSINITA_INGOT.get(),10.7F, 0.7F).imagenItem(ModItems.PEZNSINITA_INGOT.get(),0.7F, 5.7F).imagenItem(ModItems.LEGGINS_ARMADURA_CONTENCION.get(),5.7F, 5.7F).imagenItem(ModItems.PEZNSINITA_INGOT.get(),10.7F, 5.7F).imagenItem(ModItems.PEZNSINITA_INGOT.get(),0.7F, 10.7F).imagenItem(ModItems.PEZNSINITA_INGOT.get(),10.7F, 10.7F),
-                    new ItemMenu(ModItems.BOOTS_ARMADURA_BLINDADA.get()).en(155, 200).escala(1.25F).imagenItem(ModItems.PEZNSINITA_INGOT.get(),0.7F, 0.7F).imagenItem(ModItems.PEZNSINITA_INGOT.get(),10.7F, 0.7F).imagenItem(ModItems.PEZNSINITA_INGOT.get(),0.7F, 5.7F).imagenItem(ModItems.BOOTS_ARMADURA_CONTENCION.get(),5.7F, 5.7F).imagenItem(ModItems.PEZNSINITA_INGOT.get(),10.7F, 5.7F),
+                    new ItemMenu(ModItems.HELMET_TRAJE_BIOSEGURIDAD.get()).en(30, 140).escala(1.25F).imagenItem(Items.COPPER_INGOT,0.7F, 0.7F).imagenItem(Items.COPPER_INGOT,5.7F, 0.7F).imagenItem(Items.COPPER_INGOT,10.7F, 0.7F).imagenItem(ModItems.TELA.get(),0.7F, 5.7F).imagenItem(ModItems.TELA.get(),10.7F, 5.7F).imagenItem(ModItems.AGUJA_HILO.get(),5.7F, 5.7F),
+                    new ItemMenu(ModItems.CHESTPLATE_TRAJE_BIOSEGURIDAD.get()).en(30, 160).escala(1.25F).imagenItem(Items.LEATHER,0.7F, 0.7F).imagenItem(Items.LEATHER,10.7F, 0.7F).imagenItem(Items.LEATHER,0.7F, 5.7F).imagenItem(ModItems.AGUJA_HILO.get(),5.7F, 5.7F).imagenItem(Items.LEATHER,10.7F, 5.7F).imagenItem(Items.GOLD_INGOT,0.7F, 10.7F).imagenItem(Items.GOLD_INGOT,5.7F, 10.7F).imagenItem(Items.GOLD_INGOT,10.7F, 10.7F),
+                    new ItemMenu(ModItems.LEGGINS_TRAJE_BIOSEGURIDAD.get()).en(30, 180).escala(1.25F).imagenItem(Items.LEATHER,0.7F, 0.7F).imagenItem(Items.LEATHER,5.7F, 0.7F).imagenItem(Items.LEATHER,10.7F, 0.7F).imagenItem(Items.LEATHER,0.7F, 5.7F).imagenItem(ModItems.AGUJA_HILO.get(),5.7F, 5.7F).imagenItem(Items.LEATHER,10.7F, 5.7F).imagenItem(Items.GOLD_INGOT,0.7F, 10.7F).imagenItem(Items.GOLD_INGOT,10.7F, 10.7F),
+                    new ItemMenu(ModItems.BOOTS_TRAJE_BIOSEGURIDAD.get()).en(30, 200).escala(1.25F).imagenItem(Items.COPPER_INGOT,0.7F, 0.7F).imagenItem(Items.COPPER_INGOT,10.7F, 0.7F).imagenItem(ModItems.TELA.get(),0.7F, 5.7F).imagenItem(ModItems.AGUJA_HILO.get(),5.7F, 5.7F).imagenItem(ModItems.TELA.get(),10.7F, 5.7F),
+                    new ItemMenu(ModItems.HELMET_ARMADURA_TACTICA.get()).en(60, 140).escala(1.25F).imagenItem(Items.IRON_INGOT,0.7F, 0.7F).imagenItem(Items.IRON_INGOT,5.7F, 0.7F).imagenItem(Items.IRON_INGOT,10.7F, 0.7F).imagenItem(ModItems.TELA.get(),0.7F, 5.7F).imagenItem(ModItems.AGUJA_HILO.get(),5.7F, 5.7F).imagenItem(ModItems.TELA.get(),10.7F, 5.7F),
+                    new ItemMenu(ModItems.CHESTPLATE_ARMADURA_TACTICA.get()).en(60, 160).escala(1.25F).imagenItem(Items.IRON_INGOT,0.7F, 0.7F).imagenItem(ModItems.AGUJA_HILO.get(),5.7F, 5.7F).imagenItem(Items.IRON_INGOT,10.7F, 0.7F).imagenItem(ModItems.TELA.get(),0.7F, 5.7F).imagenItem(Items.IRON_INGOT,10.7F, 10.7F).imagenItem(Items.IRON_INGOT,0.7F, 10.7F).imagenItem(Items.IRON_INGOT,5.7F, 10.7F).imagenItem(ModItems.TELA.get(),10.7F, 5.7F),
+                    new ItemMenu(ModItems.LEGGINS_ARMADURA_TACTICA.get()).en(60, 180).escala(1.25F).imagenItem(Items.IRON_INGOT,0.7F, 0.7F).imagenItem(Items.IRON_INGOT,5.7F, 0.7F).imagenItem(Items.IRON_INGOT,10.7F, 0.7F).imagenItem(Items.IRON_INGOT,0.7F, 5.7F).imagenItem(ModItems.AGUJA_HILO.get(),5.7F, 5.7F).imagenItem(Items.IRON_INGOT,10.7F, 5.7F).imagenItem(ModItems.TELA.get(),0.7F, 10.7F).imagenItem(ModItems.TELA.get(),10.7F, 10.7F),
+                    new ItemMenu(ModItems.BOOTS_ARMADURA_TACTICA.get()).en(60, 200).escala(1.25F).imagenItem(Items.IRON_INGOT,0.7F, 0.7F).imagenItem(Items.IRON_INGOT,10.7F, 0.7F).imagenItem(ModItems.TELA.get(),0.7F, 5.7F).imagenItem(ModItems.AGUJA_HILO.get(),5.7F, 5.7F).imagenItem(ModItems.TELA.get(),10.7F, 5.7F),
+                    new ItemMenu(ModItems.HELMET_ARMADURA_CHATARRA_REFORZADA.get()).en(90, 140).escala(1.25F).imagenItem(Items.DIAMOND,0.7F, 0.7F).imagenItem(ModItems.CHATARRA_REFORZADA.get(),5.7F, 0.7F).imagenItem(Items.DIAMOND,10.7F, 0.7F).imagenItem(ModItems.CHATARRA_REFORZADA.get(),0.7F, 5.7F).imagenItem(ModItems.HELMET_ARMADURA_TACTICA.get(),5.7F, 5.7F).imagenItem(ModItems.CHATARRA_REFORZADA.get(),10.7F, 5.7F),
+                    new ItemMenu(ModItems.CHESTPLATE_ARMADURA_CHATARRA_REFORZADA.get()).en(90, 160).escala(1.25F).imagenItem(ModItems.CHATARRA_REFORZADA.get(),0.7F, 0.7F).imagenItem(ModItems.CHESTPLATE_ARMADURA_TACTICA.get(),5.7F, 0.7F).imagenItem(ModItems.CHATARRA_REFORZADA.get(),10.7F, 0.7F).imagenItem(Items.DIAMOND,0.7F, 5.7F).imagenItem(ModItems.CHATARRA_REFORZADA.get(),5.7F, 5.7F).imagenItem(Items.DIAMOND,10.7F, 5.7F).imagenItem(ModItems.CHATARRA_REFORZADA.get(),0.7F, 10.7F).imagenItem(Items.DIAMOND,5.7F, 10.7F).imagenItem(ModItems.CHATARRA_REFORZADA.get(),10.7F, 10.7F),
+                    new ItemMenu(ModItems.LEGGINS_ARMADURA_CHATARRA_REFORZADA.get()).en(90, 180).escala(1.25F).imagenItem(ModItems.CHATARRA_REFORZADA.get(),0.7F, 0.7F).imagenItem(ModItems.CHATARRA_REFORZADA.get(),5.7F, 0.7F).imagenItem(ModItems.CHATARRA_REFORZADA.get(),10.7F, 0.7F).imagenItem(ModItems.CHATARRA_REFORZADA.get(),0.7F, 5.7F).imagenItem(ModItems.LEGGINS_ARMADURA_TACTICA.get(),5.7F, 5.7F).imagenItem(ModItems.CHATARRA_REFORZADA.get(),10.7F, 5.7F).imagenItem(Items.DIAMOND,0.7F, 10.7F).imagenItem(Items.DIAMOND,10.7F, 10.7F),
+                    new ItemMenu(ModItems.BOOTS_ARMADURA_CHATARRA_REFORZADA.get()).en(90, 200).escala(1.25F).imagenItem(ModItems.CHATARRA_REFORZADA.get(),0.7F, 0.7F).imagenItem(ModItems.CHATARRA_REFORZADA.get(),10.7F, 0.7F).imagenItem(Items.DIAMOND,0.7F, 5.7F).imagenItem(ModItems.BOOTS_ARMADURA_TACTICA.get(),5.7F, 5.7F).imagenItem(Items.DIAMOND,10.7F, 5.7F),
+                    new ItemMenu(ModItems.HELMET_ARMADURA_CONTENCION.get()).en(120, 140).escala(1.25F).imagenItem(ModItems.TITANIUM_INGOT.get(),0.7F, 0.7F).imagenItem(ModItems.PEZNSINITA_BRUTE.get(),5.7F, 0.7F).imagenItem(ModItems.TITANIUM_INGOT.get(),10.7F, 0.7F).imagenItem(ModItems.TITANIUM_INGOT.get(),0.7F, 5.7F).imagenItem(ModItems.HELMET_ARMADURA_CHATARRA_REFORZADA.get(),5.7F, 5.7F).imagenItem(ModItems.TITANIUM_INGOT.get(),10.7F, 5.7F),
+                    new ItemMenu(ModItems.CHESTPLATE_ARMADURA_CONTENCION.get()).en(120, 160).escala(1.25F).imagenItem(ModItems.TITANIUM_INGOT.get(),0.7F, 0.7F).imagenItem(ModItems.PEZNSINITA_BRUTE.get(),5.7F, 0.7F).imagenItem(ModItems.TITANIUM_INGOT.get(),10.7F, 0.7F).imagenItem(ModItems.TITANIUM_INGOT.get(),0.7F, 5.7F).imagenItem(ModItems.CHESTPLATE_ARMADURA_CHATARRA_REFORZADA.get(),5.7F, 5.7F).imagenItem(ModItems.TITANIUM_INGOT.get(),10.7F, 5.7F).imagenItem(ModItems.TITANIUM_INGOT.get(),0.7F, 10.7F).imagenItem(ModItems.TITANIUM_INGOT.get(),5.7F, 10.7F).imagenItem(ModItems.TITANIUM_INGOT.get(),10.7F, 10.7F),
+                    new ItemMenu(ModItems.LEGGINS_ARMADURA_CONTENCION.get()).en(120, 180).escala(1.25F).imagenItem(ModItems.TITANIUM_INGOT.get(),0.7F, 0.7F).imagenItem(ModItems.PEZNSINITA_BRUTE.get(),5.7F, 0.7F).imagenItem(ModItems.TITANIUM_INGOT.get(),10.7F, 0.7F).imagenItem(ModItems.TITANIUM_INGOT.get(),0.7F, 5.7F).imagenItem(ModItems.LEGGINS_ARMADURA_CHATARRA_REFORZADA.get(),5.7F, 5.7F).imagenItem(ModItems.TITANIUM_INGOT.get(),10.7F, 5.7F).imagenItem(ModItems.TITANIUM_INGOT.get(),0.7F, 10.7F).imagenItem(ModItems.TITANIUM_INGOT.get(),10.7F, 10.7F),
+                    new ItemMenu(ModItems.BOOTS_ARMADURA_CONTENCION.get()).en(120, 200).escala(1.25F).imagenItem(ModItems.TITANIUM_INGOT.get(),0.7F, 0.7F).imagenItem(ModItems.PEZNSINITA_BRUTE.get(),5.7F, 0.7F).imagenItem(ModItems.TITANIUM_INGOT.get(),10.7F, 0.7F).imagenItem(ModItems.TITANIUM_INGOT.get(),0.7F, 5.7F).imagenItem(ModItems.BOOTS_ARMADURA_CHATARRA_REFORZADA.get(),5.7F, 5.7F).imagenItem(ModItems.TITANIUM_INGOT.get(),10.7F, 5.7F),
+                    new ItemMenu(ModItems.HELMET_ARMADURA_BLINDADA.get()).en(150, 140).escala(1.25F).imagenItem(ModItems.PEZNSINITA_INGOT.get(),0.7F, 0.7F).imagenItem(ModItems.PEZNSINITA_INGOT.get(),5.7F, 0.7F).imagenItem(ModItems.PEZNSINITA_INGOT.get(),10.7F, 0.7F).imagenItem(ModItems.PEZNSINITA_INGOT.get(),0.7F, 5.7F).imagenItem(ModItems.HELMET_ARMADURA_CONTENCION.get(),5.7F, 5.7F).imagenItem(ModItems.PEZNSINITA_INGOT.get(),10.7F, 5.7F),
+                    new ItemMenu(ModItems.CHESTPLATE_ARMADURA_BLINDADA.get()).en(150, 160).escala(1.25F).imagenItem(ModItems.PEZNSINITA_INGOT.get(),0.7F, 0.7F).imagenItem(ModItems.CHESTPLATE_ARMADURA_CONTENCION.get(),5.7F, 0.7F).imagenItem(ModItems.PEZNSINITA_INGOT.get(),10.7F, 0.7F).imagenItem(ModItems.PEZNSINITA_INGOT.get(),0.7F, 5.7F).imagenItem(ModItems.PEZNSINITA_INGOT.get(),5.7F, 5.7F).imagenItem(ModItems.PEZNSINITA_INGOT.get(),10.7F, 5.7F).imagenItem(ModItems.PEZNSINITA_INGOT.get(),0.7F, 10.7F).imagenItem(ModItems.PEZNSINITA_INGOT.get(),5.7F, 10.7F).imagenItem(ModItems.PEZNSINITA_INGOT.get(),10.7F, 10.7F),
+                    new ItemMenu(ModItems.LEGGINS_ARMADURA_BLINDADA.get()).en(150, 180).escala(1.25F).imagenItem(ModItems.PEZNSINITA_INGOT.get(),0.7F, 0.7F).imagenItem(ModItems.PEZNSINITA_INGOT.get(),5.7F, 0.7F).imagenItem(ModItems.PEZNSINITA_INGOT.get(),10.7F, 0.7F).imagenItem(ModItems.PEZNSINITA_INGOT.get(),0.7F, 5.7F).imagenItem(ModItems.LEGGINS_ARMADURA_CONTENCION.get(),5.7F, 5.7F).imagenItem(ModItems.PEZNSINITA_INGOT.get(),10.7F, 5.7F).imagenItem(ModItems.PEZNSINITA_INGOT.get(),0.7F, 10.7F).imagenItem(ModItems.PEZNSINITA_INGOT.get(),10.7F, 10.7F),
+                    new ItemMenu(ModItems.BOOTS_ARMADURA_BLINDADA.get()).en(150, 200).escala(1.25F).imagenItem(ModItems.PEZNSINITA_INGOT.get(),0.7F, 0.7F).imagenItem(ModItems.PEZNSINITA_INGOT.get(),10.7F, 0.7F).imagenItem(ModItems.PEZNSINITA_INGOT.get(),0.7F, 5.7F).imagenItem(ModItems.BOOTS_ARMADURA_CONTENCION.get(),5.7F, 5.7F).imagenItem(ModItems.PEZNSINITA_INGOT.get(),10.7F, 5.7F),
 
                     new ItemMenu(ModItems.CUCHILLO.get()).en(-10, 240).escala(1.25F).imagenItem(Items.STICK,5.7F, 10.7F).imagenItem(Items.IRON_INGOT,5.7F, 5.7F),
                     new ItemMenu(ModItems.BATE.get()).en(20, 240).escala(1.25F).imagenItem(Items.STICK,0.7F, 10.7F).imagenItem(Items.SPRUCE_LOG,5.7F, 5.7F).imagenItem(Items.SPRUCE_LOG,10.7F, 0.7F),
@@ -294,15 +295,15 @@ public class MenuSeccionScreen extends Screen {
                     new ItemMenu(ModItems.PALANCA.get()).en(80, 240).escala(1.25F).imagenItem(Items.IRON_INGOT,0.7F, 10.7F).imagenItem(Items.IRON_INGOT,5.7F, 5.7F).imagenItem(Items.IRON_INGOT,10.7F, 0.7F).imagenItem(ModItems.CHATARRA.get(),10.7F, 5.7F),
                     new ItemMenu(ModItems.GUITARRA.get()).en(110, 240).escala(1.25F).imagenItem(Items.IRON_NUGGET,0.7F, 0.7F).imagenItem(Items.OAK_PLANKS,5.7F, 0.7F).imagenItem(Items.IRON_NUGGET,10.7F, 0.7F).imagenItem(Items.OAK_PLANKS,0.7F, 5.7F).imagenItem(ModItems.CABLES.get(),5.7F, 5.7F).imagenItem(Items.OAK_PLANKS,10.7F, 5.7F).imagenItem(Items.OAK_PLANKS,0.7F, 10.7F).imagenItem(Items.OAK_PLANKS,5.7F, 10.7F).imagenItem(Items.OAK_PLANKS,10.7F, 10.7F),
                     new ItemMenu(ModItems.KATANA.get()).en(140, 240).escala(1.25F).imagenItem(Items.STICK,0.7F, 10.7F).imagenItem(ModItems.TITANIUM_INGOT.get(),5.7F, 5.7F).imagenItem(ModItems.TITANIUM_INGOT.get(),10.7F, 0.7F),
-                    new ItemMenu(ModItems.MOTOSIERRA.get()).en(170, 240).escala(1.25F).imagenItem(ModItems.CLAVOS.get(),0.7F, 0.7F).imagenItem(Items.IRON_INGOT,5.7F, 0.7F).imagenItem(ModItems.CLAVOS.get(),10.7F, 0.7F).imagenItem(Items.IRON_INGOT,0.7F, 5.7F).imagenItem(ModItems.BOTELLA_ALCOHOL.get(), 5.7F, 5.7F).imagenItem(Items.IRON_INGOT,10.7F, 5.7F).imagenItem(Items.IRON_INGOT,0.7F, 10.7F).imagenItem(Items.IRON_INGOT,5.7F, 10.7F).imagenItem(Items.IRON_INGOT,10.7F, 10.7F),
-                    new ItemMenu(ModItems.LANZALLAMAS.get()).en(200, 240).escala(1.25F).imagenItem(ModItems.BOTELLA_ALCOHOL.get(),5.7F, 0.7F).imagenItem(ModItems.TITANIUM_INGOT.get(),0.7F, 5.7F).imagenItem(ModItems.PEZNSINITA_BRUTE.get(),5.7F, 5.7F).imagenItem(ModItems.BOTELLA_ALCOHOL.get(),10.7F, 5.7F).imagenItem(ModItems.TITANIUM_INGOT.get(),0.7F, 10.7F).imagenItem(ModItems.TITANIUM_INGOT.get(),5.7F, 10.7F),
+                    new ItemMenu(ModItems.MOTOSIERRA.get()).en(170, 240).escala(1.25F).imagenItem(ModItems.CLAVOS.get(),0.7F, 0.7F).imagenItem(Items.IRON_INGOT,5.7F, 0.7F).imagenItem(ModItems.CLAVOS.get(),10.7F, 0.7F).imagenItem(ModItems.CHATARRA_ELECTRONICA.get(),0.7F, 5.7F).imagenItem(ModItems.BOTELLA_ALCOHOL.get(), 5.7F, 5.7F).imagenItem(ModItems.CHATARRA_ELECTRONICA.get(),10.7F, 5.7F).imagenItem(Items.IRON_INGOT,0.7F, 10.7F).imagenItem(ModItems.CHATARRA_ELECTRONICA.get(),5.7F, 10.7F).imagenItem(Items.IRON_INGOT,10.7F, 10.7F),
+                    new ItemMenu(ModItems.LANZALLAMAS.get()).en(200, 240).escala(1.25F).imagenItem(ModItems.BOTELLA_ALCOHOL.get(),5.7F, 0.7F).imagenItem(ModItems.CHATARRA_ELECTRONICA.get(),0.7F, 5.7F).imagenItem(ModItems.PEZNSINITA_BRUTE.get(),5.7F, 5.7F).imagenItem(ModItems.BOTELLA_ALCOHOL.get(),10.7F, 5.7F).imagenItem(ModItems.TITANIUM_INGOT.get(),0.7F, 10.7F).imagenItem(ModItems.CHATARRA_ELECTRONICA.get(),5.7F, 10.7F),
 
                     new ItemMenu(ModItems.PEZNSINITA_PICKAXE.get()).en(50, 280).escala(1.25F).imagenItem(ModItems.PEZNSINITA_INGOT.get(),0.7F, 0.7F).imagenItem(ModItems.PEZNSINITA_INGOT.get(),5.7F, 0.7F).imagenItem(ModItems.PEZNSINITA_INGOT.get(),10.7F, 0.7F).imagenItem(Items.STICK,5.7F, 5.7F).imagenItem(Items.STICK,5.7F, 10.7F),
                     new ItemMenu(ModItems.PEZNSINITA_AXE.get()).en(80, 280).escala(1.25F).imagenItem(ModItems.PEZNSINITA_INGOT.get(),0.7F, 0.7F).imagenItem(ModItems.PEZNSINITA_INGOT.get(),5.7F, 0.7F).imagenItem(ModItems.PEZNSINITA_INGOT.get(),0.7F, 5.7F).imagenItem(Items.STICK,5.7F, 5.7F).imagenItem(Items.STICK,5.7F, 10.7F),
                     new ItemMenu(ModItems.PEZNSINITA_SHOVEL.get()).en(110, 280).escala(1.25F).imagenItem(ModItems.PEZNSINITA_INGOT.get(),5.7F, 0.7F).imagenItem(Items.STICK,5.7F, 5.7F).imagenItem(Items.STICK,5.7F, 10.7F),
                     new ItemMenu(ModItems.PEZNSINITA_HOE.get()).en(140, 280).escala(1.25F).imagenItem(ModItems.PEZNSINITA_INGOT.get(),0.7F, 0.7F).imagenItem(ModItems.PEZNSINITA_INGOT.get(),5.7F, 0.7F).imagenItem(Items.STICK,5.7F, 5.7F).imagenItem(Items.STICK,5.7F, 10.7F),
 
-                    ItemMenu.caja("9mm", ItemMenu.CAJA_HIERRO, 0).en(65, 320).escala(1.5F).imagenItem(ModItems.TUERCA.get(),0.7F, 0.7F).imagenItem(ModItems.RESORTE.get(),5.7F, 0.7F).imagenItem(ModItems.CLAVOS.get(),10.7F, 0.7F).imagenItem(Items.IRON_INGOT,0.7F, 5.7F).imagenItem(ModItems.PEZNSINITA_BRUTE.get(),5.7F, 5.7F).imagenItem(Items.IRON_INGOT,10.7F, 5.7F).imagenItem(Blocks.IRON_BLOCK.asItem(),0.7F, 10.7F).imagenItem(Items.IRON_INGOT,5.7F, 10.7F).imagenItem(Blocks.IRON_BLOCK.asItem(), 10.7F, 10.7F)
+                    ItemMenu.caja("9mm", ItemMenu.CAJA_HIERRO, 0).en(60, 320).escala(1.5F).imagenItem(ModItems.TUERCA.get(),0.7F, 0.7F).imagenItem(ModItems.RESORTE.get(),5.7F, 0.7F).imagenItem(ModItems.CLAVOS.get(),10.7F, 0.7F).imagenItem(Items.IRON_INGOT,0.7F, 5.7F).imagenItem(ModItems.PEZNSINITA_BRUTE.get(),5.7F, 5.7F).imagenItem(Items.IRON_INGOT,10.7F, 5.7F).imagenItem(Blocks.IRON_BLOCK.asItem(),0.7F, 10.7F).imagenItem(Items.IRON_INGOT,5.7F, 10.7F).imagenItem(Blocks.IRON_BLOCK.asItem(), 10.7F, 10.7F)
                             .nombre("Caja de Munición Pequeña [☆]", 0x6b8178)
                             .tooltip(ModTooltips.KEYS + "[Click Izquierdo] " + ModTooltips.GRIS + "para arrastrar la caja hasta",
                                     "tus balas " + ModTooltips.GRIS + "en el inventario.",
@@ -318,7 +319,7 @@ public class MenuSeccionScreen extends Screen {
                                     "",
                                     "Capacidad: " + ModTooltips.NUM + "180 Balas"),
 
-                    ItemMenu.caja("9mm", ItemMenu.CAJA_ORO, 0).en(95, 320).escala(1.5F).imagenItem(ModItems.TUERCA.get(),0.7F, 0.7F).imagenItem(ModItems.RESORTE.get(),5.7F, 0.7F).imagenItem(ModItems.CLAVOS.get(),10.7F, 0.7F).imagenItem(Items.GOLD_INGOT,0.7F, 5.7F).imagenItem(ModItems.PEZNSINITA_BRUTE.get(),5.7F, 5.7F).imagenItem(Items.GOLD_INGOT,10.7F, 5.7F).imagenItem(Blocks.GOLD_BLOCK.asItem(),0.7F, 10.7F).imagenItem(Items.GOLD_INGOT,5.7F, 10.7F).imagenItem(Blocks.GOLD_BLOCK.asItem(), 10.7F, 10.7F)
+                    ItemMenu.caja("9mm", ItemMenu.CAJA_ORO, 0).en(90, 320).escala(1.5F).imagenItem(ModItems.TUERCA.get(),0.7F, 0.7F).imagenItem(ModItems.RESORTE.get(),5.7F, 0.7F).imagenItem(ModItems.CLAVOS.get(),10.7F, 0.7F).imagenItem(Items.GOLD_INGOT,0.7F, 5.7F).imagenItem(ModItems.PEZNSINITA_BRUTE.get(),5.7F, 5.7F).imagenItem(Items.GOLD_INGOT,10.7F, 5.7F).imagenItem(Blocks.GOLD_BLOCK.asItem(),0.7F, 10.7F).imagenItem(Items.GOLD_INGOT,5.7F, 10.7F).imagenItem(Blocks.GOLD_BLOCK.asItem(), 10.7F, 10.7F)
                             .nombre("Caja de Munición Mediana [☆☆]", 0x6b8178)
                             .tooltip(ModTooltips.KEYS + "[Click Izquierdo] " + ModTooltips.GRIS + "para arrastrar la caja hasta",
                                     "tus balas " + ModTooltips.GRIS + "en el inventario.",
@@ -334,7 +335,7 @@ public class MenuSeccionScreen extends Screen {
                                     "",
                                     "Capacidad: " + ModTooltips.NUM + "360 Balas"),
 
-                    ItemMenu.caja("9mm", ItemMenu.CAJA_DIAMANTE, 0).en(125, 320).escala(1.5F).imagenItem(ModItems.TUERCA.get(),0.7F, 0.7F).imagenItem(ModItems.RESORTE.get(),5.7F, 0.7F).imagenItem(ModItems.CLAVOS.get(),10.7F, 0.7F).imagenItem(Items.DIAMOND,0.7F, 5.7F).imagenItem(ModItems.PEZNSINITA_BRUTE.get(),5.7F, 5.7F).imagenItem(Items.DIAMOND,10.7F, 5.7F).imagenItem(ModBlocks.METEORITO.get(),0.7F, 10.7F).imagenItem(Items.DIAMOND,5.7F, 10.7F).imagenItem(ModBlocks.METEORITO.get(), 10.7F, 10.7F)
+                    ItemMenu.caja("9mm", ItemMenu.CAJA_DIAMANTE, 0).en(120, 320).escala(1.5F).imagenItem(ModItems.TUERCA.get(),0.7F, 0.7F).imagenItem(ModItems.RESORTE.get(),5.7F, 0.7F).imagenItem(ModItems.CLAVOS.get(),10.7F, 0.7F).imagenItem(Items.DIAMOND,0.7F, 5.7F).imagenItem(ModItems.PEZNSINITA_BRUTE.get(),5.7F, 5.7F).imagenItem(Items.DIAMOND,10.7F, 5.7F).imagenItem(ModBlocks.METEORITO.get(),0.7F, 10.7F).imagenItem(Items.DIAMOND,5.7F, 10.7F).imagenItem(ModBlocks.METEORITO.get(), 10.7F, 10.7F)
                             .nombre("Caja de Munición Grande [☆☆☆]", 0x6b8178)
                             .tooltip(ModTooltips.KEYS + "[Click Izquierdo] " + ModTooltips.GRIS + "para arrastrar la caja hasta",
                                     "tus balas " + ModTooltips.GRIS + "en el inventario.",
@@ -351,48 +352,42 @@ public class MenuSeccionScreen extends Screen {
                                     "Capacidad: " + ModTooltips.NUM + "540 Balas"),
 
 
-                    ItemMenu.arma("glock_17").en(-80, 360).escala(1.2F),
-                    ItemMenu.arma("m1911").en(-80, 400).escala(1.2F),
-                    ItemMenu.arma("taurus943").en(-50, 360).escala(1.2F),
-                    ItemMenu.arma("taurus500").en(-50, 400).escala(1.2F),
-                    ItemMenu.arma("deagle").en(-20, 360).escala(1.2F),
-                    ItemMenu.arma("deagle_golden").en(-20, 400).escala(1.2F),
-                    ItemMenu.arma("db_short").en(20, 360).escala(1.3F),
-                    ItemMenu.arma("m870").en(20, 400).escala(1.3F),
-                    ItemMenu.arma("spas_12").en(50, 360).escala(1.3F),
-                    ItemMenu.arma("m1014").en(50, 400).escala(1.3F),
-                    ItemMenu.arma("hk_mp5a5").en(90, 360).escala(1.3F),
-                    ItemMenu.arma("uzi").en(90, 400).escala(1.3F),
-                    ItemMenu.arma("ump45").en(120, 360).escala(1.3F),
-                    ItemMenu.arma("p90").en(120, 400).escala(1.3F),
-                    ItemMenu.arma("m16a1").en(160, 360).escala(1.4F),
-                    ItemMenu.arma("scar_l").en(160, 400).escala(1.4F),
-                    ItemMenu.arma("ak47").en(190, 360).escala(1.4F),
-                    ItemMenu.arma("m4a1").en(190, 400).escala(1.4F),
-                    ItemMenu.arma("aug").en(220, 360).escala(1.4F),
-                    ItemMenu.arma("hk416d").en(220, 400).escala(1.4F),
-                    ItemMenu.arma("spr15hb").en(250, 360).escala(1.4F),
-                    ItemMenu.arma("g36k").en(250, 400).escala(1.4F),
-                    ItemMenu.arma("m95").en(35, 440).escala(1.4F),
-                    ItemMenu.arma("ai_awp").en(65, 440).escala(1.4F),
-                    ItemMenu.arma("kar98").en(95, 440).escala(1.4F),
-                    ItemMenu.arma("m249").en(125, 440).escala(1.4F),
-                    ItemMenu.arma("rpg7").en(155, 440).escala(1.4F),
+                    ItemMenu.arma("glock_17").en(-80, 400).escala(1.2F),
+                    ItemMenu.arma("m1911").en(-80, 440).escala(1.2F),
+                    ItemMenu.arma("taurus943").en(-50, 400).escala(1.2F),
+                    ItemMenu.arma("taurus500").en(-50, 440).escala(1.2F),
+                    ItemMenu.arma("deagle").en(-20, 400).escala(1.2F),
+                    ItemMenu.arma("deagle_golden").en(-20, 440).escala(1.2F),
+                    ItemMenu.arma("db_short").en(20, 400).escala(1.3F),
+                    ItemMenu.arma("m870").en(20, 440).escala(1.3F),
+                    ItemMenu.arma("spas_12").en(50, 400).escala(1.3F),
+                    ItemMenu.arma("m1014").en(50, 440).escala(1.3F),
+                    ItemMenu.arma("hk_mp5a5").en(90, 400).escala(1.3F),
+                    ItemMenu.arma("uzi").en(90, 440).escala(1.3F),
+                    ItemMenu.arma("ump45").en(120, 400).escala(1.3F),
+                    ItemMenu.arma("p90").en(120, 440).escala(1.3F),
+                    ItemMenu.arma("m16a1").en(160, 400).escala(1.4F),
+                    ItemMenu.arma("scar_l").en(160, 440).escala(1.4F),
+                    ItemMenu.arma("ak47").en(190, 400).escala(1.4F),
+                    ItemMenu.arma("m4a1").en(190, 440).escala(1.4F),
+                    ItemMenu.arma("aug").en(220, 400).escala(1.4F),
+                    ItemMenu.arma("hk416d").en(220, 440).escala(1.4F),
+                    ItemMenu.arma("spr15hb").en(250, 400).escala(1.4F),
+                    ItemMenu.arma("g36k").en(250, 440).escala(1.4F),
+                    ItemMenu.arma("m95").en(35, 480).escala(1.4F),
+                    ItemMenu.arma("ai_awp").en(65, 480).escala(1.4F),
+                    ItemMenu.arma("kar98").en(95, 480).escala(1.4F),
+                    ItemMenu.arma("m249").en(125, 480).escala(1.4F),
+                    ItemMenu.arma("rpg7").en(155, 480).escala(1.4F),
 
 
-                    ItemMenu.municion("9mm", 1).en(-100, 480).escala(1.3F),
-                    ItemMenu.municion("45acp", 1).en(-70, 480).escala(1.3F),
-                    ItemMenu.municion("22wmr", 1).en(-40, 480).escala(1.3F),
-                    ItemMenu.municion("500mag", 1).en(-10, 480).escala(1.3F),
-                    ItemMenu.municion("357mag", 1).en(20, 480).escala(1.3F),
-                    ItemMenu.municion("12g", 1).en(50, 480).escala(1.3F),
-                    ItemMenu.municion("57x28", 1).en(80, 480).escala(1.3F),
-                    ItemMenu.municion("556x45", 1).en(110, 480).escala(1.3F),
-                    ItemMenu.municion("762x39", 1).en(140, 480).escala(1.3F),
-                    ItemMenu.municion("50bmg", 1).en(170, 480).escala(1.3F),
-                    ItemMenu.municion("338", 1).en(200, 480).escala(1.3F),
-                    ItemMenu.municion("792x57", 1).en(230, 480).escala(1.3F),
-                    ItemMenu.municion("rpg_rocket", 1).en(260, 480).escala(1.3F),
+                    ItemMenu.municion("9mm", 1).en(0, 360).escala(1.3F),
+                    ItemMenu.municion("45acp", 1).en(30, 360).escala(1.3F),
+                    ItemMenu.municion("50ae", 1).en(60, 360).escala(1.3F),
+                    ItemMenu.municion("12g", 1).en(90, 360).escala(1.3F),
+                    ItemMenu.municion("556x45", 1).en(120, 360).escala(1.3F),
+                    ItemMenu.municion("50bmg", 1).en(150, 360).escala(1.3F),
+                    ItemMenu.municion("rpg_rocket", 1).en(180, 360).escala(1.3F),
 
                     ItemMenu.accesorio("grip_magpul_afg_2").en(-120, 520).escala(1.2F),
                     ItemMenu.accesorio("grip_rk0").en(-120, 560).escala(1.2F),
