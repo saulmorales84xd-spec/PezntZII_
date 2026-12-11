@@ -219,7 +219,9 @@ public class MenuSeccionScreen extends Screen {
                     new ItemMenu(ModItems.INFO_BRAZOS.get()).en(105, 70).escala(1.35F),
                     new ItemMenu(ModItems.INFO_BRAZOS.get()).en(75, 70).escala(1.35F),
                     new ItemMenu(ModItems.INFO_VIDA.get()).en(40, 67).escala(1.35F),
-                    new ItemMenu(Items.TORCH).en(140, 67).escala(1.35F).nombre("Iluminacion"),
+                    new ItemMenu(Items.TORCH).en(140, 67).escala(1.35F).nombre("Iluminación").tooltip(
+                            ModTooltips.LUZ + "✩ Iluminación Crítica: " + ModTooltips.GRIS + "La iluminación del mundo es distinta y", "mucho más oscura. Para ver bien en zonas sombrías o de", "noche necesitarás una linterna, antorchas u otras fuentes ", "de luz.", "",
+                                    ModTooltips.LUZ + "✩ Asegurar el Terreno: " + ModTooltips.GRIS + "Mantener bien iluminada un área ", "ayuda a evitar la aparición de zombies en el entorno; no ", "dejes tus refugios o puntos de reunión a oscuras."),
                     new ItemMenu(ModItems.INFO_PIERNAS.get()).en(91, 100).escala(1.35F),
                     new ItemMenu(ModItems.PEZNTZ.get()).en(90, -40).escala(1.25F));
 

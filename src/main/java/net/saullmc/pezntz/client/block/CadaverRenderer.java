@@ -5,6 +5,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.model.geom.ModelPart;
@@ -16,10 +17,13 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.resources.DefaultPlayerSkin;
 import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
 import net.saullmc.pezntz.block.custom.Cadaver;
 import net.saullmc.pezntz.block.entity.CadaverEntity;
+import org.joml.Matrix4f;
+import org.joml.Vector3f;
 
 import java.util.UUID;
 
@@ -43,10 +47,6 @@ public class CadaverRenderer implements BlockEntityRenderer<CadaverEntity> {
     public static final float[] PIERNA_DER_POS  = { 0.1250F, 0.1250F, -1.1250F};
     public static final float[] PIERNA_DER_ROT  = {90.0F,-22.5F,   0.0F};
 
-    /**
-     * Punto sobre el que gira cada pierna (la cadera), medido desde el centro de la pierna en bloques.
-     * Es el "origin" del modelo cadaver.json: asi la pierna abre desde la cadera y no se despega del cuerpo.
-     */
     public static final float[] PIERNA_IZQ_PIVOTE = {0.0F, 0.0F, 0.3750F};
     public static final float[] PIERNA_DER_PIVOTE = {0.0F, 0.0F, 0.3750F};
 
@@ -57,6 +57,18 @@ public class CadaverRenderer implements BlockEntityRenderer<CadaverEntity> {
     public static final float GIRO_EXTRA = 0.0F;
 
     public static final int DISTANCIA_MAXIMA = 48;
+
+    public static final boolean MOSTRAR_NOMBRE = true;
+
+    public static final String TEXTO_NOMBRE = "Cadáver de ";
+
+    public static final float[] NOMBRE_POS = {0.0F, 0.9F, -0.4375F};
+
+    public static final int DISTANCIA_NOMBRE = 32;
+
+    public static final boolean NOMBRE_A_TRAVES_DE_PAREDES = true;
+
+    private static final int LUZ_TOTAL = 15728880;
 
     private static final float[] C_CABEZA = {0.0F, -4.0F, 0.0F};
     private static final float[] C_CUERPO = {0.0F,  6.0F, 0.0F};
@@ -99,6 +111,47 @@ public class CadaverRenderer implements BlockEntityRenderer<CadaverEntity> {
         pieza(poseStack, buffer, packedLight, m.rightArm, m.rightSleeve, BRAZO_DER_POS,  BRAZO_DER_ROT,  cBrazoDer, SIN_PIVOTE);
         pieza(poseStack, buffer, packedLight, m.leftLeg,  m.leftPants,   PIERNA_IZQ_POS, PIERNA_IZQ_ROT, C_PIERNA, PIERNA_IZQ_PIVOTE);
         pieza(poseStack, buffer, packedLight, m.rightLeg, m.rightPants,  PIERNA_DER_POS, PIERNA_DER_ROT, C_PIERNA, PIERNA_DER_PIVOTE);
+
+        poseStack.popPose();
+
+        if (MOSTRAR_NOMBRE) nombre(be, poseStack, bufferSource, -cara.toYRot() + GIRO_EXTRA);
+    }
+
+    private static void nombre(CadaverEntity be, PoseStack poseStack, MultiBufferSource bufferSource, float giro) {
+        String duenio = be.getDuenioNombre();
+        if (duenio == null || duenio.isEmpty()) return;
+        if (!Minecraft.renderNames()) return;
+
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.gameRenderer == null || mc.gameRenderer.getMainCamera() == null) return;
+
+        double distancia = mc.gameRenderer.getMainCamera().getPosition()
+                .distanceToSqr(be.getBlockPos().getX() + 0.5D, be.getBlockPos().getY() + 0.5D, be.getBlockPos().getZ() + 0.5D);
+        if (distancia > (double) DISTANCIA_NOMBRE * DISTANCIA_NOMBRE) return;
+
+        Component texto = Component.literal(TEXTO_NOMBRE + duenio);
+
+        Vector3f sitio = Axis.YP.rotationDegrees(giro).transform(new Vector3f(NOMBRE_POS[0], NOMBRE_POS[1], NOMBRE_POS[2]));
+
+        poseStack.pushPose();
+        poseStack.translate(0.5F + sitio.x(), sitio.y(), 0.5F + sitio.z());
+        poseStack.mulPose(mc.getEntityRenderDispatcher().cameraOrientation());
+        poseStack.scale(-0.025F, -0.025F, 0.025F);
+
+        Matrix4f matriz = poseStack.last().pose();
+        Font fuente = mc.font;
+        float x = -fuente.width(texto) / 2.0F;
+        int fondo = (int) (mc.options.getBackgroundOpacity(0.25F) * 255.0F) << 24;
+
+        if (NOMBRE_A_TRAVES_DE_PAREDES) {
+            fuente.drawInBatch(texto, x, 0.0F, 0x20FFFFFF, false, matriz, bufferSource,
+                    Font.DisplayMode.SEE_THROUGH, fondo, LUZ_TOTAL);
+            fuente.drawInBatch(texto, x, 0.0F, 0xFFFFFFFF, false, matriz, bufferSource,
+                    Font.DisplayMode.NORMAL, 0, LUZ_TOTAL);
+        } else {
+            fuente.drawInBatch(texto, x, 0.0F, 0xFFFFFFFF, false, matriz, bufferSource,
+                    Font.DisplayMode.NORMAL, fondo, LUZ_TOTAL);
+        }
 
         poseStack.popPose();
     }

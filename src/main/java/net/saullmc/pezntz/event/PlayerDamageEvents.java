@@ -1,5 +1,6 @@
 package net.saullmc.pezntz.event;
 
+import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageTypes;
@@ -21,6 +22,10 @@ import net.saullmc.pezntz.network.SyncBodyHealthPacket;
 
 @Mod.EventBusSubscriber(modid = "pezntz")
 public class PlayerDamageEvents {
+
+    public static final boolean AVISAR_NOQUEADO = true;
+
+    public static final String TEXTO_NOQUEADO = " ha sido noqueado.";
 
 
     private static final boolean GLOWING_AL_ABATIR = true;
@@ -141,13 +146,14 @@ public class PlayerDamageEvents {
                     cap.setHead(0); cap.setBody(0); cap.setArms(0); cap.setLegs(0);
                     NetworkHandler.sendToClients(new SyncBodyHealthPacket(player.getId(), cap), player);
 
-                    String attackerName = event.getSource().getEntity() != null ? event.getSource().getEntity().getDisplayName().getString() : "el entorno";
-                    Component deathMessage = Component.literal(player.getDisplayName().getString())
-                            .withStyle(style -> style.withColor(0xFFFF55))
-                            .append(Component.literal(" fue derribado ")
-                                    .withStyle(style -> style.withColor(0xFFFFFF)));
+                    if (AVISAR_NOQUEADO) {
+                        Component aviso = Component.literal(player.getDisplayName().getString())
+                                .withStyle(ChatFormatting.GOLD)
+                                .append(Component.literal(TEXTO_NOQUEADO)
+                                        .withStyle(style -> style.withColor(0xFFFFFF)));
 
-                    player.getServer().getPlayerList().broadcastSystemMessage(deathMessage, false);
+                        player.getServer().getPlayerList().broadcastSystemMessage(aviso, false);
+                    }
                 }
             });
         }

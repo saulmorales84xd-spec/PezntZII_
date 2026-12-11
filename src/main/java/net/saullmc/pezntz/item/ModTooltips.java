@@ -51,6 +51,9 @@ public class ModTooltips {
     public static final String PART = hex(0x1ceedd);
     public static final String ROJ = hex(0xbe3232);
     public static final String BLANCO = hex(0xffffff);
+    public static final String VIDA = hex(0x7a182c);
+    public static final String LUZ = hex(0xffd800);
+
 
     public static final String BR = "{br}";
 
@@ -491,6 +494,11 @@ public class ModTooltips {
                 BR + CON +"⟡ Oscuridad Absoluta: " + GRIS + "La noche en Huatenolgo es total.", "La visibilidad será de cero sin fuentes de luz, prepárate ", "antes de que caiga el sol.",
                 BR + CON +"⟡ Eventos Diarios: " + GRIS + "La ciudad cambia constantemente.", "Cada día se activarán nuevos eventos y peligros en", "el mapa.",
                 BR + CON +"⟡ Soporte Administrativo: " + GRIS + "Si experimentas un bug crítico", "o necesitas asistencia técnica del Staff, ejecuta", "el comando /help en el chat para enviar una", "alerta a los administradores.");
+
+        registrar(ModItems.INFO_VIDA.get(),
+                VIDA + "♡ Zonas Corporales: " + GRIS + "Tu cuerpo se divide en 4 partes que ", "debes atender y curar por separado si quieres recuperar ","tu salud y volver a regenerar vida. ",
+                BR + VIDA + "♡ Menú Médico: " + GRIS + "Presiona la tecla " + KEYS + "H " + GRIS + "para abrir el menú de ", "curación y revisar el estado de cada zona afectada. ",
+                BR + VIDA +"♡ Levantar Caídos: " + GRIS + "Si un compañero cae abatido, acércate ", "y mantén " + KEYS + "Clic Derecho" + GRIS + "sobre él para ayudarlo a ", "levantarse y seguir en combate.");
 
         registrar(ModItems.MARCADOR_MINAS_AZUFRE.get(),
                 "Zona inestable con depósitos de Azufre.", "El ambiente es tóxico, po lo que requiere", "el " + BIO + "Traje de Bioseguridad " + GRIS + "completo para", "poder entrar de manera segura.");

@@ -1,6 +1,8 @@
 package net.saullmc.pezntz.event;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
@@ -11,11 +13,13 @@ import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.server.ServerLifecycleHooks;
 import net.saullmc.pezntz.PezntZMod;
 import net.saullmc.pezntz.block.ModBlocks;
 import net.saullmc.pezntz.block.custom.Cadaver;
@@ -31,6 +35,14 @@ public class CadaverEvents {
     public static final int RADIO_BUSQUEDA = 3;
 
     public static final boolean AVISAR_COORDENADAS = false;
+
+    public static final boolean AVISAR_A_TODOS_DONDE_QUEDO = true;
+
+    public static final String TEXTO_UBICACION = "Su cadáver se ubica en ";
+
+    public static final int COLOR_COORDENADAS = 0xA14C4C;
+
+    private static final java.util.List<Component> AVISOS_PENDIENTES = new java.util.ArrayList<>();
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onPlayerDeath(LivingDeathEvent event) {
@@ -58,10 +70,32 @@ public class CadaverEvents {
         cadaver.guardarInventarioDe(player);
         cadaver.guardarMochilaDe(player, llevabaMochila);
 
+        if (AVISAR_A_TODOS_DONDE_QUEDO) {
+            AVISOS_PENDIENTES.add(Component.literal(TEXTO_UBICACION)
+                    .withStyle(style -> style.withColor(0xFFFFFF))
+                    .append(Component.literal("X: " + sitio.getX() + ", Y: " + sitio.getY() + ", Z: " + sitio.getZ())
+                            .withStyle(style -> style.withColor(COLOR_COORDENADAS))));
+        }
+
         if (AVISAR_COORDENADAS) {
             player.sendSystemMessage(net.minecraft.network.chat.Component.literal(
                     "Tu cadaver quedo en " + sitio.getX() + ", " + sitio.getY() + ", " + sitio.getZ()));
         }
+    }
+
+    @SubscribeEvent
+    public static void alTerminarTick(TickEvent.ServerTickEvent event) {
+        if (event.phase != TickEvent.Phase.END) return;
+        if (AVISOS_PENDIENTES.isEmpty()) return;
+
+        MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
+        if (server != null) {
+            for (Component aviso : AVISOS_PENDIENTES) {
+                server.getPlayerList().broadcastSystemMessage(aviso, false);
+            }
+        }
+
+        AVISOS_PENDIENTES.clear();
     }
 
     private static boolean llevaMochila(ServerPlayer player) {

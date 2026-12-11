@@ -38,7 +38,7 @@ public class BloqueoCrafteos {
             "minecraft:fishing_rod", "minecraft:shears", "minecraft:brewing_stand", "minecraft:end_crystal", "minecraft:ender_chest", "minecraft:tripwire_hook",
             "minecraft:dispenser", "minecraft:hopper", "minecraft:minecart", "minecraft:tnt", "minecraft:brush", "minecraft:lead", "minecraft:clock",
             "minecraft:firework_rocket", "minecraft:leather_helmet", "minecraft:leather_chestplate", "minecraft:leather_leggings", "minecraft:leather_boots",
-            "minecraft:iron_helmet", "minecraft:iron_chestplate", "minecraft:iron_leggings", "minecraft:iron_boots", "minecraft_golden_helmet",
+            "minecraft:iron_helmet", "minecraft:iron_chestplate", "minecraft:iron_leggings", "minecraft:iron_boots", "minecraft:golden_helmet",
             "minecraft:golden_chestplate", "minecraft:golden_leggings", "minecraft:golden_boots", "minecraft:diamond_helmet", "minecraft:diamond_chestplate",
             "minecraft:diamond_leggings", "minecraft:diamond_boots", "minecraft:bow", "minecraft:crossbow", "minecraft:arrow", "minecraft:turtle_helmet",
             "minecraft:glass_bottle",

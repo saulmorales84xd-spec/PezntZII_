@@ -80,8 +80,7 @@ public class TablasLoot {
     public static final String MODO_DISPARO = "SEMI";
 
     public static final String[] CALIBRES = {
-            "9mm", "22wmr", "500mag", "357mag", "50bmg", "338", "792x57", "12g", "57x28",
-            "556x45", "762x39", "45acp", "50ae"
+            "9mm", "45acp", "50ae", "12g", "556x45", "50bmg"
     };
 
     public static final int PESO_MUNICION = 10;
