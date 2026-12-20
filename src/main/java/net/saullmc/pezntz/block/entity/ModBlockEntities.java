@@ -20,6 +20,13 @@ public class ModBlockEntities {
                             ModBlocks.PRENSA.get()
                     ).build(null));
 
+    public static final RegistryObject<BlockEntityType<EstacionGasolinaEntity>> ESTACION_GASOLINA =
+            BLOCK_ENTITIES.register("gas_station",
+                    () -> BlockEntityType.Builder.of(
+                            EstacionGasolinaEntity::new,
+                            ModBlocks.GAS_STATION.get()
+                    ).build(null));
+
     public static final RegistryObject<BlockEntityType<CadaverEntity>> CADAVER =
             BLOCK_ENTITIES.register("cadaver",
                     () -> BlockEntityType.Builder.of(

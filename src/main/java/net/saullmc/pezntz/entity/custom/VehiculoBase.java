@@ -2,11 +2,15 @@ package net.saullmc.pezntz.entity.custom;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
@@ -24,6 +28,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.saullmc.pezntz.item.ModItems;
+import net.saullmc.pezntz.item.custom.BidonGasolina;
 import net.saullmc.pezntz.item.custom.KitVehiculos;
 import net.saullmc.pezntz.item.custom.LlaveVehiculo;
 import org.jetbrains.annotations.Nullable;
@@ -115,9 +120,31 @@ public abstract class VehiculoBase extends PathfinderMob {
         return 1.5F;
     }
 
-    /** Lo que repone un bidon. */
+    /** Lo que repone el bidon en cada click. */
     public float getRecargaPorItem() {
-        return 500.0F;
+        return 250.0F;
+    }
+
+    public static final boolean EXPLOTAR_AL_MORIR = true;
+
+    public static final int EXPLOSIONES_DE_EFECTO = 2;
+
+    public static final int TICKS_ENTRE_EXPLOSIONES = 15;
+
+    public static final float POTENCIA_EXPLOSION_FINAL = 4.0F;
+
+    public static final boolean EXPLOSION_FINAL_ROMPE_BLOQUES = true;
+
+    public static final boolean EXPLOSION_FINAL_PRENDE_FUEGO = false;
+
+    public static final boolean ARDE_MIENTRAS_EXPLOTA = true;
+
+    public static final double DISTANCIA_EFECTOS = 96.0D;
+
+    private int ticksExplotando = 0;
+
+    public boolean explotaAlMorir() {
+        return EXPLOTAR_AL_MORIR && this.usaCombustible();
     }
 
     public float getEscalaHud() {
@@ -348,17 +375,22 @@ public abstract class VehiculoBase extends PathfinderMob {
         }
 
         if (this.usaCombustible() && !this.combustibleInfinito()
-                && enMano.is(ModItems.BIDON_GASOLINA.get()) && this.getCombustible() < this.getCombustibleMaximo()) {
+                && enMano.getItem() instanceof BidonGasolina && BidonGasolina.getGasolina(enMano) > 0
+                && this.getCombustible() < this.getCombustibleMaximo()) {
 
             if (!this.level().isClientSide()) {
-                this.setCombustible(this.getCombustible() + this.getRecargaPorItem());
+                int enBidon = BidonGasolina.getGasolina(enMano);
+                int falta = (int) Math.ceil(this.getCombustibleMaximo() - this.getCombustible());
+                int pasa = Math.min(Math.round(this.getRecargaPorItem()), Math.min(enBidon, falta));
+
+                this.setCombustible(this.getCombustible() + pasa);
 
                 if (!jugador.getAbilities().instabuild) {
-                    enMano.shrink(1);
+                    BidonGasolina.setGasolina(enMano, enBidon - pasa);
                 }
 
                 this.level().playSound(null, this.blockPosition(),
-                        SoundEvents.BUCKET_FILL, SoundSource.NEUTRAL, 0.8F, 1.2F);
+                        SoundEvents.BUCKET_EMPTY, SoundSource.NEUTRAL, 0.8F, 1.2F);
             }
             return InteractionResult.sidedSuccess(this.level().isClientSide());
         }
@@ -497,6 +529,91 @@ public abstract class VehiculoBase extends PathfinderMob {
         }
 
         super.travel(travelVector);
+    }
+
+    @Override
+    protected void tickDeath() {
+        if (!this.explotaAlMorir()) {
+            super.tickDeath();
+            return;
+        }
+
+        if (this.level().isClientSide() || this.isRemoved()) return;
+        if (!(this.level() instanceof ServerLevel nivel)) return;
+
+        if (this.ticksExplotando == 0) {
+            this.ejectPassengers();
+        }
+
+        this.ticksExplotando++;
+
+        if (ARDE_MIENTRAS_EXPLOTA) {
+            arder(nivel);
+        }
+
+        int intervalo = Math.max(1, TICKS_ENTRE_EXPLOSIONES);
+        int deEfecto = Math.max(0, EXPLOSIONES_DE_EFECTO);
+
+        if (this.ticksExplotando <= deEfecto * intervalo) {
+            if ((this.ticksExplotando - 1) % intervalo == 0) {
+                explosionDeEfecto(nivel);
+            }
+            return;
+        }
+
+        Level.ExplosionInteraction tipo = EXPLOSION_FINAL_ROMPE_BLOQUES
+                ? Level.ExplosionInteraction.TNT
+                : Level.ExplosionInteraction.NONE;
+
+        nivel.explode(this, this.getX(), this.getY(0.5D), this.getZ(),
+                POTENCIA_EXPLOSION_FINAL, EXPLOSION_FINAL_PRENDE_FUEGO, tipo);
+
+        particulas(nivel, ParticleTypes.LARGE_SMOKE, this.getX(), this.getY(0.5D), this.getZ(),
+                60, 1.2D, 0.8D, 1.2D, 0.08D);
+        particulas(nivel, ParticleTypes.CAMPFIRE_COSY_SMOKE, this.getX(), this.getY(0.5D), this.getZ(),
+                12, 0.8D, 0.4D, 0.8D, 0.03D);
+
+        this.remove(RemovalReason.KILLED);
+    }
+
+    private void explosionDeEfecto(ServerLevel nivel) {
+        double x = this.getRandomX(0.6D);
+        double y = this.getY() + this.random.nextDouble() * this.getBbHeight();
+        double z = this.getRandomZ(0.6D);
+
+        particulas(nivel, ParticleTypes.EXPLOSION_EMITTER, x, y, z, 1, 0.0D, 0.0D, 0.0D, 0.0D);
+        particulas(nivel, ParticleTypes.FLAME, x, y, z, 45, 0.5D, 0.5D, 0.5D, 0.15D);
+        particulas(nivel, ParticleTypes.LARGE_SMOKE, x, y, z, 35, 0.8D, 0.6D, 0.8D, 0.06D);
+        particulas(nivel, ParticleTypes.LAVA, x, y, z, 14, 0.4D, 0.4D, 0.4D, 0.0D);
+
+        float tono = (1.0F + (this.random.nextFloat() - this.random.nextFloat()) * 0.2F) * 0.7F;
+        nivel.playSound(null, x, y, z, SoundEvents.GENERIC_EXPLODE, SoundSource.BLOCKS, 4.0F, tono);
+    }
+
+    private void arder(ServerLevel nivel) {
+        if (this.ticksExplotando % 2 == 0) {
+            double x = this.getRandomX(0.5D);
+            double y = this.getY() + this.random.nextDouble() * this.getBbHeight();
+            double z = this.getRandomZ(0.5D);
+
+            particulas(nivel, ParticleTypes.FLAME, x, y, z, 3, 0.15D, 0.15D, 0.15D, 0.02D);
+            particulas(nivel, ParticleTypes.LARGE_SMOKE, x, y + 0.3D, z, 2, 0.2D, 0.2D, 0.2D, 0.03D);
+        }
+
+        if (this.ticksExplotando % 10 == 1) {
+            nivel.playSound(null, this.getX(), this.getY(), this.getZ(),
+                    SoundEvents.FIRE_AMBIENT, SoundSource.BLOCKS, 1.5F, 1.0F);
+        }
+    }
+
+    private static void particulas(ServerLevel nivel, ParticleOptions tipo, double x, double y, double z,
+                                   int cantidad, double dx, double dy, double dz, double velocidad) {
+        double limite = DISTANCIA_EFECTOS * DISTANCIA_EFECTOS;
+
+        for (ServerPlayer jugador : nivel.players()) {
+            if (jugador.distanceToSqr(x, y, z) > limite) continue;
+            nivel.sendParticles(jugador, tipo, true, x, y, z, cantidad, dx, dy, dz, velocidad);
+        }
     }
 
     @Override

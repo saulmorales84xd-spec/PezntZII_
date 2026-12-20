@@ -72,15 +72,19 @@ public class CadaverEvents {
 
         if (AVISAR_A_TODOS_DONDE_QUEDO) {
             AVISOS_PENDIENTES.add(Component.literal(TEXTO_UBICACION)
-                    .withStyle(style -> style.withColor(0xFFFFFF))
-                    .append(Component.literal("X: " + sitio.getX() + ", Y: " + sitio.getY() + ", Z: " + sitio.getZ())
-                            .withStyle(style -> style.withColor(COLOR_COORDENADAS))));
+                    .append(letra("X")).append(Component.literal(": " + sitio.getX() + ", "))
+                    .append(letra("Y")).append(Component.literal(": " + sitio.getY() + ", "))
+                    .append(letra("Z")).append(Component.literal(": " + sitio.getZ())));
         }
 
         if (AVISAR_COORDENADAS) {
             player.sendSystemMessage(net.minecraft.network.chat.Component.literal(
                     "Tu cadaver quedo en " + sitio.getX() + ", " + sitio.getY() + ", " + sitio.getZ()));
         }
+    }
+
+    private static Component letra(String letra) {
+        return Component.literal(letra).withStyle(style -> style.withColor(COLOR_COORDENADAS));
     }
 
     @SubscribeEvent

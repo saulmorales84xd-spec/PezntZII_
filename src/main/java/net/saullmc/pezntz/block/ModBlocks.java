@@ -6,6 +6,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.PushReaction;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -13,6 +14,7 @@ import net.minecraftforge.registries.RegistryObject;
 import net.saullmc.pezntz.PezntZMod;
 import net.saullmc.pezntz.block.custom.*;
 import net.saullmc.pezntz.item.ModItems;
+import net.saullmc.pezntz.item.custom.EstacionGasolinaBlockItem;
 import net.saullmc.pezntz.item.custom.PrensaBlockItem;
 
 import java.util.function.Function;
@@ -158,6 +160,11 @@ public class ModBlocks {
     public static final RegistryObject<Block> PRENSA = registerBlockConItemPropio("prensa",
             () -> new Prensa(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK).noOcclusion()),
             bloque -> () -> new PrensaBlockItem(bloque.get(), new Item.Properties()));
+
+    public static final RegistryObject<Block> GAS_STATION = registerBlockConItemPropio("gas_station",
+            () -> new EstacionGasolina(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK).noOcclusion()
+                    .pushReaction(PushReaction.BLOCK)),
+            bloque -> () -> new EstacionGasolinaBlockItem(bloque.get(), new Item.Properties()));
 
     public static final RegistryObject<Block> BARRIL_1 = registerBlock("barril_1",
             () -> new Cajon(BlockBehaviour.Properties.of().strength(2.5F, 6.0F).sound(SoundType.METAL).noOcclusion()));

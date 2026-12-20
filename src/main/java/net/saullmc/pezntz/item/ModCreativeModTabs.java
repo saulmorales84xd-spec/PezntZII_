@@ -122,6 +122,7 @@ public class ModCreativeModTabs {
                     .displayItems((pParameters, pOutput) -> {
 
                         pOutput.accept(ModBlocks.PRENSA.get());
+                        pOutput.accept(ModBlocks.GAS_STATION.get());
                         pOutput.accept(ModBlocks.BARRIL_1.get());
                         pOutput.accept(ModBlocks.BARRIL_2.get());
                         pOutput.accept(ModBlocks.CAJA_1.get());
