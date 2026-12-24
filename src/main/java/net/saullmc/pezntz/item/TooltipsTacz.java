@@ -145,6 +145,9 @@ public class TooltipsTacz {
                 GRIS + "Bala ligera de pistola y subfusil.",
                 "Poco retroceso y fácil de encontrar.",
                 "",
+                MOBS + "Fabricable " + GRIS + "en una Mesa de Crafteo.",
+                "Al fabricarse, se otroga " + ITEMS + "12 unidades.",
+                "",
                 "Armas: " + ITEMS + "Glock 17" + GRIS + ", " + ITEMS + "MP5A5" + GRIS + ", " + ITEMS + "M1911" + GRIS + ",",
                 ITEMS + "UMP45");
 
@@ -152,63 +155,50 @@ public class TooltipsTacz {
                 GRIS + "Bala gruesa de subfusil y revólver.",
                 "Pega más fuerte que la de " + NUM + "9mm" + GRIS + ".",
                 "",
+                MOBS + "Fabricable " + GRIS + "en una Mesa de Crafteo.",
+                "Al fabricarse, se otroga " + ITEMS + "12 unidades.",
+                "",
                 "Armas: " + ITEMS + "UZI" + GRIS + ", " + ITEMS + "P90" + GRIS + ",",
                 ITEMS + "Revólver .22 Modelo 943");
-
-        lineasBala("22wmr",
-                GRIS + "Bala pequeña de revólver.",
-                "Hace poco daño pero casi no patea.");
-
-        lineasBala("357mag",
-                GRIS + "Bala Magnum de pistola.",
-                "Buen daño a corta distancia.");
 
         lineasBala("50ae",
                 GRIS + "Bala enorme de pistola y revólver.",
                 "Mucho daño y mucho retroceso.",
                 "",
+                MOBS + "Fabricable " + GRIS + "en una Mesa de Crafteo.",
+                "Al fabricarse, se otroga " + ITEMS + "12 unidades.",
+                "",
                 "Armas: " + ITEMS + "Desert Eagle .50" + GRIS + ",",
                 ITEMS + "Desert Eagle .357 Dorada" + GRIS + ",",
                 ITEMS + "Taurus Raging Hunter");
-
-        lineasBala("500mag",
-                GRIS + "De las balas de revólver más potentes.",
-                "Cada disparo cuenta.");
 
         lineasBala("12g",
                 GRIS + "Cartucho de escopeta.",
                 "Suelta varios perdigones: brutal de cerca.",
                 "",
+                MOBS + "Fabricable " + GRIS + "en una Mesa de Crafteo.",
+                "Al fabricarse, se otroga " + ITEMS + "12 unidades.",
+                "",
                 "Armas: " + ITEMS + "DB-2 Durin" + GRIS + ", " + ITEMS + "M870" + GRIS + ",",
                 ITEMS + "SPAS-12" + GRIS + ", " + ITEMS + "M1014");
-
-        lineasBala("57x28",
-                GRIS + "Bala pequeña y muy rápida.",
-                "Buena para atravesar armaduras.");
 
         lineasBala("556x45",
                 GRIS + "Bala de rifle de asalto.",
                 "La que más armas usan.",
                 "",
+                MOBS + "Fabricable " + GRIS + "en una Mesa de Crafteo.",
+                "Al fabricarse, se otroga " + ITEMS + "12 unidades.",
+                "",
                 "Armas: " + ITEMS + "M16A1" + GRIS + ", " + ITEMS + "SCAR-L" + GRIS + ", " + ITEMS + "M4A1" + GRIS + ",",
                 ITEMS + "AUG" + GRIS + ", " + ITEMS + "M249" + GRIS + ", " + ITEMS + "HK-416A5" + GRIS + ",",
                 ITEMS + "AKM");
 
-        lineasBala("762x39",
-                GRIS + "Bala pesada de rifle de asalto.",
-                "Más daño que la " + NUM + "5.56" + GRIS + ", pero patea más.");
-
-        lineasBala("792x57",
-                GRIS + "Bala de rifle de cerrojo.",
-                "Potente y precisa.");
-
-        lineasBala("338",
-                GRIS + "Bala de francotirador.",
-                "Hecha para disparos muy lejanos.");
-
         lineasBala("50bmg",
                 GRIS + "Bala de francotirador y antimaterial.",
                 "La más destructiva de todas.",
+                "",
+                MOBS + "Fabricable " + GRIS + "en una Mesa de Crafteo.",
+                "Al fabricarse, se otroga " + ITEMS + "12 unidades.",
                 "",
                 "Armas: " + ITEMS + "M95" + GRIS + ", " + ITEMS + "AWM" + GRIS + ", " + ITEMS + "Kar98k");
 
@@ -216,6 +206,9 @@ public class TooltipsTacz {
                 GRIS + "Cohete explosivo.",
                 "Daña todo lo que esté cerca: aléjate",
                 "antes de disparar.",
+                "",
+                "Puedes conseguirlo en " + BYI + "Contenedores " + GRIS + "y" + BR + BYI +
+                "Drops.",
                 "",
                 "Arma: " + ITEMS + "RPG-7");
 

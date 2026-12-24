@@ -17,6 +17,8 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.saullmc.pezntz.PezntZMod;
 import net.saullmc.pezntz.client.DropCliente;
+import net.saullmc.pezntz.client.WaypointsCliente;
+import net.saullmc.pezntz.waypoint.TiposWaypoint;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
 import org.lwjgl.opengl.GL11;
@@ -24,9 +26,11 @@ import org.lwjgl.opengl.GL11;
 import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 
 @Mod.EventBusSubscriber(modid = PezntZMod.MOD_ID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class DropWaypointOverlay {
@@ -55,13 +59,19 @@ public class DropWaypointOverlay {
 
     public static final float ESCALA_ICONO = 1F;
 
-    public static final float ESCALA_TEXTO = 0.7F;
+    public static final float ESCALA_TEXTO = 1F;
 
     public static final float ESCALA_NOMBRE = 1.0F;
-    public static final float ESCALA_DISTANCIA = 2F;
+    public static final float ESCALA_DISTANCIA = 1.2F;
     public static final float ESCALA_CONTADOR = 1.0F;
 
     public static final double SEPARACION_HITBOX = 0.3D;
+
+    public static final boolean ICONO_SOBRE_EL_PUNTO = true;
+
+    public static final boolean MOSTRAR_WAYPOINTS = true;
+
+    public static final boolean VISIBLES_AL_ENTRAR = true;
 
     public static final float ICONO_OFFSET_X = 0.0F;
     public static final float ICONO_OFFSET_Y = 0.0F;
@@ -99,14 +109,9 @@ public class DropWaypointOverlay {
 
     public static final String NOMBRE = "Airdrop";
 
-    /** true = el nombre lleva el numero del drop: "Airdrop 1", "Airdrop 2"... */
     public static final boolean NUMERO_EN_NOMBRE = true;
 
-    /** true = si varios drops quedan encimados en la pantalla, se acomodan uno al lado del otro. */
-    public static final boolean SEPARAR_SI_SE_ENCIMAN = true;
-
-    /** Separacion entre drops acomodados (pixeles de la marca). */
-    public static final float HUECO_ENTRE_ENCIMADOS = 4.0F;
+    public static final float OPACIDAD_ENCIMADOS = 0.2F;
 
     public static final boolean MOSTRAR_NOMBRE = true;
     public static final boolean MOSTRAR_DISTANCIA = true;
@@ -129,9 +134,19 @@ public class DropWaypointOverlay {
     private record Linea(String texto, int color, float escala) {
     }
 
+    private static boolean visibles = VISIBLES_AL_ENTRAR;
+
+    public static boolean visibles() {
+        return visibles;
+    }
+
+    public static void alternarVisibles() {
+        visibles = !visibles;
+    }
+
     private static final class Marca {
-        int id;
-        int numero;
+        String clave;
+        ResourceLocation textura;
         double profundidad;
         Vec3 dibujo;
         float pixel;
@@ -157,14 +172,15 @@ public class DropWaypointOverlay {
         double centroY;
         double tamanio;
 
-        float corrimiento = 0.0F;
+        float mirando;
+        float atenuado = 1.0F;
 
         double izquierda() {
-            return this.centroX + (this.izq + this.corrimiento) * this.tamanio;
+            return this.centroX + this.izq * this.tamanio;
         }
 
         double derecha() {
-            return this.centroX + (this.der + this.corrimiento) * this.tamanio;
+            return this.centroX + this.der * this.tamanio;
         }
 
         double arriba() {
@@ -176,11 +192,11 @@ public class DropWaypointOverlay {
         }
 
         double iconoIzquierda() {
-            return this.centroX + (this.iconoIzq + this.corrimiento) * this.tamanio;
+            return this.centroX + this.iconoIzq * this.tamanio;
         }
 
         double iconoDerecha() {
-            return this.centroX + (this.iconoDer + this.corrimiento) * this.tamanio;
+            return this.centroX + this.iconoDer * this.tamanio;
         }
 
         double iconoArriba() {
@@ -192,7 +208,7 @@ public class DropWaypointOverlay {
         }
     }
 
-    private static final Map<Integer, Float> ENFOQUE = new HashMap<>();
+    private static final Map<String, Float> ENFOQUE = new HashMap<>();
 
     private static long ultimoCuadro = 0L;
 
@@ -204,8 +220,11 @@ public class DropWaypointOverlay {
         if (mc.level == null || mc.player == null) return;
         if (OCULTAR_CON_F1 && mc.options.hideGui) return;
 
+        if (!visibles) return;
+
         Map<Integer, DropCliente.Dato> drops = DropCliente.activos();
-        if (drops.isEmpty()) return;
+        List<WaypointsCliente.Waypoint> waypoints = MOSTRAR_WAYPOINTS ? WaypointsCliente.aqui() : List.of();
+        if (drops.isEmpty() && waypoints.isEmpty()) return;
 
         Camera camara = evento.getCamera();
         Vec3 ojo = camara.getPosition();
@@ -229,7 +248,10 @@ public class DropWaypointOverlay {
         float pasado = ultimoCuadro == 0L ? 0.0F : Math.min(0.1F, (ahora - ultimoCuadro) / 1.0E9F);
         ultimoCuadro = ahora;
 
-        ENFOQUE.keySet().retainAll(drops.keySet());
+        Set<String> claves = new HashSet<>();
+        for (Integer id : drops.keySet()) claves.add(claveDrop(id));
+        for (WaypointsCliente.Waypoint w : waypoints) claves.add(claveWaypoint(w));
+        ENFOQUE.keySet().retainAll(claves);
 
         PoseStack vista = RenderSystem.getModelViewStack();
         vista.pushPose();
@@ -242,19 +264,37 @@ public class DropWaypointOverlay {
 
         List<Marca> marcas = new ArrayList<>();
 
+        long tiempo = mc.level.getGameTime();
+
         for (Map.Entry<Integer, DropCliente.Dato> entrada : drops.entrySet()) {
-            Vec3 ancla = DropCliente.techo(entrada.getKey(), entrada.getValue(), partialTick)
+            DropCliente.Dato dato = entrada.getValue();
+
+            Vec3 ancla = DropCliente.techo(entrada.getKey(), dato, partialTick)
                     .add(0.0D, SEPARACION_HITBOX, 0.0D);
 
-            Marca marca = preparar(mc, fuente, ojo, mira, arriba, izquierda, m11, altoGui,
-                    ancla, entrada.getKey(), entrada.getValue());
+            String nombre = NUMERO_EN_NOMBRE && dato.numero() > 0 ? NOMBRE + " " + dato.numero() : NOMBRE;
+            int ticks = (int) Math.max(0L, dato.tiempoApertura() - tiempo);
+
+            Marca marca = preparar(mc, fuente, ojo, mira, arriba, izquierda, m11, altoGui, ancla,
+                    claveDrop(entrada.getKey()), nombre, ticks, TEXTURA, TEXTURA_ANCHO, TEXTURA_ALTO);
             if (marca != null) marcas.add(marca);
         }
 
-        if (SEPARAR_SI_SE_ENCIMAN) acomodar(marcas);
+        for (WaypointsCliente.Waypoint w : waypoints) {
+            Marca marca = preparar(mc, fuente, ojo, mira, arriba, izquierda, m11, altoGui, w.ancla(),
+                    claveWaypoint(w), w.nombre(), w.ticksRestantes(tiempo),
+                    w.tipo().textura(), w.tipo().texturaAncho(), w.tipo().texturaAlto());
+            if (marca != null) marcas.add(marca);
+        }
 
         double margenMira = MARGEN_MIRA / Math.max(1.0E-3D, m11 * altoGui / 2.0D);
         Marca enfocada = laQueMiras(marcas, margenMira);
+
+        for (Marca marca : marcas) {
+            marca.mirando = suavizar(marca.clave, marca == enfocada ? 1.0F : 0.0F, pasado);
+        }
+
+        atenuarEncimadas(marcas);
 
         marcas.sort((a, b) -> Double.compare(b.profundidad, a.profundidad));
         if (enfocada != null) {
@@ -263,8 +303,7 @@ public class DropWaypointOverlay {
         }
 
         for (Marca marca : marcas) {
-            float mirando = suavizar(marca.id, marca == enfocada ? 1.0F : 0.0F, pasado);
-            dibujar(pose, buffers, fuente, camara, marca, mirando);
+            dibujar(pose, buffers, fuente, camara, marca, marca.mirando);
         }
 
         buffers.endBatch();
@@ -279,10 +318,19 @@ public class DropWaypointOverlay {
         RenderSystem.applyModelViewMatrix();
     }
 
+    private static String claveDrop(int id) {
+        return "d" + id;
+    }
+
+    private static String claveWaypoint(WaypointsCliente.Waypoint w) {
+        return "w" + w.nombre().toLowerCase(Locale.ROOT);
+    }
+
     @Nullable
     private static Marca preparar(Minecraft mc, Font fuente, Vec3 ojo, Vector3f mira, Vector3f arriba,
-                                  Vector3f izquierda, float m11, int altoGui, Vec3 ancla, int id,
-                                  DropCliente.Dato dato) {
+                                  Vector3f izquierda, float m11, int altoGui, Vec3 ancla, String clave,
+                                  String nombre, int ticksContador, ResourceLocation textura,
+                                  int texturaAncho, int texturaAlto) {
 
         Vec3 rel = ancla.subtract(ojo);
         double distancia = rel.length();
@@ -294,8 +342,8 @@ public class DropWaypointOverlay {
         double factor = Math.min(distancia, DISTANCIA_DIBUJO) / distancia;
 
         Marca marca = new Marca();
-        marca.id = id;
-        marca.numero = dato.numero();
+        marca.clave = clave;
+        marca.textura = textura;
         marca.profundidad = profundidad;
         marca.dibujo = rel.scale(factor);
 
@@ -306,25 +354,22 @@ public class DropWaypointOverlay {
 
         List<Linea> lineas = new ArrayList<>();
 
-        if (MOSTRAR_NOMBRE && !NOMBRE.isEmpty()) {
-            String nombre = NUMERO_EN_NOMBRE && dato.numero() > 0 ? NOMBRE + " " + dato.numero() : NOMBRE;
+        if (MOSTRAR_NOMBRE && nombre != null && !nombre.isEmpty()) {
             lineas.add(new Linea(nombre, COLOR_NOMBRE, ESCALA_NOMBRE));
         }
 
         if (MOSTRAR_DISTANCIA) {
             double metros = mc.player.position().distanceTo(ancla);
-            String texto = String.format(Locale.ROOT, "%." + Math.max(0, DECIMALES_DISTANCIA) + "f", metros);
-            lineas.add(new Linea(texto + SUFIJO_DISTANCIA, COLOR_DISTANCIA, ESCALA_DISTANCIA));
+            lineas.add(new Linea(textoDistancia(metros), COLOR_DISTANCIA, ESCALA_DISTANCIA));
         }
 
-        if (MOSTRAR_CONTADOR) {
-            int ticks = (int) Math.max(0L, dato.tiempoApertura() - mc.level.getGameTime());
-            if (ticks > 0) lineas.add(new Linea(formatear(ticks), COLOR_CONTADOR, ESCALA_CONTADOR));
+        if (MOSTRAR_CONTADOR && ticksContador > 0) {
+            lineas.add(new Linea(formatear(ticksContador), COLOR_CONTADOR, ESCALA_CONTADOR));
         }
 
         marca.lineas = lineas;
-        marca.anchoIcono = TEXTURA_ANCHO * ESCALA_ICONO;
-        marca.altoIcono = TEXTURA_ALTO * ESCALA_ICONO;
+        marca.anchoIcono = texturaAncho * ESCALA_ICONO;
+        marca.altoIcono = texturaAlto * ESCALA_ICONO;
 
         float altoTexto = 0.0F;
         float anchoTexto = 0.0F;
@@ -346,12 +391,12 @@ public class DropWaypointOverlay {
         float ancho = Math.max(marca.anchoIcono, anchoTexto) + margenX * 2.0F;
         marca.izq = -ancho / 2.0F;
         marca.der = ancho / 2.0F;
-        marca.sup = -marca.total;
-        marca.inf = 0.0F;
+        marca.sup = ICONO_SOBRE_EL_PUNTO ? -(marca.margenY + marca.altoIcono) : -marca.total;
+        marca.inf = marca.sup + marca.total;
 
         marca.iconoIzq = -marca.anchoIcono / 2.0F + ICONO_OFFSET_X;
         marca.iconoDer = marca.iconoIzq + marca.anchoIcono;
-        marca.iconoSup = -marca.total + marca.margenY + ICONO_OFFSET_Y;
+        marca.iconoSup = marca.sup + marca.margenY + ICONO_OFFSET_Y;
         marca.iconoInf = marca.iconoSup + marca.altoIcono;
 
         double derechaRel = -(rel.x * izquierda.x() + rel.y * izquierda.y() + rel.z * izquierda.z());
@@ -364,75 +409,33 @@ public class DropWaypointOverlay {
         return marca;
     }
 
-    private static void acomodar(List<Marca> marcas) {
+    private static void atenuarEncimadas(List<Marca> marcas) {
         if (marcas.size() < 2) return;
 
-        for (int vuelta = 0; vuelta < 4; vuelta++) {
-            int[] grupo = new int[marcas.size()];
-            for (int i = 0; i < grupo.length; i++) grupo[i] = i;
+        for (Marca abierta : marcas) {
+            float info = INFO_SOLO_AL_MIRAR ? abierta.mirando : 1.0F;
+            if (info <= 0.0F) continue;
 
-            boolean alguno = false;
-            for (int i = 0; i < marcas.size(); i++) {
-                for (int j = i + 1; j < marcas.size(); j++) {
-                    if (!seEnciman(marcas.get(i), marcas.get(j))) continue;
+            for (Marca otra : marcas) {
+                if (otra == abierta || otra.mirando >= abierta.mirando) continue;
+                if (!tapa(abierta, otra)) continue;
 
-                    unir(grupo, i, j);
-                    alguno = true;
-                }
-            }
-            if (!alguno) return;
-
-            Map<Integer, List<Marca>> grupos = new HashMap<>();
-            for (int i = 0; i < marcas.size(); i++) {
-                grupos.computeIfAbsent(raiz(grupo, i), k -> new ArrayList<>()).add(marcas.get(i));
-            }
-
-            for (List<Marca> juntos : grupos.values()) {
-                if (juntos.size() < 2) continue;
-
-                juntos.sort((a, b) -> a.numero != b.numero
-                        ? Integer.compare(a.numero, b.numero)
-                        : Integer.compare(a.id, b.id));
-
-                double centro = 0.0D;
-                double ancho = 0.0D;
-                for (int i = 0; i < juntos.size(); i++) {
-                    Marca m = juntos.get(i);
-                    centro += m.izquierda() + m.derecha();
-                    ancho += (m.der - m.izq) * m.tamanio;
-                    if (i > 0) ancho += HUECO_ENTRE_ENCIMADOS * m.tamanio;
-                }
-                centro /= juntos.size() * 2.0D;
-
-                double x = centro - ancho / 2.0D;
-                for (int i = 0; i < juntos.size(); i++) {
-                    Marca m = juntos.get(i);
-                    if (i > 0) x += HUECO_ENTRE_ENCIMADOS * m.tamanio;
-
-                    double nuevaIzquierda = x;
-                    m.corrimiento = (float) ((nuevaIzquierda - m.centroX) / m.tamanio - m.izq);
-
-                    x += (m.der - m.izq) * m.tamanio;
-                }
+                float atenuado = 1.0F - (1.0F - OPACIDAD_ENCIMADOS) * info;
+                otra.atenuado = Math.min(otra.atenuado, atenuado);
             }
         }
     }
 
-    private static boolean seEnciman(Marca a, Marca b) {
-        return a.izquierda() < b.derecha() && b.izquierda() < a.derecha()
-                && a.abajo() < b.arriba() && b.abajo() < a.arriba();
-    }
+    private static boolean tapa(Marca abierta, Marca otra) {
+        boolean infoOtra = !INFO_SOLO_AL_MIRAR || otra.mirando > 0.0F;
 
-    private static int raiz(int[] grupo, int i) {
-        while (grupo[i] != i) {
-            grupo[i] = grupo[grupo[i]];
-            i = grupo[i];
-        }
-        return i;
-    }
+        double izq = infoOtra ? otra.izquierda() : otra.iconoIzquierda();
+        double der = infoOtra ? otra.derecha() : otra.iconoDerecha();
+        double arr = infoOtra ? otra.arriba() : otra.iconoArriba();
+        double aba = infoOtra ? otra.abajo() : otra.iconoAbajo();
 
-    private static void unir(int[] grupo, int a, int b) {
-        grupo[raiz(grupo, a)] = raiz(grupo, b);
+        return abierta.izquierda() < der && izq < abierta.derecha()
+                && abierta.abajo() < arr && aba < abierta.arriba();
     }
 
     @Nullable
@@ -441,7 +444,7 @@ public class DropWaypointOverlay {
         double mejorDistancia = Double.MAX_VALUE;
 
         for (Marca m : marcas) {
-            boolean abierta = !INFO_SOLO_AL_MIRAR || ENFOQUE.getOrDefault(m.id, 0.0F) > 0.5F;
+            boolean abierta = !INFO_SOLO_AL_MIRAR || ENFOQUE.getOrDefault(m.clave, 0.0F) > 0.5F;
 
             double izq = abierta ? m.izquierda() : m.iconoIzquierda();
             double der = abierta ? m.derecha() : m.iconoDerecha();
@@ -469,22 +472,21 @@ public class DropWaypointOverlay {
 
         float info = INFO_SOLO_AL_MIRAR ? mirando : 1.0F;
 
-        float alfaIcono = OPACIDAD_ICONO + (OPACIDAD_ICONO_MIRANDO - OPACIDAD_ICONO) * mirando;
-        float alfaTexto = INFO_SOLO_AL_MIRAR
+        float alfaIcono = (OPACIDAD_ICONO + (OPACIDAD_ICONO_MIRANDO - OPACIDAD_ICONO) * mirando) * marca.atenuado;
+        float alfaTexto = (INFO_SOLO_AL_MIRAR
                 ? OPACIDAD_TEXTO_MIRANDO * mirando
-                : OPACIDAD_TEXTO + (OPACIDAD_TEXTO_MIRANDO - OPACIDAD_TEXTO) * mirando;
-        float alfaFondo = FONDO ? OPACIDAD_FONDO * info : 0.0F;
+                : OPACIDAD_TEXTO + (OPACIDAD_TEXTO_MIRANDO - OPACIDAD_TEXTO) * mirando) * marca.atenuado;
+        float alfaFondo = FONDO ? OPACIDAD_FONDO * info * marca.atenuado : 0.0F;
 
         pose.pushPose();
         pose.translate(marca.dibujo.x, marca.dibujo.y, marca.dibujo.z);
         pose.mulPose(camara.rotation());
         pose.scale(-marca.pixel, -marca.pixel, marca.pixel);
-        pose.translate(marca.corrimiento, 0.0F, 0.0F);
 
         if (alfaFondo > 0.004F) fondo(pose, buffers, fuente, marca, alfaFondo);
 
-        float y = -marca.total + marca.margenY;
-        icono(pose, buffers, marca.anchoIcono, marca.altoIcono, y, alfaIcono);
+        float y = marca.sup + marca.margenY;
+        icono(pose, buffers, marca.textura, marca.anchoIcono, marca.altoIcono, y, alfaIcono);
 
         if (alfaTexto >= 0.1F) {
             y += marca.altoIcono + marca.hueco;
@@ -555,7 +557,12 @@ public class DropWaypointOverlay {
         vc.vertex(m, x1, y0, z).color(r, g, b, a).uv2(LUZ_TOTAL).endVertex();
     }
 
-    private static float altoLinea(Font fuente, float escala) {
+    public static String textoDistancia(double metros) {
+        String texto = String.format(Locale.ROOT, "%." + Math.max(0, DECIMALES_DISTANCIA) + "f", metros);
+        return texto + SUFIJO_DISTANCIA;
+    }
+
+    public static float altoLinea(Font fuente, float escala) {
         return (fuente.lineHeight - 1) * escala;
     }
 
@@ -576,7 +583,7 @@ public class DropWaypointOverlay {
         return 1.0D;
     }
 
-    private static float suavizar(int id, float objetivo, float pasado) {
+    private static float suavizar(String id, float objetivo, float pasado) {
         if (TRANSICION_SEGUNDOS <= 0.0F) {
             ENFOQUE.put(id, objetivo);
             return objetivo;
@@ -592,9 +599,9 @@ public class DropWaypointOverlay {
         return actual;
     }
 
-    private static void icono(PoseStack pose, MultiBufferSource buffers, float ancho, float alto, float y,
-                              float opacidad) {
-        RenderType tipo = A_TRAVES_DE_PAREDES ? RenderType.textSeeThrough(TEXTURA) : RenderType.text(TEXTURA);
+    private static void icono(PoseStack pose, MultiBufferSource buffers, ResourceLocation textura, float ancho,
+                              float alto, float y, float opacidad) {
+        RenderType tipo = A_TRAVES_DE_PAREDES ? RenderType.textSeeThrough(textura) : RenderType.text(textura);
         VertexConsumer vc = buffers.getBuffer(tipo);
 
         Matrix4f m = pose.last().pose();
@@ -638,8 +645,7 @@ public class DropWaypointOverlay {
         return (a << 24) | (color & 0xFFFFFF);
     }
 
-    private static String formatear(int ticks) {
-        int segundos = (ticks + 19) / 20;
-        return String.format("%d:%02d", segundos / 60, segundos % 60);
+    public static String formatear(int ticks) {
+        return TiposWaypoint.formatear(ticks);
     }
 }

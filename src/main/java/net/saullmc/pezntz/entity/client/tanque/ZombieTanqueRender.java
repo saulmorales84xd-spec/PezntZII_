@@ -7,6 +7,7 @@ import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.ResourceLocation;
 import net.saullmc.pezntz.PezntZMod;
 import net.saullmc.pezntz.entity.client.ModModelLayers;
+import net.saullmc.pezntz.entity.client.OjosBrillantesLayer;
 import net.saullmc.pezntz.entity.client.hinchado.ZombieHinchadoModel;
 import net.saullmc.pezntz.entity.custom.ZombieHinchado;
 import net.saullmc.pezntz.entity.custom.ZombieTanque;
@@ -21,9 +22,12 @@ public class ZombieTanqueRender extends MobRenderer<ZombieTanque, ZombieTanqueMo
             new ResourceLocation(PezntZMod.MOD_ID, "textures/entity/zombietanque/zombie_tanque_amarillo.png")
     };
 
+    public static final ResourceLocation OJOS = OjosBrillantesLayer.textura("zombietanque/zombie_tanque_ojos.png");
+
     public ZombieTanqueRender(EntityRendererProvider.Context pContext) {
         super(pContext, new ZombieTanqueModel<>(pContext.bakeLayer(ModModelLayers.ZOMBIE_TANQUE_LAYER)), 2f);
         this.shadowRadius = 0.0F;
+        this.addLayer(new OjosBrillantesLayer<>(this, OJOS));
     }
 
     @Override

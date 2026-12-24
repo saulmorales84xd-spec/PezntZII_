@@ -23,13 +23,18 @@ import net.minecraft.world.phys.Vec3;
 import net.saullmc.pezntz.PezntZMod;
 import net.saullmc.pezntz.client.DropCliente;
 import net.saullmc.pezntz.client.KeyBindingHandler;
+import net.saullmc.pezntz.client.WaypointsCliente;
+import net.saullmc.pezntz.client.hud.DropWaypointOverlay;
+import net.saullmc.pezntz.waypoint.TipoWaypoint;
 import net.saullmc.pezntz.mapa.DatosMapa;
 import net.saullmc.pezntz.mapa.MapaInfo;
 import net.saullmc.pezntz.mapa.MarcadorMapa;
 import org.joml.Matrix4f;
 
 import javax.annotation.Nullable;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 public class MapaScreen extends Screen {
@@ -74,16 +79,30 @@ public class MapaScreen extends Screen {
 
     public static final boolean MOSTRAR_DROPS = true;
     public static final boolean MOSTRAR_MARCADORES = true;
+    public static final boolean MOSTRAR_WAYPOINTS = true;
 
     public static final float ICONO_TAMANIO = 16.0F;
 
     public static final float ESCALA_DROPS = 1.0F;
     public static final float ESCALA_MARCADORES = 1.0F;
+    public static final float ESCALA_WAYPOINTS = 1.0F;
 
     public static final float ICONO_CRECER_CON_ZOOM = 0.0F;
 
     public static final float ICONO_MINIMO = 6.0F;
     public static final float ICONO_MAXIMO = 64.0F;
+
+    public static final boolean MOSTRAR_ETIQUETAS = true;
+
+    public static final boolean ETIQUETAS_SOLO_AL_PASAR_RATON = false;
+
+    public static final boolean ETIQUETA_NOMBRE = true;
+    public static final boolean ETIQUETA_DISTANCIA = true;
+    public static final boolean ETIQUETA_CONTADOR = false;
+
+    public static final float ESCALA_ETIQUETA = 1.0F;
+
+    public static final float OPACIDAD_ETIQUETAS_TAPADAS = 0.2F;
 
     public static final boolean MOSTRAR_JUGADOR = true;
 
@@ -101,6 +120,59 @@ public class MapaScreen extends Screen {
     private static double vistaX;
     private static double vistaZ;
     private static double vistaZoom;
+
+    private static final float Z_FONDOS = 20.0F;
+    private static final float Z_ICONOS = 50.0F;
+    private static final float Z_TEXTOS = 250.0F;
+    private static final float Z_ENCIMA = 260.0F;
+
+    private interface Icono {
+        void dibujar(GuiGraphics g, float z, float opacidad);
+    }
+
+    private record Linea(String texto, int color, float escala) {
+    }
+
+    private record Fila(float izq, float der, float arriba, float abajo) {
+    }
+
+    private record Texto(String texto, int color, float escala, float x, float y) {
+    }
+
+    private static final class Punto {
+        String nombre;
+        float x;
+        float y;
+        float ancho;
+        float alto;
+        Icono icono;
+
+        final List<Fila> filas = new ArrayList<>();
+        final List<Texto> textos = new ArrayList<>();
+
+        float izq;
+        float der;
+        float arriba;
+        float abajo;
+
+        boolean tocaIcono(double mx, double my) {
+            return mx >= this.x - this.ancho / 2.0F && mx <= this.x + this.ancho / 2.0F
+                    && my >= this.y - this.alto / 2.0F && my <= this.y + this.alto / 2.0F;
+        }
+
+        boolean tocaEtiqueta(double mx, double my) {
+            return mx >= this.izq && mx <= this.der && my >= this.arriba && my <= this.abajo;
+        }
+
+        boolean seEncimaCon(Punto otro, boolean soloIcono) {
+            float izq = soloIcono ? this.x - this.ancho / 2.0F : this.izq;
+            float der = soloIcono ? this.x + this.ancho / 2.0F : this.der;
+            float arriba = soloIcono ? this.y - this.alto / 2.0F : this.arriba;
+            float abajo = soloIcono ? this.y + this.alto / 2.0F : this.abajo;
+
+            return izq < otro.der && otro.izq < der && arriba < otro.abajo && otro.arriba < abajo;
+        }
+    }
 
     private final Map<String, ItemStack> iconos = new HashMap<>();
 
@@ -354,51 +426,284 @@ public class MapaScreen extends Screen {
         if (!mc.level.dimension().location().toString().equals(d.dimension)) return null;
 
         float factor = (float) Math.pow(this.zoom / zoomMinimo(d), ICONO_CRECER_CON_ZOOM);
-        boolean raton = dentroPanel(mouseX, mouseY);
+        Vec3 jugador = mc.player == null ? null : mc.player.position();
 
-        String encima = null;
+        List<Punto> puntos = new ArrayList<>();
 
         if (MOSTRAR_MARCADORES) {
             for (MarcadoresMapa.Marcador m : MarcadoresMapa.FIJOS) {
                 float tamanio = tamanio(factor * ESCALA_MARCADORES * m.escala());
+                float alto = tamanio * m.texturaAlto() / (float) Math.max(1, m.texturaAncho());
+                double mx = m.x() + 0.5D;
+                double mz = m.z() + 0.5D;
 
-                if (textura(g, m.x() + 0.5D, m.z() + 0.5D, m.textura(), m.texturaAncho(), m.texturaAlto(), tamanio)
-                        && raton && sobre(m.x() + 0.5D, m.z() + 0.5D, tamanio, mouseX, mouseY)) {
-                    encima = m.nombre();
-                }
+                agregar(puntos, mx, mz, tamanio, alto, m.nombre(), m.colorNombre(), distanciaPlana(jugador, mx, mz), 0,
+                        (gg, z, opacidad) -> textura(gg, mx, mz, m.textura(), m.texturaAncho(), m.texturaAlto(),
+                                tamanio, z, opacidad));
             }
 
             for (MarcadorMapa m : MapaCliente.marcadores()) {
                 float tamanio = tamanio(factor * ESCALA_MARCADORES);
+                double mx = m.x() + 0.5D;
+                double mz = m.z() + 0.5D;
 
-                boolean dibujado;
+                Icono icono;
                 if (m.icono().endsWith(".png")) {
                     ResourceLocation tex = ResourceLocation.tryParse(m.icono());
-                    dibujado = tex != null && textura(g, m.x() + 0.5D, m.z() + 0.5D, tex, 16, 16, tamanio);
+                    if (tex == null) continue;
+                    icono = (gg, z, opacidad) -> textura(gg, mx, mz, tex, 16, 16, tamanio, z, opacidad);
                 } else {
-                    dibujado = item(g, m.x() + 0.5D, m.z() + 0.5D, icono(m.icono()), tamanio);
+                    ItemStack stack = icono(m.icono());
+                    if (stack.isEmpty()) continue;
+                    icono = (gg, z, opacidad) -> item(gg, mx, mz, stack, tamanio, z);
                 }
 
-                if (dibujado && raton && sobre(m.x() + 0.5D, m.z() + 0.5D, tamanio, mouseX, mouseY)) {
-                    encima = m.nombre();
-                }
+                agregar(puntos, mx, mz, tamanio, tamanio, m.nombre(), DropWaypointOverlay.COLOR_NOMBRE,
+                        distanciaPlana(jugador, mx, mz), 0, icono);
             }
         }
 
         if (MOSTRAR_DROPS) {
             float tamanio = tamanio(factor * ESCALA_DROPS);
+            float alto = tamanio * ICONO_DROP_ALTO / (float) Math.max(1, ICONO_DROP_ANCHO);
 
             for (Map.Entry<Integer, DropCliente.Dato> entrada : DropCliente.activos().entrySet()) {
                 Vec3 pos = DropCliente.techo(entrada.getKey(), entrada.getValue(), partialTick);
 
-                if (textura(g, pos.x, pos.z, ICONO_DROP, ICONO_DROP_ANCHO, ICONO_DROP_ALTO, tamanio)
-                        && raton && sobre(pos.x, pos.z, tamanio, mouseX, mouseY)) {
-                    encima = NOMBRE_DROP;
-                }
+                int numero = entrada.getValue().numero();
+                String nombre = DropWaypointOverlay.NUMERO_EN_NOMBRE && numero > 0 ? NOMBRE_DROP + " " + numero : NOMBRE_DROP;
+
+                double metros = jugador == null ? -1.0D
+                        : jugador.distanceTo(pos.add(0.0D, DropWaypointOverlay.SEPARACION_HITBOX, 0.0D));
+
+                int ticks = (int) Math.max(0L, entrada.getValue().tiempoApertura() - mc.level.getGameTime());
+
+                agregar(puntos, pos.x, pos.z, tamanio, alto, nombre, DropWaypointOverlay.COLOR_NOMBRE, metros, ticks,
+                        (gg, z, opacidad) -> textura(gg, pos.x, pos.z, ICONO_DROP, ICONO_DROP_ANCHO, ICONO_DROP_ALTO,
+                                tamanio, z, opacidad));
             }
         }
 
-        return encima;
+        if (MOSTRAR_WAYPOINTS) {
+            for (WaypointsCliente.Waypoint w : WaypointsCliente.enDimension(d.dimension)) {
+                TipoWaypoint tipo = w.tipo();
+                float tamanio = tamanio(factor * ESCALA_WAYPOINTS);
+                float alto = tamanio * tipo.texturaAlto() / (float) Math.max(1, tipo.texturaAncho());
+
+                Vec3 ancla = w.ancla();
+                double metros = jugador == null ? -1.0D : jugador.distanceTo(ancla);
+
+                agregar(puntos, ancla.x, ancla.z, tamanio, alto, w.nombre(), DropWaypointOverlay.COLOR_NOMBRE, metros,
+                        w.ticksRestantes(mc.level.getGameTime()),
+                        (gg, z, opacidad) -> textura(gg, ancla.x, ancla.z, tipo.textura(), tipo.texturaAncho(),
+                                tipo.texturaAlto(), tamanio, z, opacidad));
+            }
+        }
+
+        if (puntos.isEmpty()) return null;
+
+        Punto encima = dentroPanel(mouseX, mouseY) ? bajoElRaton(puntos, mouseX, mouseY) : null;
+
+        if (!MOSTRAR_ETIQUETAS) {
+            for (Punto p : puntos) p.icono.dibujar(g, Z_ICONOS, 1.0F);
+            return encima == null ? null : encima.nombre;
+        }
+
+        boolean todas = !ETIQUETAS_SOLO_AL_PASAR_RATON;
+
+        if (todas) {
+            for (Punto p : puntos) {
+                if (p != encima) fondo(g, p, opacidad(p, encima), Z_FONDOS);
+            }
+        }
+
+        for (Punto p : puntos) {
+            if (p != encima) p.icono.dibujar(g, Z_ICONOS, opacidad(p, encima));
+        }
+
+        if (todas) {
+            for (Punto p : puntos) {
+                if (p != encima) textos(g, p, opacidad(p, encima), Z_TEXTOS);
+            }
+        }
+
+        if (encima != null) {
+            fondo(g, encima, 1.0F, Z_ENCIMA);
+            encima.icono.dibujar(g, Z_ENCIMA + 10.0F, 1.0F);
+            textos(g, encima, 1.0F, Z_ENCIMA + 30.0F);
+        }
+
+        return null;
+    }
+
+    private void agregar(List<Punto> puntos, double mundoX, double mundoZ, float ancho, float alto, String nombre,
+                         int colorNombre, double metros, int ticksContador, Icono icono) {
+
+        float x = pantallaX(mundoX);
+        float y = pantallaY(mundoZ);
+        if (!visible(x, y, Math.max(ancho, alto))) return;
+
+        Punto p = new Punto();
+        p.nombre = nombre;
+        p.x = x;
+        p.y = y;
+        p.ancho = ancho;
+        p.alto = alto;
+        p.icono = icono;
+
+        List<Linea> lineas = new ArrayList<>();
+        if (ETIQUETA_NOMBRE && nombre != null && !nombre.isEmpty()) {
+            lineas.add(new Linea(nombre, colorNombre, DropWaypointOverlay.ESCALA_NOMBRE));
+        }
+        if (ETIQUETA_DISTANCIA && metros >= 0.0D) {
+            lineas.add(new Linea(DropWaypointOverlay.textoDistancia(metros), DropWaypointOverlay.COLOR_DISTANCIA,
+                    DropWaypointOverlay.ESCALA_DISTANCIA));
+        }
+        if (ETIQUETA_CONTADOR && ticksContador > 0) {
+            lineas.add(new Linea(DropWaypointOverlay.formatear(ticksContador), DropWaypointOverlay.COLOR_CONTADOR,
+                    DropWaypointOverlay.ESCALA_CONTADOR));
+        }
+
+        medir(p, lineas);
+        puntos.add(p);
+    }
+
+    private void medir(Punto p, List<Linea> lineas) {
+        float s = ESCALA_ETIQUETA;
+        boolean conFondo = DropWaypointOverlay.FONDO;
+
+        float margenX = conFondo ? DropWaypointOverlay.FONDO_MARGEN_X * s : 0.0F;
+        float margenY = conFondo ? DropWaypointOverlay.FONDO_MARGEN_Y * s : 0.0F;
+        float huecoIcono = lineas.isEmpty() ? 0.0F : DropWaypointOverlay.HUECO_TRAS_MARCA * s;
+        float huecoLineas = DropWaypointOverlay.HUECO_ENTRE_LINEAS * s;
+
+        float contenido = p.y - p.alto / 2.0F;
+        float arriba = contenido - margenY;
+
+        p.izq = p.x - p.ancho / 2.0F - margenX;
+        p.der = p.x + p.ancho / 2.0F + margenX;
+        p.arriba = arriba;
+
+        int filas = 1 + lineas.size();
+        for (int i = 0; i < filas; i++) {
+            float izq;
+            float der;
+            float alto;
+            float hueco;
+
+            if (i == 0) {
+                izq = p.x - p.ancho / 2.0F;
+                der = p.x + p.ancho / 2.0F;
+                alto = p.alto;
+                hueco = huecoIcono;
+            } else {
+                Linea linea = lineas.get(i - 1);
+                float escala = DropWaypointOverlay.ESCALA_TEXTO * linea.escala() * s;
+                float ancho = this.font.width(linea.texto()) * escala;
+
+                izq = p.x - ancho / 2.0F;
+                der = izq + ancho - escala;
+                alto = DropWaypointOverlay.altoLinea(this.font, escala);
+                hueco = huecoLineas;
+
+                p.textos.add(new Texto(linea.texto(), linea.color(), escala, izq, contenido));
+            }
+
+            boolean ultima = i == filas - 1;
+            float abajo = ultima ? contenido + alto + margenY : contenido + alto + hueco / 2.0F;
+
+            p.filas.add(new Fila(izq - margenX, der + margenX, arriba, abajo));
+            p.izq = Math.min(p.izq, izq - margenX);
+            p.der = Math.max(p.der, der + margenX);
+
+            arriba = abajo;
+            contenido += alto + hueco;
+        }
+
+        p.abajo = arriba;
+    }
+
+    @Nullable
+    private Punto bajoElRaton(List<Punto> puntos, int mouseX, int mouseY) {
+        Punto mejor = null;
+        double mejorDistancia = Double.MAX_VALUE;
+
+        for (Punto p : puntos) {
+            if (!p.tocaIcono(mouseX, mouseY)) continue;
+
+            double dx = mouseX - p.x;
+            double dy = mouseY - p.y;
+            double distancia = dx * dx + dy * dy;
+
+            if (distancia <= mejorDistancia) {
+                mejorDistancia = distancia;
+                mejor = p;
+            }
+        }
+
+        if (mejor != null || !MOSTRAR_ETIQUETAS || ETIQUETAS_SOLO_AL_PASAR_RATON) return mejor;
+
+        for (Punto p : puntos) {
+            if (p.tocaEtiqueta(mouseX, mouseY)) mejor = p;
+        }
+
+        return mejor;
+    }
+
+    private static float opacidad(Punto p, @Nullable Punto encima) {
+        if (encima == null || p == encima) return 1.0F;
+        return p.seEncimaCon(encima, ETIQUETAS_SOLO_AL_PASAR_RATON) ? OPACIDAD_ETIQUETAS_TAPADAS : 1.0F;
+    }
+
+    private void fondo(GuiGraphics g, Punto p, float opacidad, float z) {
+        if (!DropWaypointOverlay.FONDO) return;
+
+        float alfa = DropWaypointOverlay.OPACIDAD_FONDO * opacidad;
+        if (alfa <= 0.004F) return;
+
+        int a = Math.max(0, Math.min(255, Math.round(alfa * 255.0F)));
+        int color = (a << 24) | (DropWaypointOverlay.COLOR_FONDO & 0xFFFFFF);
+
+        if (!DropWaypointOverlay.FONDO_PEGADO) {
+            rect(g, p.izq, p.arriba, p.der, p.abajo, z, color);
+            return;
+        }
+
+        for (Fila fila : p.filas) {
+            rect(g, fila.izq(), fila.arriba(), fila.der(), fila.abajo(), z, color);
+        }
+    }
+
+    private void textos(GuiGraphics g, Punto p, float opacidad, float z) {
+        int a = Math.max(26, Math.min(255, Math.round(opacidad * 255.0F)));
+
+        for (Texto texto : p.textos) {
+            g.pose().pushPose();
+            g.pose().translate(texto.x(), texto.y(), z);
+            g.pose().scale(texto.escala(), texto.escala(), 1.0F);
+            g.drawString(this.font, texto.texto(), 0, 0, (a << 24) | (texto.color() & 0xFFFFFF),
+                    DropWaypointOverlay.SOMBRA_TEXTO);
+            g.pose().popPose();
+        }
+    }
+
+    private static void rect(GuiGraphics g, float x0, float y0, float x1, float y1, float z, int color) {
+        final float precision = 16.0F;
+
+        g.pose().pushPose();
+        g.pose().translate(0.0F, 0.0F, z);
+        g.pose().scale(1.0F / precision, 1.0F / precision, 1.0F);
+        g.fill(Math.round(x0 * precision), Math.round(y0 * precision),
+                Math.round(x1 * precision), Math.round(y1 * precision), color);
+        g.pose().popPose();
+    }
+
+    private static double distanciaPlana(@Nullable Vec3 jugador, double x, double z) {
+        if (jugador == null) return -1.0D;
+
+        double dx = jugador.x - x;
+        double dz = jugador.z - z;
+        return Math.sqrt(dx * dx + dz * dz);
     }
 
     private void dibujarJugador(GuiGraphics g, DatosMapa d, float partialTick) {
@@ -464,59 +769,48 @@ public class MapaScreen extends Screen {
         return Math.max(ICONO_MINIMO, Math.min(ICONO_MAXIMO, ICONO_TAMANIO * factor));
     }
 
-    private boolean sobre(double mundoX, double mundoZ, float tamanio, int mouseX, int mouseY) {
-        float x = pantallaX(mundoX);
-        float y = pantallaY(mundoZ);
-        float mitad = tamanio / 2.0F;
-
-        return mouseX >= x - mitad && mouseX <= x + mitad && mouseY >= y - mitad && mouseY <= y + mitad;
-    }
-
     private boolean visible(float x, float y, float tamanio) {
         float margen = tamanio;
         return x >= this.panelX - margen && x <= this.panelX + this.panelLado + margen
                 && y >= this.panelY - margen && y <= this.panelY + this.panelLado + margen;
     }
 
-    private boolean textura(GuiGraphics g, double mundoX, double mundoZ, ResourceLocation textura,
-                            int texturaAncho, int texturaAlto, float tamanio) {
+    private void textura(GuiGraphics g, double mundoX, double mundoZ, ResourceLocation textura,
+                         int texturaAncho, int texturaAlto, float tamanio, float z, float opacidad) {
 
         float x = pantallaX(mundoX);
         float y = pantallaY(mundoZ);
-        if (!visible(x, y, tamanio)) return false;
 
         float ancho = tamanio;
         float alto = tamanio * texturaAlto / (float) Math.max(1, texturaAncho);
 
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
-        RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+        RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, opacidad);
 
         g.pose().pushPose();
-        g.pose().translate(x - ancho / 2.0F, y - alto / 2.0F, 50.0F);
+        g.pose().translate(x - ancho / 2.0F, y - alto / 2.0F, z);
         g.pose().scale(ancho / texturaAncho, alto / texturaAlto, 1.0F);
         g.blit(textura, 0, 0, 0.0F, 0.0F, texturaAncho, texturaAlto, texturaAncho, texturaAlto);
         g.pose().popPose();
 
+        RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
         RenderSystem.disableBlend();
-        return true;
     }
 
-    private boolean item(GuiGraphics g, double mundoX, double mundoZ, ItemStack stack, float tamanio) {
-        if (stack.isEmpty()) return false;
+    private void item(GuiGraphics g, double mundoX, double mundoZ, ItemStack stack, float tamanio, float z) {
+        if (stack.isEmpty()) return;
 
         float x = pantallaX(mundoX);
         float y = pantallaY(mundoZ);
-        if (!visible(x, y, tamanio)) return false;
 
         float escala = tamanio / 16.0F;
 
         g.pose().pushPose();
-        g.pose().translate(x - tamanio / 2.0F, y - tamanio / 2.0F, 50.0F);
-        g.pose().scale(escala, escala, 1.0F);
+        g.pose().translate(x - tamanio / 2.0F, y - tamanio / 2.0F, z - 150.0F * escala);
+        g.pose().scale(escala, escala, escala);
         g.renderItem(stack, 0, 0);
         g.pose().popPose();
-        return true;
     }
 
     private ItemStack icono(String id) {

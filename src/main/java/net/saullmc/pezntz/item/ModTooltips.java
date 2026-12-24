@@ -145,7 +145,7 @@ public class ModTooltips {
                 "Cocina este material cósmico para", "conseguir nuevos objetos que", "te serviran mas adelante.");
 
         registrar(ModItems.PEZNSINITA_INGOT.get(),
-                "Material muy resistente que", "puedes conseguirlo cocinando " + BR + BYI + "Meteorito de Peznsinita." + BR + GRIS +
+                "Material muy resistente que", "puedes conseguirlo cocinando " + BR + GRIS + "un " + BYI + "Bloque de Peznsinita." + BR + GRIS +
                         "Ideal para fabricar curas,", "herramientas y armaduras.");
 
         registrar(ModItems.TITANIUM_BRUTE.get(),
@@ -481,6 +481,9 @@ public class ModTooltips {
                 "Combina este material con otros ", "recursos para obtener nuevos ", "objetos.",
                 "Puedes encontrarlo en " + BYI + "barriles," + BR + RESET + "y " + BYI + "contenedores.");
 
+        registrar(Items.ROTTEN_FLESH,
+                "Cocínala en un Horno para", "obtener " + ITEMS + "Carbón Nítrido");
+
         registrar(ModItems.INFO_REGLAS.get(),
                 ROJO_OSCURO + "✞ Avancen juntos: " + GRIS + "En estas calles, un jugador aislado", "es un jugador muerto. Mantengan la formación y no ",
                 "se separen del grupo." + BR + BR + ROJO_OSCURO + "✞ Cooperación absoluta: " + GRIS + "Compartan recursos, munición", "y suministros médicos. " +
@@ -498,16 +501,31 @@ public class ModTooltips {
         registrar(ModItems.INFO_VIDA.get(),
                 VIDA + "♡ Zonas Corporales: " + GRIS + "Tu cuerpo se divide en 4 partes que ", "debes atender y curar por separado si quieres recuperar ","tu salud y volver a regenerar vida. ",
                 BR + VIDA + "♡ Menú Médico: " + GRIS + "Presiona la tecla " + KEYS + "H " + GRIS + "para abrir el menú de ", "curación y revisar el estado de cada zona afectada. ",
-                BR + VIDA +"♡ Levantar Caídos: " + GRIS + "Si un compañero cae abatido, acércate ", "y mantén " + KEYS + "Clic Derecho" + GRIS + "sobre él para ayudarlo a ", "levantarse y seguir en combate.");
+                BR + VIDA +"♡ Levantar Caídos: " + GRIS + "Si un compañero cae abatido, acércate ", "y mantén " + KEYS + "Clic Derecho " + GRIS + "sobre él para ayudarlo a ", "levantarse y seguir en combate.");
 
         registrar(ModItems.MARCADOR_MINAS_AZUFRE.get(),
-                "Zona inestable con depósitos de Azufre.", "El ambiente es tóxico, po lo que requiere", "el " + BIO + "Traje de Bioseguridad " + GRIS + "completo para", "poder entrar de manera segura.");
+                "Zona inestable con depósitos de Azufre.", "El ambiente es tóxico, po lo que requiere", "el " + BIO + "Traje de Bioseguridad " + GRIS + "completo para", "poder entrar de manera segura.",
+                        BR + "Presiona " + KEYS + "O " + GRIS + "para ocultar los marcadores.");
 
         registrar(ModItems.MARCADOR_MINAS_TITANIO.get(),
-                "Zona inestable con depósitos de Titanio.", "El ambiente es tóxico, po lo que requiere", "el " + BIO + "Traje de Bioseguridad " + GRIS + "completo para", "poder entrar de manera segura.");
+                "Zona inestable con depósitos de Titanio.", "El ambiente es tóxico, po lo que requiere", "el " + BIO + "Traje de Bioseguridad " + GRIS + "completo para", "poder entrar de manera segura.",
+                        BR + "Presiona " + KEYS + "O " + GRIS + "para ocultar los marcadores.");
 
         registrar(ModItems.MARCADOR_DROP.get(),
-                "Cargamento Militar lanzado por vía", "aerea. Puede contener " + REC + "Munición," + BR + REC + "Armamento, Comida y Medicamentos");
+                "Cargamento Militar lanzado por vía", "aerea. Puede contener " + REC + "Munición," + BR + REC + "Armamento, Comida y Medicamentos",
+                        BR + "Presiona " + KEYS + "O " + GRIS + "para ocultar los marcadores.");
+
+        registrar(ModItems.LABORATORIO.get(),
+                "Instalación de contención vinculada al", "origen del virus. Zona clave para la historia.",
+                BR + "Presiona " + KEYS + "O " + GRIS + "para ocultar los marcadores.");
+
+        registrar(ModItems.CIUDAD.get(),
+                "Núcleo urbano en ruinas de Huatenolgo.", "Alta densidad de infectados y " + REC + "Botín", "valioso" + GRIS + " entre edificios colapsados.",
+                BR + "Presiona " + KEYS + "O " + GRIS + "para ocultar los marcadores.");
+
+        registrar(ModItems.GASOLINERA.get(),
+                "Estación de servicio abandonada.", "Buena fuente de " + REC + "Combustible, " + BR + REC + "Chatarra y Suministros " + GRIS + "básicos.",
+                BR + "Presiona " + KEYS + "O " + GRIS + "para ocultar los marcadores.");
 
         registrar(ModItems.INFO_CABEZA.get(),
                 "Si recibes daño de Fuego, Lava, Caída, del Fundidor", "o Explosiones, tendrás diferentes efectos según", "cúantos puntos de vida tengas en cada parte del", "cuerpo."
@@ -535,12 +553,37 @@ public class ModTooltips {
                 KEYS + "[Click Derecho] " + NUM + Prensa.CLICKS_NECESARIOS + " veces " + GRIS + "para prensarla",
                 "y conseguir " + ITEMS + "Chatarra Reforzada" + GRIS + ".");
 
+        registrar(ModBlocks.BARRIL_1.get(),
+                "Rompe este bloque con una " + ZOM + "Palanca " + GRIS + "para",
+                        "obtener nuevos objetos." + BR + BR + "Puedes encontrarlos en toda la isla.");
+
+        registrar(ModBlocks.CAJA_2.get(),
+                "Rompe este bloque para obtener nuevos",
+                        "objetos."+ BR + BR + "Puedes encontrarlos en toda la isla.");
+
+        registrar(ModBlocks.CAJON_DOBLE.get(),
+                "Contenedor abandonado tras la", "infección.",
+                        "Suele guardar comida, y objetos", "útiles.");
+
+        registrar(ModBlocks.CAJA_MILITAR.get(),
+                "Caja de suministros de una base", "militar.",
+                "Puede contener armas, munición y", "accesorios.");
+
+        registrar(ModBlocks.CUERPO_3.get(),
+                "Restos de un sobreviviente que ", "no tuvo suerte.",
+                        "Revisa sus pertenencias, a él ", "ya no le sirven.");
+
         registrar(ModBlocks.METEORITO.get(),
                 "Roca que cayó del espacio.");
 
         registrar(ModBlocks.METEORITO_PEZNSINITA.get(),
                 "Roca que cayó del espacio con",
                 PEZ + "Peznsinita " + GRIS + "en su interior.");
+
+        registrar(ModBlocks.GAS_STATION.get(),
+                "Llena tu bidon pulsando " + KEYS + "Click Derecho",
+                        "Esta estación tiene una capacidad de" + BR + MOBS + "1500. " + GRIS +
+                        "puntos de combustible.");
 
         colorNombre(ModBlocks.METEORITO_PEZNSINITA.get(), 0xff7625);
 

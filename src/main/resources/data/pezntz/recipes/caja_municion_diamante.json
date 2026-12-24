@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MCM",
+    "M M",
+    "MMM"
+  ],
+  "key": {
+    "M": {
+      "item": "pezntz:chatarra_reforzada"
+    },
+    "C": {
+      "item": "pezntz:titanium_ingot"
+    }
+  },
+  "result": {
+    "item": "tacz:ammo_box",
+    "nbt": {
+      "Level": 2
+    }
+  }
+}

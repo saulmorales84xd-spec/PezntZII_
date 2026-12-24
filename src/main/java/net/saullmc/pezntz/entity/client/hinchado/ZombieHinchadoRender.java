@@ -7,6 +7,7 @@ import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.ResourceLocation;
 import net.saullmc.pezntz.PezntZMod;
 import net.saullmc.pezntz.entity.client.ModModelLayers;
+import net.saullmc.pezntz.entity.client.OjosBrillantesLayer;
 import net.saullmc.pezntz.entity.custom.ZombieHinchado;
 
 import java.util.Map;
@@ -21,9 +22,12 @@ public class ZombieHinchadoRender extends MobRenderer<ZombieHinchado, ZombieHinc
             new ResourceLocation(PezntZMod.MOD_ID, "textures/entity/zombiehinchado/zombie_hinchado_rosa.png")
     };
 
+    public static final ResourceLocation OJOS = OjosBrillantesLayer.textura("zombiehinchado/zombie_hinchado_ojos.png");
+
     public ZombieHinchadoRender(EntityRendererProvider.Context pContext) {
         super(pContext, new ZombieHinchadoModel<>(pContext.bakeLayer(ModModelLayers.ZOMBIE_HINCHADO_LAYER)), 2f);
         this.shadowRadius = 0.0F;
+        this.addLayer(new OjosBrillantesLayer<>(this, OJOS));
     }
 
     @Override

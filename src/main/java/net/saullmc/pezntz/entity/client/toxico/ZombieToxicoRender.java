@@ -7,6 +7,7 @@ import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.ResourceLocation;
 import net.saullmc.pezntz.PezntZMod;
 import net.saullmc.pezntz.entity.client.ModModelLayers;
+import net.saullmc.pezntz.entity.client.OjosBrillantesLayer;
 import net.saullmc.pezntz.entity.custom.ZombieToxico;
 
 public class ZombieToxicoRender extends MobRenderer<ZombieToxico, ZombieToxicoModel<ZombieToxico>> {
@@ -19,9 +20,12 @@ public class ZombieToxicoRender extends MobRenderer<ZombieToxico, ZombieToxicoMo
             new ResourceLocation(PezntZMod.MOD_ID, "textures/entity/zombietoxico/zombie_toxico_5.png")
     };
 
+    public static final ResourceLocation OJOS = OjosBrillantesLayer.textura("zombietoxico/zombie_toxico_ojos.png");
+
     public ZombieToxicoRender(EntityRendererProvider.Context pContext) {
         super(pContext, new ZombieToxicoModel<>(pContext.bakeLayer(ModModelLayers.ZOMBIE_TOXICO_LAYER)), 2f);
         this.shadowRadius = 0.0F;
+        this.addLayer(new OjosBrillantesLayer<>(this, OJOS));
     }
 
     @Override

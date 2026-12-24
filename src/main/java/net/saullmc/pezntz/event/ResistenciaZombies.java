@@ -23,7 +23,7 @@ import net.saullmc.pezntz.entity.custom.ZombieToxico;
 @Mod.EventBusSubscriber(modid = PezntZMod.MOD_ID)
 public class ResistenciaZombies {
 
-    public static final float RESISTENCIA_PROYECTILES = 0.30F;
+    public static final float RESISTENCIA_PROYECTILES = 0.40F;
 
     public static final boolean SOLO_BALAS_TACZ = false;
 

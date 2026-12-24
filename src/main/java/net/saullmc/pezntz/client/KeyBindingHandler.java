@@ -60,6 +60,14 @@ public class KeyBindingHandler {
             "category.pezntz.keys"
     );
 
+    public static final KeyMapping WAYPOINTS_KEY = new KeyMapping(
+            "key.pezntz.waypoints",
+            KeyConflictContext.IN_GAME,
+            InputConstants.Type.KEYSYM,
+            GLFW.GLFW_KEY_O,
+            "category.pezntz.keys"
+    );
+
     @SubscribeEvent
     public static void registerKeyBindings(RegisterKeyMappingsEvent event) {
         event.register(MEDICAL_GUI_KEY);
@@ -67,6 +75,7 @@ public class KeyBindingHandler {
         event.register(CAMBIAR_ASIENTO_KEY);
         event.register(MENU_KEY);
         event.register(MAPA_KEY);
+        event.register(WAYPOINTS_KEY);
     }
 
     @Mod.EventBusSubscriber(modid = "pezntz", bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
@@ -84,6 +93,12 @@ public class KeyBindingHandler {
             if (MAPA_KEY.consumeClick()) {
                 if (mc.player != null && mc.screen == null) {
                     mc.setScreen(new net.saullmc.pezntz.client.map.MapaScreen());
+                }
+            }
+
+            if (WAYPOINTS_KEY.consumeClick()) {
+                if (mc.player != null && mc.screen == null) {
+                    net.saullmc.pezntz.client.hud.DropWaypointOverlay.alternarVisibles();
                 }
             }
 

@@ -32,9 +32,9 @@ public class GeneradorMapa {
 
     public static final int MS_POR_TICK = 20;
 
-    public static final int LADO_MAXIMO = 4096;
+    public static final int LADO_MAXIMO = 8192;
 
-    public static final int LADO_AUTOMATICO = 3072;
+    public static final int LADO_AUTOMATICO = 5000;
 
     public static final int AVISAR_CADA_PORCIENTO = 5;
 

@@ -115,6 +115,16 @@ public class NetworkHandler {
                 .decoder(MapaMarcadoresPacket::new)
                 .encoder(MapaMarcadoresPacket::toBytes)
                 .consumerMainThread(MapaMarcadoresPacket::handle).add();
+
+        net.messageBuilder(RecargarVehiculoPacket.class, id(), NetworkDirection.PLAY_TO_SERVER)
+                .decoder(RecargarVehiculoPacket::new)
+                .encoder(RecargarVehiculoPacket::toBytes)
+                .consumerMainThread(RecargarVehiculoPacket::handle).add();
+
+        net.messageBuilder(WaypointsPacket.class, id(), NetworkDirection.PLAY_TO_CLIENT)
+                .decoder(WaypointsPacket::new)
+                .encoder(WaypointsPacket::toBytes)
+                .consumerMainThread(WaypointsPacket::handle).add();
     }
 
     public static <MSG> void sendToDimension(MSG message, ResourceKey<Level> dimension) {

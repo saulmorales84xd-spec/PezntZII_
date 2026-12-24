@@ -48,6 +48,8 @@ public class ModOverlays {
 
         event.registerAboveAll("prensa_barra", ProcesadorBarOverlay.OVERLAY);
 
+        event.registerAboveAll("recarga_vehiculo", RecargaVehiculoOverlay.OVERLAY);
+
         event.registerAboveAll("cadaver_aviso", CadaverAvisoOverlay.OVERLAY);
     }
 }

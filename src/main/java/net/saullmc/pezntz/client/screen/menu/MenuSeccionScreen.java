@@ -13,6 +13,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.saullmc.pezntz.PezntZMod;
 import net.saullmc.pezntz.block.ModBlocks;
@@ -211,9 +212,12 @@ public class MenuSeccionScreen extends Screen {
             case 0 -> List.of(
                     new ItemMenu(ModItems.INFO_REGLAS.get()).en(40, -40).escala(1.35F),
                     new ItemMenu(ModItems.INFO_SERVER.get()).en(140, -37).escala(1F),
-                    new ItemMenu(ModItems.MARCADOR_MINAS_AZUFRE.get()).en(40, 0).escala(1.25F),
-                    new ItemMenu(ModItems.MARCADOR_DROP.get()).en(90, 0).escala(1.25F),
-                    new ItemMenu(ModItems.MARCADOR_MINAS_TITANIO.get()).en(140, 0).escala(1.25F),
+                    new ItemMenu(ModItems.MARCADOR_MINAS_AZUFRE.get()).en(105, 0).escala(1.25F),
+                    new ItemMenu(ModItems.MARCADOR_DROP.get()).en(135, 0).escala(1.25F),
+                    new ItemMenu(ModItems.MARCADOR_MINAS_TITANIO.get()).en(75, 0).escala(1.25F),
+                    new ItemMenu(ModItems.LABORATORIO.get()).en(165, 0).escala(1.25F),
+                    new ItemMenu(ModItems.CIUDAD.get()).en(45, 0).escala(1.25F),
+                    new ItemMenu(ModItems.GASOLINERA.get()).en(15, 0).escala(1.25F),
                     new ItemMenu(ModItems.INFO_CABEZA.get()).en(90, 40).escala(1.35F),
                     new ItemMenu(ModItems.INFO_CUERPO.get()).en(90, 70).escala(1.35F),
                     new ItemMenu(ModItems.INFO_BRAZOS.get()).en(105, 70).escala(1.35F),
@@ -227,10 +231,11 @@ public class MenuSeccionScreen extends Screen {
 
             case 1 -> List.of(
 
-                    new ItemMenu(ModItems.MUESTRA_VIRUS.get()).en(60, -60).escala(1.5F),
+                    new ItemMenu(ModItems.MUESTRA_VIRUS.get()).en(60, -56).escala(1.5F),
                     new ItemMenu(ModItems.FISHY.get()).en(90, -60).escala(1.5F),
                     new ItemMenu(ModItems.DOCUMENTOS_PEZNT.get()).en(120, -60).escala(1.5F),
 
+                    new ItemMenu(ModItems.JERINGA_VACIA.get()).en(-7000, -10).escala(1.25F).imagenItem(Blocks.GLASS, 0.7F,0.7F).imagenItem(Items.IRON_INGOT, 5.7F,0.7F).imagenItem(Blocks.GLASS, 10.7F,0.7F).imagenItem(Blocks.GLASS, 0.7F,5.7F).imagenItem(Items.IRON_INGOT, 5.7F,5.7F).imagenItem(Blocks.GLASS, 10.7F,5.7F).imagenItem(Items.IRON_INGOT, 5.7F,10.7F),
                     new ItemMenu(Items.GUNPOWDER).en(-70, -10).escala(1.25F).imagenItem(ModItems.CARBON_NITRIDO.get(), 0.7F,5.7F).imagenItem(ModItems.AZUFRE.get(), 5.7F,5.7F),
                     new ItemMenu(ModItems.TELA.get()).en(-40, -10).escala(1.25F),
                     new ItemMenu(ModItems.CHATARRA.get()).en(-10, -10).escala(1.25F),
@@ -251,7 +256,7 @@ public class MenuSeccionScreen extends Screen {
                     new ItemMenu(ModItems.BATERIAS.get()).en(110, 20).escala(1.25F),
                     new ItemMenu(ModItems.LANTERN.get()).en(140, 20).escala(1.25F).imagenItem(ModItems.CHATARRA.get(),5.7F, 0.7F).imagenItem(Items.IRON_INGOT, 0.7F, 5.7F).imagenItem(ModItems.BATERIAS.get(),5.7F, 5.7F).imagenItem(Items.IRON_INGOT,10.7F, 5.7F).imagenItem(Items.IRON_INGOT,5.7F, 10.7F),
                     new ItemMenu(ModItems.ABRELATAS.get()).en(170, 20).escala(1.25F).imagenItem(ModItems.CHATARRA.get(),10.7F, 0.7F).imagenItem(Items.IRON_INGOT,5.7F, 5.7F).imagenItem(Items.IRON_INGOT, 0.7F, 10.7F),
-                    new ItemMenu(ModItems.BIDON_GASOLINA.get()).en(200, 20).escala(1.25F).imagenItem(ModItems.BOTELLA_ALCOHOL.get(),0.7F, 0.7F).imagenItem(Items.IRON_INGOT,5.7F, 0.7F).imagenItem(ModItems.BOTELLA_ALCOHOL.get(), 10.7F, 0.7F).imagenItem(Items.LEATHER, 0.7F, 5.7F).imagenItem(ModItems.CINTA.get(), 5.7F, 5.7F).imagenItem(Items.LEATHER, 10.7F, 5.7F).imagenItem(Items.LEATHER, 0.7F, 10.7F).imagenItem(Items.LEATHER, 5.7F, 10.7F).imagenItem(Items.LEATHER, 10.7F, 10.7F),
+                    new ItemMenu(ModItems.BIDON_GASOLINA.get()).en(200, 20).escala(1.25F).imagenItem(ModItems.BOTELLA_ALCOHOL.get(),0.7F, 0.7F).imagenItem(Items.IRON_INGOT,5.7F, 0.7F).imagenItem(ModItems.BOTELLA_ALCOHOL.get(), 10.7F, 0.7F).imagenItem(Items.LEATHER, 0.7F, 5.7F).imagenItem(Items.BUCKET, 5.7F, 5.7F).imagenItem(Items.LEATHER, 10.7F, 5.7F).imagenItem(Items.LEATHER, 0.7F, 10.7F).imagenItem(Items.LEATHER, 5.7F, 10.7F).imagenItem(Items.LEATHER, 10.7F, 10.7F),
                     new ItemMenu(ModItems.KIT_VEHICULOS.get()).en(230, 20).escala(1.25F).imagenItem(ModItems.CHATARRA_REFORZADA.get(), 0.7F, 0.7F).imagenItem(ModItems.CHATARRA_REFORZADA.get(), 10.7F, 0.7F).imagenItem(ModItems.TUERCA.get(), 0.7F, 5.7F).imagenItem(ModItems.CHATARRA_ELECTRONICA.get(), 5.7F, 5.7F).imagenItem(ModItems.RESORTE.get(), 10.7F, 5.7F).imagenItem(Items.IRON_INGOT, 0.7F, 10.7F).imagenItem(Items.GOLD_INGOT, 5.7F, 10.7F).imagenItem(Items.IRON_INGOT, 10.7F, 10.7F),
 
                     new ItemMenu(Item.byBlock(ModBlocks.PRENSA.get())).en(-40, 60).escala(1.25F).imagenItem(ModItems.TUERCA.get(),0.7F, 0.7F).imagenItem(ModItems.RESORTE.get(),5.7F, 0.7F).imagenItem(ModItems.CLAVOS.get(),10.7F, 0.7F).imagenItem(Items.IRON_INGOT,0.7F, 5.7F).imagenItem(Items.COPPER_INGOT,5.7F, 5.7F).imagenItem(Items.IRON_INGOT,10.7F, 5.7F).imagenItem(Blocks.COPPER_BLOCK.asItem(),0.7F, 10.7F).imagenItem(Items.IRON_INGOT,5.7F, 10.7F).imagenItem(Blocks.COPPER_BLOCK.asItem(),10.7F, 10.7F),
@@ -263,11 +268,12 @@ public class MenuSeccionScreen extends Screen {
                     new ItemMenu(Item.byBlock(ModBlocks.STONE_QUARTZ.get())).en(140, 60).escala(1.25F),
                     new ItemMenu(Item.byBlock(ModBlocks.STONE_TITANIUM.get())).en(170, 60).escala(1.25F),
                     new ItemMenu(Item.byBlock(ModBlocks.METEORITO_PEZNSINITA.get())).en(200, 60).escala(1.25F),
+                    new ItemMenu(Item.byBlock(ModBlocks.GAS_STATION.get())).en(230, 60).escala(1.25F),
 
                     new ItemMenu(ModItems.ADRENALINA.get()).en(30, 100).escala(1.25F).imagenItem(ModItems.PEZNSINITA_INGOT.get(),0.7F, 5.7F).imagenItem(ModItems.JERINGA_VACIA.get(),5.7F, 5.7F).imagenItem(ModItems.FRUTO_ESTIMULANTE.get(),10.7F, 5.7F).imagenItem(ModItems.BATERIAS.get(),5.7F, 10.7F),
                     new ItemMenu(ModItems.MORFINA.get()).en(60, 100).escala(1.25F).imagenItem(ModItems.VENDAS.get(),0.7F, 5.7F).imagenItem(ModItems.JERINGA_VACIA.get(),5.7F, 5.7F).imagenItem(ModItems.FRUTO_ESTIMULANTE.get(),10.7F, 5.7F).imagenItem(ModItems.BOTELLA_ALCOHOL.get(),5.7F, 10.7F),
                     new ItemMenu(ModItems.COAGULANTE.get()).en(90, 100).escala(1.25F).imagenItem(Items.BONE_MEAL,0.7F, 5.7F).imagenItem(ModItems.JERINGA_VACIA.get(),5.7F, 5.7F).imagenItem(ModItems.ESPORAS.get(),10.7F, 5.7F).imagenItem(ModItems.GLANDULA_APESTOSA.get(),5.7F, 10.7F),
-                    new ItemMenu(ModItems.QUELANTE.get()).en(120, 100).escala(1.25F).imagenItem(ModItems.AZUFRE.get(),0.7F, 5.7F).imagenItem(ModItems.JERINGA_VACIA.get(),5.7F, 5.7F).imagenItem(ModItems.AZUFRE.get(),10.7F, 5.7F).imagenItem(ModItems.TITANIUM_INGOT.get(),5.7F, 10.7F),
+                    new ItemMenu(ModItems.QUELANTE.get()).en(120, 100).escala(1.25F).imagenItem(Items.QUARTZ,0.7F, 5.7F).imagenItem(ModItems.JERINGA_VACIA.get(),5.7F, 5.7F).imagenItem(ModItems.AZUFRE.get(),10.7F, 5.7F).imagenItem(ModItems.TITANIUM_INGOT.get(),5.7F, 10.7F),
                     new ItemMenu(ModItems.CURA.get()).en(150, 100).escala(1.25F),
 
                     new ItemMenu(ModItems.HELMET_TRAJE_BIOSEGURIDAD.get()).en(30, 140).escala(1.25F).imagenItem(Items.COPPER_INGOT,0.7F, 0.7F).imagenItem(Items.COPPER_INGOT,5.7F, 0.7F).imagenItem(Items.COPPER_INGOT,10.7F, 0.7F).imagenItem(ModItems.TELA.get(),0.7F, 5.7F).imagenItem(ModItems.TELA.get(),10.7F, 5.7F).imagenItem(ModItems.AGUJA_HILO.get(),5.7F, 5.7F),

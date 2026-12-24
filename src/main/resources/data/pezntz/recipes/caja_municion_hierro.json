@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MCM",
+    "M M",
+    "MMM"
+  ],
+  "key": {
+    "M": {
+      "item": "pezntz:chatarra"
+    },
+    "C": {
+      "item": "pezntz:placa_acero"
+    }
+  },
+  "result": {
+    "item": "tacz:ammo_box",
+    "nbt": {
+      "Level": 0
+    }
+  }
+}

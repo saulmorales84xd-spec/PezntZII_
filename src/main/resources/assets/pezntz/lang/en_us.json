@@ -102,6 +102,9 @@
   "item.pezntz.marcador_minas_azufre": "Minas de Azufre",
   "item.pezntz.marcador_drop": "AirDrop",
   "item.pezntz.marcador_minas_titanio": "Minas de Titanio",
+  "item.pezntz.laboratorio": "Laboratorio",
+  "item.pezntz.ciudad": "Ciudad",
+  "item.pezntz.gasolinera": "Gasolinera",
   "item.pezntz.info_vida": "Partes del Cuerpo",
   "item.pezntz.info_supervivencia": "Tips Básicos",
   "item.pezntz.info_cabeza": "Cabeza",
@@ -204,6 +207,8 @@
   "effect.pezntz.infeccion": "Virus",
 
   "creativetab.items": "Items",
-  "creativetab.blocks": "Blocks"
+  "creativetab.blocks": "Blocks",
+
+  "key.pezntz.waypoints": "Mostrar/ocultar waypoints"
 
 }

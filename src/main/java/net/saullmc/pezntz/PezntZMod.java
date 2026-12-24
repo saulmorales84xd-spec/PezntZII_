@@ -34,6 +34,7 @@ import net.saullmc.pezntz.entity.client.zumbador.MosquitoZumbadorRender;
 import net.saullmc.pezntz.init.ModMenuTypes;
 import net.saullmc.pezntz.item.ModCreativeModTabs;
 import net.saullmc.pezntz.item.ModItems;
+import net.saullmc.pezntz.loot.ModLootModifiers;
 import net.saullmc.pezntz.network.NetworkHandler;
 import net.saullmc.pezntz.sound.ModSounds;
 import org.slf4j.Logger;
@@ -62,6 +63,7 @@ public class PezntZMod {
 
         ModEffects.register(modEventBus);
         ModSounds.register(modEventBus);
+        ModLootModifiers.register(modEventBus);
 
         GeckoLib.initialize();
 

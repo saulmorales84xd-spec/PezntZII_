@@ -22,6 +22,8 @@ public class TablasLoot {
 
     public static final int ITEMS_POR_CONTENEDOR = 5;
 
+    public static final int PESO_FRECUENTE = 16;
+
     public static final int PESO_NORMAL = 10;
 
     public static final int PESO_LIMITADO = 4;
@@ -44,7 +46,6 @@ public class TablasLoot {
     public static final String RESORTE = "pezntz:resorte";
     public static final String TUERCA = "pezntz:tuerca";
     public static final String CABLES = "pezntz:cables";
-    public static final String CINTA = "pezntz:cinta";
     public static final String AZUFRE = "pezntz:azufre";
     public static final String BATERIAS = "pezntz:baterias";
     public static final String BOTELLA_ALCOHOL = "pezntz:botella_alcohol";
@@ -62,7 +63,6 @@ public class TablasLoot {
     public static final String VENDAS = "pezntz:vendas";
     public static final String BOTIQUIN = "pezntz:botiquin";
 
-    public static final String PAPEL = "minecraft:paper";
     public static final String HILO = "minecraft:string";
     public static final String CUERO = "minecraft:leather";
     public static final String POLVORA = "minecraft:gunpowder";
@@ -146,7 +146,6 @@ public class TablasLoot {
         Tabla muebles = new Tabla()
                 .comun(TELA, 1, 2)
                 .comun(CABLES, 1, 2)
-                .comun(CINTA, 1, 1)
                 .comun(COPPER_NUGGET, 1, 2)
                 .comun(PEPITAS_HIERRO, 1, 3)
                 .comun(HILO, 1, 2)
@@ -181,7 +180,6 @@ public class TablasLoot {
         poner("espejo", new Tabla()
                 .fijo(VENDAS, 1)
                 .comun(TELA, 1, 2)
-                .comun(PAPEL, 1, 2)
                 .comun(HILO, 1, 2)
                 .muyRaro(BOTIQUIN, 1, 1)
                 .conMinerales());
@@ -191,24 +189,26 @@ public class TablasLoot {
                 .comun(TELA, 1, 2)
                 .comun(CHATARRA, 1, 2)
                 .comun(CABLES, 1, 2)
-                .comun(CINTA, 1, 1)
-                .comun(PEPITAS_HIERRO, 1, 3)
-                .comun(PEPITAS_ORO, 1, 2)
-                .comun(COPPER_NUGGET, 1, 2)
+                .frecuente(PEPITAS_HIERRO, 2, 5)
+                .frecuente(PEPITAS_ORO, 1, 3)
+                .frecuente(COPPER_NUGGET, 2, 4)
                 .comun(HILO, 1, 2)
                 .limitado(CLAVOS, 1, 2)
                 .limitado(TUERCA, 1, 2)
                 .limitado(RESORTE, 1, 2)
                 .limitado(BOTELLA_ALCOHOL, 1, 1)
                 .raro(BATERIAS, 1, 1)
+                .raro(LATA_ATUN, 1, 1)
+                .raro(LATA_POLLO, 1, 1)
+                .raro(LATA_CARNE, 1, 1)
                 .raro(BARRA_CHOCOLATE, 1, 2)
                 .raro(BARRA_GRANOLA, 1, 2)
                 .raro(PAQUETE_MRE, 1, 1)
                 .raro(CEREALES, 1, 1)
                 .raro(NACHOS, 1, 1)
-                .raro(LINGOTE_HIERRO, 1, 1)
-                .raro(LINGOTE_ORO, 1, 1)
-                .raro(LINGOTE_COBRE, 1, 1)
+                .muyRaro(LINGOTE_HIERRO, 1, 1)
+                .muyRaro(LINGOTE_ORO, 1, 1)
+                .muyRaro(LINGOTE_COBRE, 1, 1)
                 .raro(CUERO, 1, 2)
                 .conExplosivos();
 
@@ -547,6 +547,11 @@ public class TablasLoot {
 
         public Tabla fijo(String id, int cantidad) {
             this.fijos.add(new Entrada(id, null, 0, cantidad, cantidad, false));
+            return this;
+        }
+
+        public Tabla frecuente(String id, int min, int max) {
+            this.sorteo.add(new Entrada(id, null, PESO_FRECUENTE, min, max, false));
             return this;
         }
 

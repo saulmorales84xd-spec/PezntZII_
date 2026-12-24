@@ -13,7 +13,7 @@ public class RadiacionEffect extends MobEffect {
 
     private static final int INTERVALO_BASE = 40;
 
-    private static final float DANIO = 1.0F;
+    private static final float DANIO = 3.0F;
 
     public static final boolean LA_LECHE_NO_LA_QUITA = true;
 

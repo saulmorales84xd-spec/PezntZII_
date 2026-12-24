@@ -343,6 +343,15 @@ public class ModItems {
     public static final RegistryObject<Item> MARCADOR_MINAS_TITANIO = ITEMS.register("marcador_minas_titanio",
             () -> new Item(new Item.Properties()));
 
+    public static final RegistryObject<Item> LABORATORIO = ITEMS.register("laboratorio",
+            () -> new Item(new Item.Properties()));
+
+    public static final RegistryObject<Item> CIUDAD = ITEMS.register("ciudad",
+            () -> new Item(new Item.Properties()));
+
+    public static final RegistryObject<Item> GASOLINERA = ITEMS.register("gasolinera",
+            () -> new Item(new Item.Properties()));
+
     public static final RegistryObject<Item> INFO_VIDA = ITEMS.register("info_vida",
             () -> new Item(new Item.Properties()));
 

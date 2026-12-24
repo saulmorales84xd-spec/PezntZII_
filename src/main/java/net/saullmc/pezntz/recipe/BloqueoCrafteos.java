@@ -50,7 +50,8 @@ public class BloqueoCrafteos {
 
     public static final String[] RECETAS_BLOQUEADAS = {
 
-            "tacz:gun_smith_table","tacz:attachment_workbench", "tacz:ammo_workbench", "tacz:target", "tacz:target_minecart", "tacz:statue"
+            "tacz:gun_smith_table","tacz:attachment_workbench", "tacz:ammo_workbench", "tacz:target", "tacz:target_minecart", "tacz:statue",
+            "tacz:iron_ammo_box", "tacz:gold_ammo_box", "tacz:diamond_ammo_box"
 
     };
 

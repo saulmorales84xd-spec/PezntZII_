@@ -57,16 +57,15 @@ public abstract class VehiculoBase extends PathfinderMob {
 
     private static final EntityDataAccessor<Float> GIRO_RUEDA =
             SynchedEntityData.defineId(VehiculoBase.class, EntityDataSerializers.FLOAT);
+    private static final EntityDataAccessor<Boolean> ARDIENDO =
+            SynchedEntityData.defineId(VehiculoBase.class, EntityDataSerializers.BOOLEAN);
 
     protected static final double VELOCIDAD_CAIDA_MAXIMA = -3.92D;
 
-    /** Ticks seguidos chocando de frente (ya en el suelo) para que empiece a frenar. */
     protected static final int TICKS_CHOQUE_PARA_FRENAR = 2;
 
-    /** Parte de la velocidad que conserva cada tick que sigue chocando de frente (1.0 = no frena). */
     protected static final float FRENADO_POR_CHOQUE = 0.6F;
 
-    /** Si avanza menos de esta parte de lo que queria avanzar, cuenta como choque de frente. */
     protected static final double AVANCE_MINIMO_CHOQUE = 0.35D;
 
     protected float velocidadActual;
@@ -74,10 +73,8 @@ public abstract class VehiculoBase extends PathfinderMob {
     private double ultimaX;
     private double ultimaZ;
 
-    /** true si el ultimo movimiento fue de subida (acaba de subir un bloque). */
     private boolean subioUltimoMovimiento;
 
-    /** Ticks seguidos chocando de frente. */
     private int ticksChocando;
 
     protected VehiculoBase(EntityType<? extends PathfinderMob> tipo, Level nivel) {
@@ -115,15 +112,19 @@ public abstract class VehiculoBase extends PathfinderMob {
         return 3.0F;
     }
 
-    /** Combustible gastado por bloque recorrido. */
     public float getGastoPorBloque() {
         return 1.5F;
     }
 
-    /** Lo que repone el bidon en cada click. */
-    public float getRecargaPorItem() {
-        return 250.0F;
+    public static final int GASOLINA_POR_SEGUNDO = 120;
+
+    public static final double ALCANCE_RECARGA = 5.0D;
+
+    public static int gasolinaPorTick() {
+        return Math.max(1, Math.round(GASOLINA_POR_SEGUNDO / 20.0F));
     }
+
+    private long ultimoTickRecarga = -1L;
 
     public static final boolean EXPLOTAR_AL_MORIR = true;
 
@@ -135,13 +136,41 @@ public abstract class VehiculoBase extends PathfinderMob {
 
     public static final boolean EXPLOSION_FINAL_ROMPE_BLOQUES = true;
 
-    public static final boolean EXPLOSION_FINAL_PRENDE_FUEGO = false;
+    public static final boolean EXPLOSION_FINAL_PRENDE_FUEGO = true;
+
+    public static final boolean QUEDA_LA_CHATARRA = true;
+
+    public static final int MINUTOS_PARA_DESAPARECER = 5;
+
+    public static final int MINUTOS_MAXIMOS_ARDIENDO = 0;
+
+    public static final boolean LA_LLUVIA_LO_APAGA = false;
+
+    public static final int SEGUNDOS_HUMEANDO = 15;
 
     public static final boolean ARDE_MIENTRAS_EXPLOTA = true;
 
     public static final double DISTANCIA_EFECTOS = 96.0D;
 
     private int ticksExplotando = 0;
+
+    private boolean exploto = false;
+
+    private int ticksArdiendo = 0;
+
+    private int ticksApagado = 0;
+
+    public boolean estaArdiendo() {
+        return this.entityData.get(ARDIENDO);
+    }
+
+    private void setArdiendo(boolean ardiendo) {
+        this.entityData.set(ARDIENDO, ardiendo);
+    }
+
+    public boolean esChatarra() {
+        return this.exploto;
+    }
 
     public boolean explotaAlMorir() {
         return EXPLOTAR_AL_MORIR && this.usaCombustible();
@@ -172,6 +201,7 @@ public abstract class VehiculoBase extends PathfinderMob {
         this.entityData.define(COMBUSTIBLE, this.getCombustibleMaximo());
         this.entityData.define(ENCENDIDO, false);
         this.entityData.define(GIRO_RUEDA, 0.0F);
+        this.entityData.define(ARDIENDO, false);
     }
 
     public float getCombustible() {
@@ -203,6 +233,11 @@ public abstract class VehiculoBase extends PathfinderMob {
         super.addAdditionalSaveData(tag);
         tag.putFloat("Combustible", this.getCombustible());
         tag.putBoolean("Encendido", this.estaEncendido());
+        tag.putInt("TicksExplotando", this.ticksExplotando);
+        tag.putBoolean("Exploto", this.exploto);
+        tag.putBoolean("Ardiendo", this.estaArdiendo());
+        tag.putInt("TicksArdiendo", this.ticksArdiendo);
+        tag.putInt("TicksApagado", this.ticksApagado);
     }
 
     @Override
@@ -210,6 +245,11 @@ public abstract class VehiculoBase extends PathfinderMob {
         super.readAdditionalSaveData(tag);
         this.setCombustible(tag.contains("Combustible") ? tag.getFloat("Combustible") : this.getCombustibleMaximo());
         this.setEncendido(tag.getBoolean("Encendido"));
+        this.ticksExplotando = tag.getInt("TicksExplotando");
+        this.exploto = tag.getBoolean("Exploto");
+        this.setArdiendo(tag.getBoolean("Ardiendo"));
+        this.ticksArdiendo = tag.getInt("TicksArdiendo");
+        this.ticksApagado = tag.getInt("TicksApagado");
     }
 
     public int getAsientoDe(Entity entidad) {
@@ -374,25 +414,9 @@ public abstract class VehiculoBase extends PathfinderMob {
             return InteractionResult.sidedSuccess(this.level().isClientSide());
         }
 
-        if (this.usaCombustible() && !this.combustibleInfinito()
-                && enMano.getItem() instanceof BidonGasolina && BidonGasolina.getGasolina(enMano) > 0
-                && this.getCombustible() < this.getCombustibleMaximo()) {
-
-            if (!this.level().isClientSide()) {
-                int enBidon = BidonGasolina.getGasolina(enMano);
-                int falta = (int) Math.ceil(this.getCombustibleMaximo() - this.getCombustible());
-                int pasa = Math.min(Math.round(this.getRecargaPorItem()), Math.min(enBidon, falta));
-
-                this.setCombustible(this.getCombustible() + pasa);
-
-                if (!jugador.getAbilities().instabuild) {
-                    BidonGasolina.setGasolina(enMano, enBidon - pasa);
-                }
-
-                this.level().playSound(null, this.blockPosition(),
-                        SoundEvents.BUCKET_EMPTY, SoundSource.NEUTRAL, 0.8F, 1.2F);
-            }
-            return InteractionResult.sidedSuccess(this.level().isClientSide());
+        if (jugador.isShiftKeyDown() && enMano.getItem() instanceof BidonGasolina
+                && this.usaCombustible() && !this.combustibleInfinito()) {
+            return InteractionResult.CONSUME;
         }
 
         if (this.asientoLibre(0)) {
@@ -406,6 +430,36 @@ public abstract class VehiculoBase extends PathfinderMob {
             jugador.startRiding(this);
         }
         return InteractionResult.sidedSuccess(this.level().isClientSide);
+    }
+
+    public boolean recargarConBidon(ServerPlayer jugador) {
+        if (!this.isAlive() || !this.usaCombustible() || this.combustibleInfinito()) return false;
+
+        ItemStack bidon = jugador.getMainHandItem();
+        if (!(bidon.getItem() instanceof BidonGasolina)) return false;
+
+        long ahora = this.level().getGameTime();
+        if (ahora == this.ultimoTickRecarga) return false;
+
+        int enBidon = BidonGasolina.getGasolina(bidon);
+        float falta = this.getCombustibleMaximo() - this.getCombustible();
+        if (enBidon <= 0 || falta <= 0.0F) return false;
+
+        this.ultimoTickRecarga = ahora;
+
+        int pasa = Math.min(gasolinaPorTick(), Math.min(enBidon, (int) Math.ceil(falta)));
+        this.setCombustible(this.getCombustible() + pasa);
+
+        if (!jugador.getAbilities().instabuild) {
+            BidonGasolina.setGasolina(bidon, enBidon - pasa);
+        }
+
+        if (ahora % 10 == 0) {
+            this.level().playSound(null, this.blockPosition(),
+                    SoundEvents.BUCKET_EMPTY, SoundSource.NEUTRAL, 0.4F, 1.4F);
+        }
+
+        return true;
     }
 
     @Override
@@ -437,12 +491,6 @@ public abstract class VehiculoBase extends PathfinderMob {
         return true;
     }
 
-    /**
-     * Solo deja subir un bloque si el vehiculo esta apoyado en el suelo y no acaba de subir otro.
-     * El servidor revisa cada movimiento del conductor y solo acepta una subida en ese caso;
-     * si se subia en el aire (justo al aterrizar) o dos ticks seguidos, el servidor lo regresaba
-     * y el vehiculo se quedaba trabado hasta dar reversa.
-     */
     @Override
     public float getStepHeight() {
         if (!this.onGround() || this.subioUltimoMovimiento) return 0.0F;
@@ -541,6 +589,11 @@ public abstract class VehiculoBase extends PathfinderMob {
         if (this.level().isClientSide() || this.isRemoved()) return;
         if (!(this.level() instanceof ServerLevel nivel)) return;
 
+        if (this.exploto) {
+            tickChatarra(nivel);
+            return;
+        }
+
         if (this.ticksExplotando == 0) {
             this.ejectPassengers();
         }
@@ -573,7 +626,87 @@ public abstract class VehiculoBase extends PathfinderMob {
         particulas(nivel, ParticleTypes.CAMPFIRE_COSY_SMOKE, this.getX(), this.getY(0.5D), this.getZ(),
                 12, 0.8D, 0.4D, 0.8D, 0.03D);
 
-        this.remove(RemovalReason.KILLED);
+        if (!QUEDA_LA_CHATARRA) {
+            this.remove(RemovalReason.KILLED);
+            return;
+        }
+
+        this.exploto = true;
+        this.ticksArdiendo = 0;
+        this.ticksApagado = 0;
+        this.setArdiendo(true);
+    }
+
+    private void tickChatarra(ServerLevel nivel) {
+        if (this.estaArdiendo()) {
+            this.ticksArdiendo++;
+            humoDeChatarra(nivel);
+
+            boolean agua = this.isInWaterOrBubble() || (LA_LLUVIA_LO_APAGA && this.isInWaterRainOrBubble());
+            boolean seAcabo = MINUTOS_MAXIMOS_ARDIENDO > 0 && this.ticksArdiendo >= MINUTOS_MAXIMOS_ARDIENDO * 1200;
+
+            if (agua || seAcabo) {
+                apagar();
+            }
+            return;
+        }
+
+        this.ticksApagado++;
+
+        if (this.ticksApagado <= SEGUNDOS_HUMEANDO * 20 && this.ticksApagado % 4 == 0) {
+            particulas(nivel, ParticleTypes.SMOKE, this.getRandomX(0.5D), this.getY() + this.getBbHeight() * 0.6D,
+                    this.getRandomZ(0.5D), 2, 0.15D, 0.1D, 0.15D, 0.01D);
+        }
+
+        if (this.ticksApagado >= MINUTOS_PARA_DESAPARECER * 1200) {
+            nivel.broadcastEntityEvent(this, (byte) 60);
+            this.remove(RemovalReason.KILLED);
+        }
+    }
+
+    private void humoDeChatarra(ServerLevel nivel) {
+        if (this.ticksArdiendo % 3 == 0) {
+            particulas(nivel, ParticleTypes.LARGE_SMOKE, this.getRandomX(0.5D), this.getY() + this.getBbHeight(),
+                    this.getRandomZ(0.5D), 1, 0.2D, 0.1D, 0.2D, 0.02D);
+        }
+
+        if (this.ticksArdiendo % 12 == 0) {
+            particulas(nivel, ParticleTypes.CAMPFIRE_COSY_SMOKE, this.getX(), this.getY() + this.getBbHeight(),
+                    this.getZ(), 1, 0.3D, 0.1D, 0.3D, 0.01D);
+        }
+
+        if (this.ticksArdiendo % 30 == 1) {
+            nivel.playSound(null, this.getX(), this.getY(), this.getZ(),
+                    SoundEvents.FIRE_AMBIENT, SoundSource.BLOCKS, 1.5F, 0.8F + this.random.nextFloat() * 0.3F);
+        }
+    }
+
+    public void apagar() {
+        if (!this.estaArdiendo()) return;
+
+        this.setArdiendo(false);
+        this.ticksApagado = 0;
+
+        if (this.level() instanceof ServerLevel nivel) {
+            nivel.playSound(null, this.getX(), this.getY(), this.getZ(),
+                    SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 1.0F, 1.0F);
+            particulas(nivel, ParticleTypes.CLOUD, this.getX(), this.getY(0.6D), this.getZ(),
+                    25, 0.6D, 0.4D, 0.6D, 0.02D);
+        }
+    }
+
+    @Override
+    public boolean displayFireAnimation() {
+        return super.displayFireAnimation() || this.estaArdiendo();
+    }
+
+    @Override
+    public void kill() {
+        if (this.isDeadOrDying()) {
+            this.remove(RemovalReason.KILLED);
+            return;
+        }
+        super.kill();
     }
 
     private void explosionDeEfecto(ServerLevel nivel) {

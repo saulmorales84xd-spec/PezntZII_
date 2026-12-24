@@ -7,6 +7,7 @@ import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.ResourceLocation;
 import net.saullmc.pezntz.PezntZMod;
 import net.saullmc.pezntz.entity.client.ModModelLayers;
+import net.saullmc.pezntz.entity.client.OjosBrillantesLayer;
 import net.saullmc.pezntz.entity.custom.ZombieParasitador;
 
 public class ZombieParasitadorRender extends MobRenderer<ZombieParasitador, ZombieParasitadorModel<ZombieParasitador>> {
@@ -19,9 +20,12 @@ public class ZombieParasitadorRender extends MobRenderer<ZombieParasitador, Zomb
             new ResourceLocation(PezntZMod.MOD_ID, "textures/entity/zombieparasitador/zombie_parasitador_5.png")
     };
 
+    public static final ResourceLocation OJOS = OjosBrillantesLayer.textura("zombieparasitador/zombie_parasitador_ojos.png");
+
     public ZombieParasitadorRender(EntityRendererProvider.Context pContext) {
         super(pContext, new ZombieParasitadorModel<>(pContext.bakeLayer(ModModelLayers.ZOMBIE_PARASITADOR_LAYER)), 2f);
         this.shadowRadius = 0.0F;
+        this.addLayer(new OjosBrillantesLayer<>(this, OJOS));
     }
 
     @Override

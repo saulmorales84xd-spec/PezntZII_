@@ -55,6 +55,11 @@ public class BidonGasolina extends Item {
     }
 
     @Override
+    public boolean shouldCauseReequipAnimation(ItemStack anterior, ItemStack nuevo, boolean cambioDeSlot) {
+        return cambioDeSlot || !ItemStack.isSameItem(anterior, nuevo);
+    }
+
+    @Override
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> lineas, TooltipFlag flag) {
         if (MOSTRAR_EN_TOOLTIP) {
             lineas.add(Component.literal("Gasolina: " + getGasolina(stack) + "/" + CAPACIDAD)
