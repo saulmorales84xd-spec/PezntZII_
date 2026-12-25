@@ -60,14 +60,14 @@ public class ComandosMundo {
         ContadorDrops.reiniciar(source.getLevel());
 
         source.sendSuccess(() -> Component.literal("Contador de drops reiniciado (iba en " + antes
-                + "). El siguiente sera el 1."), true);
+                + "). El siguiente será el 1."), true);
         return 1;
     }
 
     private static int ponerTormenta(CommandSourceStack source, int segundos) {
         Tormentas.empezarTormentaElectrica(source.getServer().overworld(), segundos);
 
-        source.sendSuccess(() -> Component.literal("Tormenta electrica por " + segundos + " segundos."), true);
+        source.sendSuccess(() -> Component.literal("Tormenta eléctrica por " + segundos + " segundos."), true);
         return 1;
     }
 }

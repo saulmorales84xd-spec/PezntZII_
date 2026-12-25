@@ -121,12 +121,12 @@ public class ModTooltips {
                 "Puedes encontrarlo en " + BYI + "cajas," + BR + BYI + "cuerpos " + GRIS + "y " + BYI + "contenedores.");
 
         registrar(ModItems.BACKPACK.get(),
-                "Utiliza este objeto para guardar ", "tus recursos mas útiles.", "Presiona " + KEYS + "[B] " + GRIS +
+                "Utiliza este objeto para guardar ", "tus recursos más útiles.", "Presiona " + KEYS + "[B] " + GRIS +
                         "para abrir la mochila ", "directamente.");
 
         registrar(ModItems.CHATARRA.get(),
                 "Combina este material con otros ", "recursos para obtener nuevos ", "objetos.",
-                "Puedes encontrarlo en " + BYI + "barriles," + BR + RESET + "y " + BYI + "contenedores.");
+                "Puedes encontrarlo en " + BYI + "barriles" + BR + RESET + "y " + BYI + "contenedores.");
 
         registrar(ModItems.CANDADO.get(),
                 "Presiona " + KEYS + "[Click Derecho] " + GRIS + "sobre un " + BR + BYI + "cofre "+ GRIS + "para protegerlo.",
@@ -138,30 +138,30 @@ public class ModTooltips {
                         + GRIS + "que sea tuyo.");
 
         registrar(ModItems.LLAVE_VEHICULO.get(),
-                "Presiona " + KEYS + "[Click Derecho] " + GRIS + "sobre un" + BR + MOBS + "vehículo " + GRIS + "para encerderlo. ",
-                "Esta llave se vinculará al vehiculo", "por lo tanto no podrás encender ", "otro " + MOBS + "vehículo " + GRIS + "con la misma llave.");
+                "Presiona " + KEYS + "[Click Derecho] " + GRIS + "sobre un" + BR + MOBS + "vehículo " + GRIS + "para encenderlo. ",
+                "Esta llave se vinculará al vehículo,", "por lo tanto no podrás encender ", "otro " + MOBS + "vehículo " + GRIS + "con la misma llave.");
 
         registrar(ModItems.PEZNSINITA_BRUTE.get(),
-                "Cocina este material cósmico para", "conseguir nuevos objetos que", "te serviran mas adelante.");
+                "Cocina este material cósmico para", "conseguir nuevos objetos que", "te servirán más adelante.");
 
         registrar(ModItems.PEZNSINITA_INGOT.get(),
-                "Material muy resistente que", "puedes conseguirlo cocinando " + BR + GRIS + "un " + BYI + "Bloque de Peznsinita." + BR + GRIS +
+                "Material muy resistente que", "puedes conseguir cocinando " + BR + GRIS + "un " + BYI + "Bloque de Peznsinita." + BR + GRIS +
                         "Ideal para fabricar curas,", "herramientas y armaduras.");
 
         registrar(ModItems.TITANIUM_BRUTE.get(),
-                "Cocina este material para conseguir", "nuevos objetos que te serviran ", "mas adelante.");
+                "Cocina este material para conseguir", "nuevos objetos que te servirán ", "más adelante.");
 
         registrar(ModItems.TITANIUM_INGOT.get(),
-                "Material radiactivo dificil de", "manipular, puedes consegirlo", "cocinando un " + BYI + "Bloque de" + BR + BYI +
+                "Material radiactivo difícil de", "manipular, puedes conseguirlo", "cocinando un " + BYI + "Bloque de" + BR + BYI +
                         "Titanio.", "Ideal para fabricar curas,", "suministros y armaduras.");
 
         registrar(ModItems.COPPER_NUGGET.get(),
                 "Combina este material con otros ", "recursos para obtener nuevos ", "objetos.",
-                "Puedes encontrarlo en " + BYI + "barriles," + BR + RESET + "y " + BYI + "contenedores.");
+                "Puedes encontrarlo en " + BYI + "barriles" + BR + RESET + "y " + BYI + "contenedores.");
 
         registrar(ModItems.CLAVOS.get(),
                 "Combina este material con otros ", "recursos para obtener nuevos ", "objetos.",
-                "Puedes encontrarlo en " + BYI + "barriles," + BR + RESET + "y " + BYI + "contenedores.");
+                "Puedes encontrarlo en " + BYI + "barriles" + BR + RESET + "y " + BYI + "contenedores.");
 
         registrar(ModItems.PLACA_ACERO.get(),
                 "Combina este material con otros ", "recursos para obtener nuevos ", "objetos.",
@@ -169,7 +169,7 @@ public class ModTooltips {
 
         registrar(ModItems.AGUJA_HILO.get(),
                 "Combina este material con otros ", "recursos para obtener nuevos ", "objetos.",
-                "Colócalo en un " + BYI + "Yunque " + GRIS + "con una ", "pieza de armadura para reparla", "por completo.");
+                "Colócalo en un " + BYI + "Yunque " + GRIS + "con una ", "pieza de armadura para repararla", "por completo.");
 
         registrar(ModItems.AZUFRE.get(),
                 "Combina este material con otros ", "recursos para obtener nuevos ", "objetos.",
@@ -188,55 +188,55 @@ public class ModTooltips {
 
         registrar(ModItems.RESORTE.get(),
                 "Combina este material con otros ", "recursos para obtener nuevos ", "objetos.",
-                "Puedes encontrarlo en " + BYI + "barriles," + BR + RESET + "y " + BYI + "contenedores.");
+                "Puedes encontrarlo en " + BYI + "barriles" + BR + RESET + "y " + BYI + "contenedores.");
 
         registrar(ModItems.TUERCA.get(),
                 "Combina este material con otros ", "recursos para obtener nuevos ", "objetos.",
-                "Puedes encontrarlo en " + BYI + "barriles," + BR + RESET + "y " + BYI + "contenedores.");
+                "Puedes encontrarlo en " + BYI + "barriles" + BR + RESET + "y " + BYI + "contenedores.");
 
         registrar(ModItems.CHATARRA_REFORZADA.get(),
                 "Combina este material con otros ", "recursos para obtener nuevos ", "objetos.",
-                "Se obtiene al procesar " + NUM + "9 " + "partes", "de chatarra en una " + BYI + "Prensa");
+                "Se obtiene al procesar " + NUM + "9 " + "partes", "de chatarra en una " + BYI + "Prensa" + GRIS + ".");
 
         registrar(ModItems.CHATARRA_ELECTRONICA.get(),
                 "Combina este material con otros ", "recursos para obtener nuevos ", "objetos.",
-                "Este objeto solo podras conseguirlo ", "en los " + BYI + "Drops.");
+                "Este objeto solo podrás conseguirlo ", "en los " + BYI + "Drops.");
 
         registrar(ModItems.CABLES.get(),
                 "Combina este material con otros ", "recursos para obtener nuevos ", "objetos.",
-                "Puedes encontrarlo en " + BYI + "barriles," + BR + RESET + "y " + BYI + "contenedores.");
+                "Puedes encontrarlo en " + BYI + "barriles" + BR + RESET + "y " + BYI + "contenedores.");
 
         registrar(ModItems.CINTA.get(),
                 "Combina este material con otros ", "recursos para obtener nuevos ", "objetos.",
                 "Puedes encontrarlo en " + BYI + "cajas," + BR + BYI + "cuerpos " + GRIS + "y " + BYI + "contenedores.");
 
         registrar(ModItems.KIT_VEHICULOS.get(),
-                "Presiona " + KEYS + "Click Derecho " + GRIS + "sobre un " + BR + MOBS + "vehÍculo "+ GRIS + "para repararlo." + BR + BR +
-                        "Este lo repará 1000 puntos de vida");
+                "Presiona " + KEYS + "Click Derecho " + GRIS + "sobre un " + BR + MOBS + "vehículo "+ GRIS + "para repararlo." + BR + BR +
+                        "Le repara 1000 puntos de vida.");
 
         registrar(ModItems.BATERIAS.get(),
                 "Coloca este objeto junto a una " + BR + ITEMS + "linterna " + GRIS + "para recargarla. ", "Esta la recargará un " + NUM + "20 %.");
 
         registrar(ModItems.GLANDULA_APESTOSA.get(),
-                "Combina este material con otros ", "recueros para obtener nuevos ", "objetos.",
-                "Pudes conseguir este material ", "al matar a un " + ZOM + "Infectado " + GRIS + "o a un" + BR + ZOM + "Fundidor.",
+                "Combina este material con otros ", "recursos para obtener nuevos ", "objetos.",
+                "Puedes conseguir este material ", "al matar a un " + ZOM + "Infectado " + GRIS + "o a un" + BR + ZOM + "Fundidor.",
                 "Ideal para fabricar curas, ", "herramientas y armaduras.");
 
         registrar(ModItems.ESPORAS.get(),
-                "Combina este material con otros ", "recueros para obtener nuevos ", "objetos.",
-                "Pudes conseguir este material ", "al matar a un " + ZOM + "Hinchado " + GRIS + "o a un" + BR + ZOM + "Parasitador.",
+                "Combina este material con otros ", "recursos para obtener nuevos ", "objetos.",
+                "Puedes conseguir este material ", "al matar a un " + ZOM + "Hinchado " + GRIS + "o a un" + BR + ZOM + "Parasitador.",
                 "Ideal para fabricar curas, ", "herramientas y armaduras.");
 
         registrar(ModItems.FISHY.get(),
-                "¿Será esto lo que necesitamos?. Fishy es ", "el pescado del que hablaban en las noticias,", "el causante de todo este desastre.",
+                "¿Será esto lo que necesitamos? Fishy es ", "el pescado del que hablaban en las noticias,", "el causante de todo este desastre.",
                 "Lleva este objeto con bien al " + UBICACIONES + "muelle " + GRIS + "para", "poder fabricar una cura.");
 
         registrar(ModItems.MUESTRA_VIRUS.get(),
-                "Despues de todo esto, los mejores médicos", "intentaron fabricar una cura pero fallaron,", "al final solo quedo una unica muestra",
+                "Después de todo esto, los mejores médicos", "intentaron fabricar una cura pero fallaron,", "al final solo quedó una única muestra",
                 "del virus.", "Lleva este objeto con bien al " + UBICACIONES + "muelle " + GRIS + "para", "poder fabricar una cura.");
 
         registrar(ModItems.DOCUMENTOS_PEZNT.get(),
-                "Dentro de un laboratorio reforzado por las", "mejores fuerzas del país, quedo resguardado", "el unico documento con la formula capaz",
+                "Dentro de un laboratorio reforzado por las", "mejores fuerzas del país, quedó resguardado", "el único documento con la fórmula capaz",
                 "de resolver todo esto.", "Lleva este objeto con bien al " + UBICACIONES + "muelle " + GRIS + "para", "poder fabricar una cura." );
 
         registrar(ModItems.JERINGA_VACIA.get(),
@@ -244,17 +244,17 @@ public class ModTooltips {
                 "Ideal para fabricar jeringas de", "gran apoyo.");
 
         registrar(ModItems.BIDON_GASOLINA.get(),
-                "Este contenedor te servira para ", "almacenar combustible.", "Presiona " + KEYS + "[Click Derecho] " + GRIS +"sobre",
-                "una " + BYI + "bomba de gasolina " + GRIS + "para llenar ", "el contener y rellenar los " + MOBS + "vehÍculos" + BR + GRIS + "de gasolina.");
+                "Este contenedor te servirá para ", "almacenar combustible.", "Presiona " + KEYS + "[Click Derecho] " + GRIS +"sobre",
+                "una " + BYI + "bomba de gasolina " + GRIS + "para llenar ", "el contenedor y rellenar los " + MOBS + "vehículos" + BR + GRIS + "de gasolina.");
 
         registrar(ModItems.LATA_ATUN_CERRADA.get(),
-                "Coloca este objeto junto a un " + BR + ITEMS + "abrelatas " + GRIS + "para abrir esta lata. ", "Al abrirla podras consumir este", "objeto.");
+                "Coloca este objeto junto a un " + BR + ITEMS + "abrelatas " + GRIS + "para abrir esta lata. ", "Al abrirla podrás consumir este", "objeto.");
 
         registrar(ModItems.LATA_POLLO_CERRADA.get(),
-                "Coloca este objeto junto a un " + BR + ITEMS + "abrelatas " + GRIS + "para abrir esta lata. ", "Al abrirla podras consumir este", "objeto.");
+                "Coloca este objeto junto a un " + BR + ITEMS + "abrelatas " + GRIS + "para abrir esta lata. ", "Al abrirla podrás consumir este", "objeto.");
 
         registrar(ModItems.LATA_CARNE_CERRADA.get(),
-                "Coloca este objeto junto a un " + BR + ITEMS + "abrelatas " + GRIS + "para abrir esta lata. ", "Al abrirla podras consumir este", "objeto.");
+                "Coloca este objeto junto a un " + BR + ITEMS + "abrelatas " + GRIS + "para abrir esta lata. ", "Al abrirla podrás consumir este", "objeto.");
 
         for (Item consumible : List.of(
                 ModItems.LATA_ATUN.get(), ModItems.LATA_POLLO.get(), ModItems.LATA_CARNE.get(),
@@ -267,39 +267,39 @@ public class ModTooltips {
         registrar(ModItems.VENDAS.get(),
                 "Cura " + ROJO + "6 de Vida Principal " + GRIS + "y " + NUM + "2 Puntos " + GRIS + "aleatorios", "en una zona del cuerpo si se aplica",
                 "con " + KEYS + "[Click Derecho].",
-                "Si ingresas en el menú de Salud con la tecla" + BR + KEYS + "[H] " + GRIS + "podras elegir una parte del cuerpo que",
+                "Si ingresas en el menú de Salud con la tecla" + BR + KEYS + "[H] " + GRIS + "podrás elegir una parte del cuerpo que",
                 "quieras curar, recibiendo " + NUM + "4 Puntos " + GRIS + "en la zona ", "seleccionada.");
 
         registrar(ModItems.BOTIQUIN.get(),
-                "Cura " + ROJO + "toda la Vida Principal " + GRIS + "mas aparte ", " todas las partes del cuerpo si se", "aplica con "
+                "Cura " + ROJO + "toda la Vida Principal " + GRIS + "y además ", "todas las partes del cuerpo si se", "aplica con "
                         + KEYS + "[Click Derecho].");
 
         registrar(ModItems.ADRENALINA.get(),
                 "Esta jeringa otorga " + AZUL + "Fuerza I " + GRIS + "y " + BR + AZUL + "Velocidad I." + BR + BR + ROJO_OSCURO + "Importante: " + GRIS +
-                        "Puedes aplicarsela a " + GRIS + "otro " + BR + MOBS + "jugador.");
+                        "Puedes aplicársela a " + GRIS + "otro " + BR + MOBS + "jugador.");
 
         registrar(ModItems.MORFINA.get(),
-                "Al aplicarte esta jeringa te curaras", "un " + ROJO + "20% de Vida Principal " + GRIS + "y recuperaras " + BR + NUM +
-                        "2 Puntos " + GRIS + "en todas las partes del cuerpo. " + BR + BR + ROJO_OSCURO + "Importante: " + GRIS + "Puedes aplicarsela a otro " + BR + MOBS + "jugador.");
+                "Al aplicarte esta jeringa te curarás", "un " + ROJO + "20% de Vida Principal " + GRIS + "y recuperarás " + BR + NUM +
+                        "2 Puntos " + GRIS + "en todas las partes del cuerpo. " + BR + BR + ROJO_OSCURO + "Importante: " + GRIS + "Puedes aplicársela a otro " + BR + MOBS + "jugador.");
 
         registrar(ModItems.COAGULANTE.get(),
-                "Al aplicarte esta jeringa te quitaras ", "todo los " + EFE + "efectos negativos " + GRIS + "que tengas,",
-                "menos la " + RAD + "Radiación." + BR + BR + ROJO_OSCURO + "Importante: " + GRIS + "Puedes aplicarsela a otro " + BR + MOBS + "jugador.");
+                "Al aplicarte esta jeringa te quitarás ", "todos los " + EFE + "efectos negativos " + GRIS + "que tengas,",
+                "menos la " + RAD + "Radiación." + BR + BR + ROJO_OSCURO + "Importante: " + GRIS + "Puedes aplicársela a otro " + BR + MOBS + "jugador.");
 
         registrar(ModItems.QUELANTE.get(),
-                "Al aplicarte esta jeringa te quitaras ", "la " + RAD + "radiación " + GRIS + "por completo."
-                        + BR + BR + ROJO_OSCURO + "Importante: " + GRIS + "Puedes aplicarsela a otro " + BR + MOBS + "jugador.");
+                "Al aplicarte esta jeringa te quitarás ", "la " + RAD + "radiación " + GRIS + "por completo."
+                        + BR + BR + ROJO_OSCURO + "Importante: " + GRIS + "Puedes aplicársela a otro " + BR + MOBS + "jugador.");
 
         registrar(ModItems.CURA.get(),
-                "Al aplicarte esta jeringa te curara ", "del " + ZOM + "Virus Peznt." + BR + GRIS + "Sal del pueblo sano y salgo para poder ",
-                "recrear la cura. " + BR + BR + ROJO_OSCURO + "Importante: " + GRIS + "Puedes aplicarsela a otro " + BR + MOBS + "jugador.");
+                "Al aplicarte esta jeringa te curará ", "del " + ZOM + "Virus Peznt." + BR + GRIS + "Sal del pueblo sano y salvo para poder ",
+                "recrear la cura. " + BR + BR + ROJO_OSCURO + "Importante: " + GRIS + "Puedes aplicársela a otro " + BR + MOBS + "jugador.");
 
         registrar(ModItems.LANTERN.get(),
                 "Este objeto te permite iluminar zonas ", "oscuras presionando " + KEYS + "[Click Derecho]." + BR + BR + GRIS +
                         "Utiliza " + ITEMS + "baterías " + GRIS + "para recargar la pila ", "de este objeto." + BR);
 
         registrar(ModItems.ABRELATAS.get(),
-                "Este objeto te permite abrir alimentos ", "enlatados combinalo con " + ITEMS + "latas de comida " + BR + GRIS + "para abrirlas.");
+                "Este objeto te permite abrir alimentos ", "enlatados. Combínalo con " + ITEMS + "latas de comida " + BR + GRIS + "para abrirlas.");
 
         registrar(ModItems.CUCHILLO.get(),
                 "Arma letal cuerpo a cuerpo contra " + BR + ZOM + "Infectados " + GRIS + "de todo tipo.");
@@ -327,23 +327,23 @@ public class ModTooltips {
                 "Arma letal a distancia contra " + BR + ZOM + "Infectados " + GRIS + "de todo tipo.");
 
         registrar(ModItems.PEZNSINITA_PICKAXE.get(),
-                "Herramienta reforzada de " + PEZ + "peznsinita " + BR + GRIS + "con mayor eficiencia y durabilidad.", "Ideal para recoletar recursos y ",
+                "Herramienta reforzada de " + PEZ + "peznsinita " + BR + GRIS + "con mayor eficiencia y durabilidad.", "Ideal para recolectar recursos y ",
                 "suministros básicos.");
 
         registrar(ModItems.PEZNSINITA_AXE.get(),
-                "Herramienta reforzada de " + PEZ + "peznsinita " + BR + GRIS + "con mayor eficiencia y durabilidad.", "Ideal para recoletar recursos y ",
+                "Herramienta reforzada de " + PEZ + "peznsinita " + BR + GRIS + "con mayor eficiencia y durabilidad.", "Ideal para recolectar recursos y ",
                 "suministros básicos.");
 
         registrar(ModItems.PEZNSINITA_SHOVEL.get(),
-                "Herramienta reforzada de " + PEZ + "peznsinita " + BR + GRIS + "con mayor eficiencia y durabilidad.", "Ideal para recoletar recursos y ",
+                "Herramienta reforzada de " + PEZ + "peznsinita " + BR + GRIS + "con mayor eficiencia y durabilidad.", "Ideal para recolectar recursos y ",
                 "suministros básicos.");
 
         registrar(ModItems.PEZNSINITA_HOE.get(),
-                "Herramienta reforzada de " + PEZ + "peznsinita " + BR + GRIS + "con mayor eficiencia y durabilidad.", "Ideal para recoletar recursos y ",
+                "Herramienta reforzada de " + PEZ + "peznsinita " + BR + GRIS + "con mayor eficiencia y durabilidad.", "Ideal para recolectar recursos y ",
                 "suministros básicos.");
 
         registrar(ModItems.PEZNSINITA_HOE.get(),
-                "Herramienta reforzada de " + PEZ + "peznsinita " + BR + GRIS + "con mayor eficiencia y durabilidad.", "Ideal para recoletar recursos y ",
+                "Herramienta reforzada de " + PEZ + "peznsinita " + BR + GRIS + "con mayor eficiencia y durabilidad.", "Ideal para recolectar recursos y ",
                 "suministros básicos.");
 
         registrar(ModItems.HELMET_ARMADURA_TACTICA.get(),
@@ -405,22 +405,22 @@ public class ModTooltips {
         registrar(ModItems.HELMET_ARMADURA_BLINDADA.get(),
                 "Esta armadura te aumenta " + NUM + "4 Puntos " + GRIS + "en las partes ", "del cuerpo y " + NUM + "10 Puntos "  + GRIS + "en la " + ROJO +
                         "Vida Principal. " + BR + GRIS +"El set completo brinda defensa superior y ",
-                "maxima durabilidad."+ BR + BR + GRIS + "Puedes repararla con un " + ITEMS + "Kit de Costura.");
+                "máxima durabilidad."+ BR + BR + GRIS + "Puedes repararla con un " + ITEMS + "Kit de Costura.");
 
         registrar(ModItems.CHESTPLATE_ARMADURA_BLINDADA.get(),
                 "Esta armadura te aumenta " + NUM + "4 Puntos " + GRIS + "en las partes ", "del cuerpo y " + NUM + "10 Puntos "  + GRIS + "en la " + ROJO +
                         "Vida Principal. " + BR + GRIS +"El set completo brinda defensa superior y ",
-                "maxima durabilidad."+ BR + BR + GRIS + "Puedes repararla con un " + ITEMS + "Kit de Costura.");
+                "máxima durabilidad."+ BR + BR + GRIS + "Puedes repararla con un " + ITEMS + "Kit de Costura.");
 
         registrar(ModItems.LEGGINS_ARMADURA_BLINDADA.get(),
                 "Esta armadura te aumenta " + NUM + "4 Puntos " + GRIS + "en las partes ", "del cuerpo y " + NUM + "10 Puntos "  + GRIS + "en la " + ROJO +
                         "Vida Principal. " + BR + GRIS +"El set completo brinda defensa superior y ",
-                "maxima durabilidad."+ BR + BR + GRIS + "Puedes repararla con un " + ITEMS + "Kit de Costura.");
+                "máxima durabilidad."+ BR + BR + GRIS + "Puedes repararla con un " + ITEMS + "Kit de Costura.");
 
         registrar(ModItems.BOOTS_ARMADURA_BLINDADA.get(),
                 "Esta armadura te aumenta " + NUM + "4 Puntos " + GRIS + "en las partes ", "del cuerpo y " + NUM + "10 Puntos "  + GRIS + "en la " + ROJO +
                         "Vida Principal. " + BR + GRIS +"El set completo brinda defensa superior y ",
-                "maxima durabilidad."+ BR + BR + GRIS + "Puedes repararla con un " + ITEMS + "Kit de Costura.");
+                "máxima durabilidad."+ BR + BR + GRIS + "Puedes repararla con un " + ITEMS + "Kit de Costura.");
 
         registrar(ModItems.HELMET_TRAJE_BIOSEGURIDAD.get(),
                 "Esta armadura te aumenta " + NUM + "1 Punto " + GRIS + "en las partes ", "del cuerpo y " + NUM + "2.5 Puntos "  + GRIS + "en la " + ROJO +
@@ -463,26 +463,26 @@ public class ModTooltips {
 
         registrar(Items.IRON_NUGGET,
                 "Combina este material con otros ", "recursos para obtener nuevos ", "objetos.",
-                "Puedes encontrarlo en " + BYI + "barriles," + BR + RESET + "y " + BYI + "contenedores.");
+                "Puedes encontrarlo en " + BYI + "barriles" + BR + RESET + "y " + BYI + "contenedores.");
 
         registrar(Items.GOLD_NUGGET,
                 "Combina este material con otros ", "recursos para obtener nuevos ", "objetos.",
-                "Puedes encontrarlo en " + BYI + "barriles," + BR + RESET + "y " + BYI + "contenedores.");
+                "Puedes encontrarlo en " + BYI + "barriles" + BR + RESET + "y " + BYI + "contenedores.");
 
         registrar(Items.IRON_INGOT,
                 "Combina este material con otros ", "recursos para obtener nuevos ", "objetos.",
-                "Puedes encontrarlo en " + BYI + "barriles," + BR + RESET + "y " + BYI + "contenedores.");
+                "Puedes encontrarlo en " + BYI + "barriles" + BR + RESET + "y " + BYI + "contenedores.");
 
         registrar(Items.GOLD_INGOT,
                 "Combina este material con otros ", "recursos para obtener nuevos ", "objetos.",
-                "Puedes encontrarlo en " + BYI + "barriles," + BR + RESET + "y " + BYI + "contenedores.");
+                "Puedes encontrarlo en " + BYI + "barriles" + BR + RESET + "y " + BYI + "contenedores.");
 
         registrar(Items.COPPER_INGOT,
                 "Combina este material con otros ", "recursos para obtener nuevos ", "objetos.",
-                "Puedes encontrarlo en " + BYI + "barriles," + BR + RESET + "y " + BYI + "contenedores.");
+                "Puedes encontrarlo en " + BYI + "barriles" + BR + RESET + "y " + BYI + "contenedores.");
 
         registrar(Items.ROTTEN_FLESH,
-                "Cocínala en un Horno para", "obtener " + ITEMS + "Carbón Nítrido");
+                "Cocínala en un Horno para", "obtener " + ITEMS + "Carbón Nítrido" + GRIS + ".");
 
         registrar(ModItems.INFO_REGLAS.get(),
                 ROJO_OSCURO + "✞ Avancen juntos: " + GRIS + "En estas calles, un jugador aislado", "es un jugador muerto. Mantengan la formación y no ",
@@ -501,19 +501,19 @@ public class ModTooltips {
         registrar(ModItems.INFO_VIDA.get(),
                 VIDA + "♡ Zonas Corporales: " + GRIS + "Tu cuerpo se divide en 4 partes que ", "debes atender y curar por separado si quieres recuperar ","tu salud y volver a regenerar vida. ",
                 BR + VIDA + "♡ Menú Médico: " + GRIS + "Presiona la tecla " + KEYS + "H " + GRIS + "para abrir el menú de ", "curación y revisar el estado de cada zona afectada. ",
-                BR + VIDA +"♡ Levantar Caídos: " + GRIS + "Si un compañero cae abatido, acércate ", "y mantén " + KEYS + "Clic Derecho " + GRIS + "sobre él para ayudarlo a ", "levantarse y seguir en combate.");
+                BR + VIDA +"♡ Levantar Caídos: " + GRIS + "Si un compañero cae abatido, acércate ", "y mantén " + KEYS + "Click Derecho " + GRIS + "sobre él para ayudarlo a ", "levantarse y seguir en combate.");
 
         registrar(ModItems.MARCADOR_MINAS_AZUFRE.get(),
-                "Zona inestable con depósitos de Azufre.", "El ambiente es tóxico, po lo que requiere", "el " + BIO + "Traje de Bioseguridad " + GRIS + "completo para", "poder entrar de manera segura.",
-                        BR + "Presiona " + KEYS + "O " + GRIS + "para ocultar los marcadores.");
+                "Zona inestable con depósitos de Azufre.", "El ambiente es tóxico, por lo que requiere", "el " + BIO + "Traje de Bioseguridad " + GRIS + "completo para", "poder entrar de manera segura.",
+                BR + "Presiona " + KEYS + "O " + GRIS + "para ocultar los marcadores.");
 
         registrar(ModItems.MARCADOR_MINAS_TITANIO.get(),
-                "Zona inestable con depósitos de Titanio.", "El ambiente es tóxico, po lo que requiere", "el " + BIO + "Traje de Bioseguridad " + GRIS + "completo para", "poder entrar de manera segura.",
-                        BR + "Presiona " + KEYS + "O " + GRIS + "para ocultar los marcadores.");
+                "Zona inestable con depósitos de Titanio.", "El ambiente es tóxico, por lo que requiere", "el " + BIO + "Traje de Bioseguridad " + GRIS + "completo para", "poder entrar de manera segura.",
+                BR + "Presiona " + KEYS + "O " + GRIS + "para ocultar los marcadores.");
 
         registrar(ModItems.MARCADOR_DROP.get(),
-                "Cargamento Militar lanzado por vía", "aerea. Puede contener " + REC + "Munición," + BR + REC + "Armamento, Comida y Medicamentos",
-                        BR + "Presiona " + KEYS + "O " + GRIS + "para ocultar los marcadores.");
+                "Cargamento Militar lanzado por vía", "aérea. Puede contener " + REC + "Munición," + BR + REC + "Armamento, Comida y Medicamentos" + GRIS + ".",
+                BR + "Presiona " + KEYS + "O " + GRIS + "para ocultar los marcadores.");
 
         registrar(ModItems.LABORATORIO.get(),
                 "Instalación de contención vinculada al", "origen del virus. Zona clave para la historia.",
@@ -528,19 +528,19 @@ public class ModTooltips {
                 BR + "Presiona " + KEYS + "O " + GRIS + "para ocultar los marcadores.");
 
         registrar(ModItems.INFO_CABEZA.get(),
-                "Si recibes daño de Fuego, Lava, Caída, del Fundidor", "o Explosiones, tendrás diferentes efectos según", "cúantos puntos de vida tengas en cada parte del", "cuerpo."
-                        + BR + BR + PART +"ᗢ Efectos que puedes recibir si te hacen daño en la" + BR + PART + "cabeza." + BR + BR + PART + "➤ Ceguera." + BR + PART + "➤ Nauseas");
+                "Si recibes daño de Fuego, Lava, Caída, del Fundidor", "o Explosiones, tendrás diferentes efectos según", "cuántos puntos de vida tengas en cada parte del", "cuerpo."
+                        + BR + BR + PART +"ᗢ Efectos que puedes recibir si te hacen daño en la" + BR + PART + "cabeza." + BR + BR + PART + "➤ Ceguera." + BR + PART + "➤ Náuseas.");
 
         registrar(ModItems.INFO_CUERPO.get(),
-                "Si recibes daño de Fuego, Lava, Caída, del Infectado", "o Explosiones, tendrás diferentes efectos según", "cúantos puntos de vida tengas en cada parte del", "cuerpo."
+                "Si recibes daño de Fuego, Lava, Caída, del Infectado", "o Explosiones, tendrás diferentes efectos según", "cuántos puntos de vida tengas en cada parte del", "cuerpo."
                         + BR + BR + PART +"ᗢ Efectos que puedes recibir si te hacen daño en el" + BR + PART + "cuerpo." + BR + BR + PART + "➤ Debilidad.");
 
         registrar(ModItems.INFO_BRAZOS.get(),
-                "Si recibes daño de Fuego, Lava, Caída, del Infectado", "o Explosiones, tendrás diferentes efectos según", "cúantos puntos de vida tengas en cada parte del", "cuerpo."
+                "Si recibes daño de Fuego, Lava, Caída, del Infectado", "o Explosiones, tendrás diferentes efectos según", "cuántos puntos de vida tengas en cada parte del", "cuerpo."
                         + BR + BR + PART +"ᗢ Efectos que puedes recibir si te hacen daño en los" + BR + PART + "brazos." + BR + BR + PART + "➤ Debilidad.");
 
         registrar(ModItems.INFO_PIERNAS.get(),
-                "Si recibes daño de Fuego, Lava, Caída, del Arrastrador", "o Explosiones, tendrás diferentes efectos según", "cúantos puntos de vida tengas en cada parte del", "cuerpo."
+                "Si recibes daño de Fuego, Lava, Caída, del Arrastrador", "o Explosiones, tendrás diferentes efectos según", "cuántos puntos de vida tengas en cada parte del", "cuerpo."
                         + BR + BR + PART +"ᗢ Efectos que puedes recibir si te hacen daño en las" + BR + PART + "piernas." + BR + BR + PART + "➤ Lentitud.");
 
         registrar(ModItems.PEZNTZ.get(),
@@ -555,15 +555,15 @@ public class ModTooltips {
 
         registrar(ModBlocks.BARRIL_1.get(),
                 "Rompe este bloque con una " + ZOM + "Palanca " + GRIS + "para",
-                        "obtener nuevos objetos." + BR + BR + "Puedes encontrarlos en toda la isla.");
+                "obtener nuevos objetos." + BR + BR + "Puedes encontrarlos en toda la isla.");
 
         registrar(ModBlocks.CAJA_2.get(),
                 "Rompe este bloque para obtener nuevos",
-                        "objetos."+ BR + BR + "Puedes encontrarlos en toda la isla.");
+                "objetos."+ BR + BR + "Puedes encontrarlos en toda la isla.");
 
         registrar(ModBlocks.CAJON_DOBLE.get(),
                 "Contenedor abandonado tras la", "infección.",
-                        "Suele guardar comida, y objetos", "útiles.");
+                "Suele guardar comida y objetos", "útiles.");
 
         registrar(ModBlocks.CAJA_MILITAR.get(),
                 "Caja de suministros de una base", "militar.",
@@ -571,7 +571,7 @@ public class ModTooltips {
 
         registrar(ModBlocks.CUERPO_3.get(),
                 "Restos de un sobreviviente que ", "no tuvo suerte.",
-                        "Revisa sus pertenencias, a él ", "ya no le sirven.");
+                "Revisa sus pertenencias, a él ", "ya no le sirven.");
 
         registrar(ModBlocks.METEORITO.get(),
                 "Roca que cayó del espacio.");
@@ -581,8 +581,8 @@ public class ModTooltips {
                 PEZ + "Peznsinita " + GRIS + "en su interior.");
 
         registrar(ModBlocks.GAS_STATION.get(),
-                "Llena tu bidon pulsando " + KEYS + "Click Derecho",
-                        "Esta estación tiene una capacidad de" + BR + MOBS + "1500. " + GRIS +
+                "Llena tu bidón pulsando " + KEYS + "[Click Derecho]" + GRIS + ".",
+                "Esta estación tiene una capacidad de" + BR + MOBS + "1500 " + GRIS +
                         "puntos de combustible.");
 
         colorNombre(ModBlocks.METEORITO_PEZNSINITA.get(), 0xff7625);

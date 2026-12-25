@@ -131,8 +131,8 @@ public class MenuSeccionScreen extends Screen {
                             .linea("Humano masivamente mutado por la infección.")
                             .linea("Su densidad muscular y ósea aumentó a niveles")
                             .linea("monstruosos, volviéndolo prácticamente inmune")
-                            .linea("convencional. Es lento, pero un solo impacto")
-                            .linea("puede ser fatal.")
+                            .linea("al daño convencional. Es lento, pero un solo")
+                            .linea("impacto puede ser fatal.")
                             .lineaVacia()
                             .linea(ModTooltips.ROJ + "❤ Vida: " + ModTooltips.GRIS + "200")
                             .linea(ModTooltips.NUM + "\uD83D\uDC80 Daño Base: " + ModTooltips.GRIS + "4 " + ModTooltips.CON + "➤ Cuerpo y Brazos")
@@ -159,8 +159,8 @@ public class MenuSeccionScreen extends Screen {
                             .lineaVacia()
                             .linea(ModTooltips.ROJ + "❤ Vida: " + ModTooltips.GRIS + "20")
                             .linea(ModTooltips.NUM + "\uD83D\uDC80 Daño Base: " + ModTooltips.GRIS + "4 " + ModTooltips.CON + "➤ Cabeza")
-                            .linea(ModTooltips.ITEMS + "☣ Habilidad: " + ModTooltips.GRIS + "Lanza bolas de acidos que puedes ")
-                            .linea("destruir si las golpeas"),
+                            .linea(ModTooltips.ITEMS + "☣ Habilidad: " + ModTooltips.GRIS + "Lanza bolas de ácido que puedes ")
+                            .linea("destruir si las golpeas."),
 
                     new EntidadMenu(ModEntities.ZOMBIE_PARASITADOR.get()).en(220, 70).tamanio(30).giro(220,0).secreto()
                             .titulo("Parasitador",0x962424)
@@ -174,10 +174,10 @@ public class MenuSeccionScreen extends Screen {
                             .linea(ModTooltips.NUM + "\uD83D\uDC80 Daño Base: " + ModTooltips.GRIS + "4 " + ModTooltips.CON + "➤ Piernas")
                             .linea(ModTooltips.ITEMS + "☣ Habilidad: " + ModTooltips.GRIS + "Te paraliza durante unos segundos, ")
                             .linea("pulsa repetidamente [espacio] para eliminar la")
-                            .linea("paralisis"),
+                            .linea("parálisis."),
 
                     new EntidadMenu(ModEntities.RATA_CARRONERA.get()).en(0, 140).tamanio(30).giro(220,0).secreto()
-                            .titulo("Rata carronera",0x962424)
+                            .titulo("Rata Carroñera",0x962424)
                             .linea("Animal de gran tamaño y mucha resistencia.")
                             .linea("Ataca con golpes contundentes. Imposible de")
                             .linea("desplazarlo con un ataque cuerpo a cuerpo.")
@@ -188,18 +188,17 @@ public class MenuSeccionScreen extends Screen {
                             .linea("de empujar."),
 
                     new EntidadMenu(ModEntities.MOSQUITO_ZUMBADOR.get()).en(180, 140).tamanio(30).giro(220,0).secreto()
-                            .titulo("Mosquito zumbador",0x962424)
+                            .titulo("Mosquito Zumbador",0x962424)
                             .linea("Insecto mutado por la contaminación del entorno.")
                             .linea("Su picadura transmite toxinas mientras se alimenta")
                             .linea("de los sobrevivientes. Su velocidad y capacidad")
                             .linea("para volar en enjambre lo convierten en un objetivo")
-                            .linea("de los sobrevivientes. Su velocidad y capacidad")
                             .linea("difícil de golpear.")
                             .lineaVacia()
                             .linea(ModTooltips.ROJ + "❤ Vida: " + ModTooltips.GRIS + "40")
                             .linea(ModTooltips.NUM + "\uD83D\uDC80 Daño Base: " + ModTooltips.GRIS + "4 " + ModTooltips.CON + "➤ Brazos")
-                            .linea(ModTooltips.ITEMS + "☣ Habilidad: " + ModTooltips.GRIS + "Capacidad de volaar y esquivar. ")
-                            .linea("proyectiles")
+                            .linea(ModTooltips.ITEMS + "☣ Habilidad: " + ModTooltips.GRIS + "Capacidad de volar y esquivar ")
+                            .linea("proyectiles.")
             );
 
             default -> List.of();
@@ -225,7 +224,7 @@ public class MenuSeccionScreen extends Screen {
                     new ItemMenu(ModItems.INFO_VIDA.get()).en(40, 67).escala(1.35F),
                     new ItemMenu(Items.TORCH).en(140, 67).escala(1.35F).nombre("Iluminación").tooltip(
                             ModTooltips.LUZ + "✩ Iluminación Crítica: " + ModTooltips.GRIS + "La iluminación del mundo es distinta y", "mucho más oscura. Para ver bien en zonas sombrías o de", "noche necesitarás una linterna, antorchas u otras fuentes ", "de luz.", "",
-                                    ModTooltips.LUZ + "✩ Asegurar el Terreno: " + ModTooltips.GRIS + "Mantener bien iluminada un área ", "ayuda a evitar la aparición de zombies en el entorno; no ", "dejes tus refugios o puntos de reunión a oscuras."),
+                            ModTooltips.LUZ + "✩ Asegurar el Terreno: " + ModTooltips.GRIS + "Mantener bien iluminada un área ", "ayuda a evitar la aparición de zombies en el entorno; no ", "dejes tus refugios o puntos de reunión a oscuras."),
                     new ItemMenu(ModItems.INFO_PIERNAS.get()).en(91, 100).escala(1.35F),
                     new ItemMenu(ModItems.PEZNTZ.get()).en(90, -40).escala(1.25F));
 
@@ -319,7 +318,7 @@ public class MenuSeccionScreen extends Screen {
                                     "para guardarlas.",
                                     "",
                                     ModTooltips.KEYS + "[Click Izquierdo] " + ModTooltips.GRIS + "para arrastrar la caja con",
-                                    "balas a un lugar vacio en tu inventario.",
+                                    "balas a un lugar vacío en tu inventario.",
                                     ModTooltips.KEYS + "[Click Derecho] " + ModTooltips.GRIS + "para retirarlas de la caja.",
                                     "",
                                     ModTooltips.ROJO_OSCURO + "Importante: " + ModTooltips.GRIS + "Solamente puedes guardar un",
@@ -335,7 +334,7 @@ public class MenuSeccionScreen extends Screen {
                                     "para guardarlas.",
                                     "",
                                     ModTooltips.KEYS + "[Click Izquierdo] " + ModTooltips.GRIS + "para arrastrar la caja con",
-                                    "balas a un lugar vacio en tu inventario.",
+                                    "balas a un lugar vacío en tu inventario.",
                                     ModTooltips.KEYS + "[Click Derecho] " + ModTooltips.GRIS + "para retirarlas de la caja.",
                                     "",
                                     ModTooltips.ROJO_OSCURO + "Importante: " + ModTooltips.GRIS + "Solamente puedes guardar un",
@@ -351,7 +350,7 @@ public class MenuSeccionScreen extends Screen {
                                     "para guardarlas.",
                                     "",
                                     ModTooltips.KEYS + "[Click Izquierdo] " + ModTooltips.GRIS + "para arrastrar la caja con",
-                                    "balas a un lugar vacio en tu inventario.",
+                                    "balas a un lugar vacío en tu inventario.",
                                     ModTooltips.KEYS + "[Click Derecho] " + ModTooltips.GRIS + "para retirarlas de la caja.",
                                     "",
                                     ModTooltips.ROJO_OSCURO + "Importante: " + ModTooltips.GRIS + "Solamente puedes guardar un",

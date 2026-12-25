@@ -37,7 +37,7 @@ public class KitVehiculos extends Item {
         if (vehiculo.getHealth() >= vehiculo.getMaxHealth()) {
             if (AVISAR) {
                 jugador.displayClientMessage(
-                        Component.literal("Este vehiculo no esta daniado").withStyle(ChatFormatting.GRAY), true);
+                        Component.literal("Este vehículo no está dañado").withStyle(ChatFormatting.GRAY), true);
             }
             return false;
         }
@@ -58,7 +58,7 @@ public class KitVehiculos extends Item {
 
         if (AVISAR) {
             jugador.displayClientMessage(
-                    Component.literal("Vehiculo reparado  +" + curado + " de vida")
+                    Component.literal("Vehículo reparado  +" + curado + " de vida")
                             .withStyle(ChatFormatting.GREEN), true);
         }
 

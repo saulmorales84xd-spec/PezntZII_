@@ -258,7 +258,7 @@ public class MapaServidor {
                     NetworkHandler.sendToAll(new MapaInfoPacket(info));
 
                     GeneradorMapa.avisar(server.overworld(), quienGenero, "Mapa listo (" + copia.lado + "x" + copia.lado
-                            + " pixeles, " + (bytes.length / 1024) + " KB). Pulsa M para verlo");
+                            + " píxeles, " + (bytes.length / 1024) + " KB). Pulsa M para verlo");
                     quienGenero = null;
                 } else {
                     Set<UUID> avisar = new HashSet<>(PENDIENTES);

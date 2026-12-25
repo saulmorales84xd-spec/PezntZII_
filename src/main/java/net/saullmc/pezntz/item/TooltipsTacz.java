@@ -92,7 +92,7 @@ public class TooltipsTacz {
                 "para guardarlas.",
                 "",
                 KEYS + "[Click Izquierdo] " + GRIS + "para arrastrar la caja con",
-                "balas a un lugar vacio en tu inventario.",
+                "balas a un lugar vacío en tu inventario.",
                 KEYS + "[Click Derecho] " + GRIS + "para retirarlas de la caja.",
                 "",
                 ROJO_OSCURO + "Importante: " + GRIS + "Solamente puedes guardar un",
@@ -107,7 +107,7 @@ public class TooltipsTacz {
                 "para guardarlas.",
                 "",
                 KEYS + "[Click Izquierdo] " + GRIS + "para arrastrar la caja con",
-                "balas a un lugar vacio en tu inventario.",
+                "balas a un lugar vacío en tu inventario.",
                 KEYS + "[Click Derecho] " + GRIS + "para retirarlas de la caja.",
                 "",
                 ROJO_OSCURO + "Importante: " + GRIS + "Solamente puedes guardar un",
@@ -122,7 +122,7 @@ public class TooltipsTacz {
                 "para guardarlas.",
                 "",
                 KEYS + "[Click Izquierdo] " + GRIS + "para arrastrar la caja con",
-                "balas a un lugar vacio en tu inventario.",
+                "balas a un lugar vacío en tu inventario.",
                 KEYS + "[Click Derecho] " + GRIS + "para retirarlas de la caja.",
                 "",
                 ROJO_OSCURO + "Importante: " + GRIS + "Solamente puedes guardar un",
@@ -146,7 +146,7 @@ public class TooltipsTacz {
                 "Poco retroceso y fácil de encontrar.",
                 "",
                 MOBS + "Fabricable " + GRIS + "en una Mesa de Crafteo.",
-                "Al fabricarse, se otroga " + ITEMS + "12 unidades.",
+                "Al fabricarse, se otorga " + ITEMS + "12 unidades.",
                 "",
                 "Armas: " + ITEMS + "Glock 17" + GRIS + ", " + ITEMS + "MP5A5" + GRIS + ", " + ITEMS + "M1911" + GRIS + ",",
                 ITEMS + "UMP45");
@@ -156,7 +156,7 @@ public class TooltipsTacz {
                 "Pega más fuerte que la de " + NUM + "9mm" + GRIS + ".",
                 "",
                 MOBS + "Fabricable " + GRIS + "en una Mesa de Crafteo.",
-                "Al fabricarse, se otroga " + ITEMS + "12 unidades.",
+                "Al fabricarse, se otorga " + ITEMS + "12 unidades.",
                 "",
                 "Armas: " + ITEMS + "UZI" + GRIS + ", " + ITEMS + "P90" + GRIS + ",",
                 ITEMS + "Revólver .22 Modelo 943");
@@ -166,7 +166,7 @@ public class TooltipsTacz {
                 "Mucho daño y mucho retroceso.",
                 "",
                 MOBS + "Fabricable " + GRIS + "en una Mesa de Crafteo.",
-                "Al fabricarse, se otroga " + ITEMS + "12 unidades.",
+                "Al fabricarse, se otorga " + ITEMS + "12 unidades.",
                 "",
                 "Armas: " + ITEMS + "Desert Eagle .50" + GRIS + ",",
                 ITEMS + "Desert Eagle .357 Dorada" + GRIS + ",",
@@ -177,7 +177,7 @@ public class TooltipsTacz {
                 "Suelta varios perdigones: brutal de cerca.",
                 "",
                 MOBS + "Fabricable " + GRIS + "en una Mesa de Crafteo.",
-                "Al fabricarse, se otroga " + ITEMS + "12 unidades.",
+                "Al fabricarse, se otorga " + ITEMS + "12 unidades.",
                 "",
                 "Armas: " + ITEMS + "DB-2 Durin" + GRIS + ", " + ITEMS + "M870" + GRIS + ",",
                 ITEMS + "SPAS-12" + GRIS + ", " + ITEMS + "M1014");
@@ -187,7 +187,7 @@ public class TooltipsTacz {
                 "La que más armas usan.",
                 "",
                 MOBS + "Fabricable " + GRIS + "en una Mesa de Crafteo.",
-                "Al fabricarse, se otroga " + ITEMS + "12 unidades.",
+                "Al fabricarse, se otorga " + ITEMS + "12 unidades.",
                 "",
                 "Armas: " + ITEMS + "M16A1" + GRIS + ", " + ITEMS + "SCAR-L" + GRIS + ", " + ITEMS + "M4A1" + GRIS + ",",
                 ITEMS + "AUG" + GRIS + ", " + ITEMS + "M249" + GRIS + ", " + ITEMS + "HK-416A5" + GRIS + ",",
@@ -198,7 +198,7 @@ public class TooltipsTacz {
                 "La más destructiva de todas.",
                 "",
                 MOBS + "Fabricable " + GRIS + "en una Mesa de Crafteo.",
-                "Al fabricarse, se otroga " + ITEMS + "12 unidades.",
+                "Al fabricarse, se otorga " + ITEMS + "12 unidades.",
                 "",
                 "Armas: " + ITEMS + "M95" + GRIS + ", " + ITEMS + "AWM" + GRIS + ", " + ITEMS + "Kar98k");
 
@@ -208,7 +208,7 @@ public class TooltipsTacz {
                 "antes de disparar.",
                 "",
                 "Puedes conseguirlo en " + BYI + "Contenedores " + GRIS + "y" + BR + BYI +
-                "Drops.",
+                        "Drops.",
                 "",
                 "Arma: " + ITEMS + "RPG-7");
 

@@ -63,16 +63,16 @@ public class GeneradorMapa {
     public static String empezar(ServerLevel level, int centroX, int centroZ, int radio,
                                  int bloquesPorPixel, @Nullable UUID quien) {
 
-        if (ocupado()) return "Ya se esta generando un mapa";
-        if (radio < 16) return "El radio tiene que ser de 16 bloques o mas";
-        if (bloquesPorPixel < 1) return "Los bloques por pixel tienen que ser 1 o mas";
+        if (ocupado()) return "Ya se está generando un mapa";
+        if (radio < 16) return "El radio tiene que ser de 16 bloques o más";
+        if (bloquesPorPixel < 1) return "Los bloques por píxel tienen que ser 1 o más";
 
         int lado = (int) Math.ceil(2.0D * radio / bloquesPorPixel);
 
         if (lado > LADO_MAXIMO) {
             int minimo = (int) Math.ceil(2.0D * radio / LADO_MAXIMO);
-            return "El mapa saldria de " + lado + " pixeles por lado (maximo " + LADO_MAXIMO
-                    + "). Usa " + minimo + " bloques por pixel o mas";
+            return "El mapa saldría de " + lado + " píxeles por lado (máximo " + LADO_MAXIMO
+                    + "). Usa " + minimo + " bloques por píxel o más";
         }
 
         String id = Long.toHexString(System.currentTimeMillis());
@@ -104,7 +104,7 @@ public class GeneradorMapa {
         if (actual.terminado()) {
             trabajo = null;
 
-            avisar(actual, "Mapa leido, guardando...");
+            avisar(actual, "Mapa leído, guardando...");
             MapaServidor.nuevoMapa(actual.level.getServer(), actual.datos, actual.quien);
         }
     }

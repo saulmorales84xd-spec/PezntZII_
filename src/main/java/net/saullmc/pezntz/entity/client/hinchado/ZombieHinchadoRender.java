@@ -15,11 +15,11 @@ import java.util.Map;
 public class ZombieHinchadoRender extends MobRenderer<ZombieHinchado, ZombieHinchadoModel<ZombieHinchado>> {
 
     private static final ResourceLocation[] TEXTURES = new ResourceLocation[]{
-            new ResourceLocation(PezntZMod.MOD_ID, "textures/entity/zombiehinchado/zombie_hinchado_verde.png"),
-            new ResourceLocation(PezntZMod.MOD_ID, "textures/entity/zombiehinchado/zombie_hinchado_morado.png"),
-            new ResourceLocation(PezntZMod.MOD_ID, "textures/entity/zombiehinchado/zombie_hinchado_azul.png"),
-            new ResourceLocation(PezntZMod.MOD_ID, "textures/entity/zombiehinchado/zombie_hinchado_naranja.png"),
-            new ResourceLocation(PezntZMod.MOD_ID, "textures/entity/zombiehinchado/zombie_hinchado_rosa.png")
+            new ResourceLocation(PezntZMod.MOD_ID, "textures/entity/zombiehinchado/zombie_hinchado_tirantes.png"),
+            new ResourceLocation(PezntZMod.MOD_ID, "textures/entity/zombiehinchado/zombie_hinchado_cuadros.png"),
+            new ResourceLocation(PezntZMod.MOD_ID, "textures/entity/zombiehinchado/zombie_hinchado_hospital.png"),
+            new ResourceLocation(PezntZMod.MOD_ID, "textures/entity/zombiehinchado/zombie_hinchado_oficinista.png"),
+            new ResourceLocation(PezntZMod.MOD_ID, "textures/entity/zombiehinchado/zombie_hinchado_overol.png")
     };
 
     public static final ResourceLocation OJOS = OjosBrillantesLayer.textura("zombiehinchado/zombie_hinchado_ojos.png");
@@ -33,7 +33,7 @@ public class ZombieHinchadoRender extends MobRenderer<ZombieHinchado, ZombieHinc
     @Override
     public ResourceLocation getTextureLocation(ZombieHinchado pEntity) {
         int variant = pEntity.getVariant();
-        if(variant < 0 || variant > 4) {
+        if (variant < 0 || variant >= TEXTURES.length) {
             variant = 0;
         }
         return TEXTURES[variant];

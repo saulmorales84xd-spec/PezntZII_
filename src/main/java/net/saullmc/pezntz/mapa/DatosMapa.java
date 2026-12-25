@@ -183,7 +183,7 @@ public class DatosMapa {
                 new InflaterInputStream(new ByteArrayInputStream(datos)), 1 << 16))) {
 
             if (d.readInt() != MAGIA) throw new IOException("No es un mapa de PezntZ");
-            if (d.readInt() != VERSION) throw new IOException("Version de mapa distinta");
+            if (d.readInt() != VERSION) throw new IOException("Versión de mapa distinta");
 
             String id = d.readUTF();
             int revision = d.readInt();

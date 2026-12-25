@@ -40,7 +40,7 @@ public class CadaverScreen extends AbstractContainerScreen<CadaverMenu> {
     public static final String BOTON_TECLA = "CLICK";
 
     /** Texto a un lado del boton. */
-    public static final String BOTON_ACCION = "Transferir Items";
+    public static final String BOTON_ACCION = "Transferir Ítems";
 
     public static final int BOTON_COLOR_TEXTO = 0xFFFFFFFF;
 
@@ -68,7 +68,7 @@ public class CadaverScreen extends AbstractContainerScreen<CadaverMenu> {
 
     public static final boolean BOTON_TOOLTIP = true;
 
-    public static final String BOTON_TOOLTIP_TEXTO = "Transladar Items";
+    public static final String BOTON_TOOLTIP_TEXTO = "Trasladar Ítems";
 
     public static final String BOTON_SONIDO = "minecraft:ui.button.click";
 

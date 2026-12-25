@@ -8,6 +8,7 @@ import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.AnimationState;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -28,11 +29,19 @@ public class ZombieParasitador extends Zombie {
     private static final EntityDataAccessor<Integer> VARIANT =
             SynchedEntityData.defineId(ZombieParasitador.class, EntityDataSerializers.INT);
 
-    public final AnimationState idleAnimationState = new AnimationState();
-    public final AnimationState walkAnimationState = new AnimationState();
+    public static final int TICKS_PREPARAR_GOLPE = 4;
+
+    public static final int DURACION_ANIMACION_ATAQUE = 18;
+
+    public static final double MARGEN_ESQUIVE = 0.75D;
+
     public final AnimationState attackAnimationState = new AnimationState();
 
     public int attackAnimationTimeout = 0;
+
+    private int ticksGolpe = 0;
+    private LivingEntity objetivoGolpe;
+    private double distanciaGolpe;
 
     public ZombieParasitador(EntityType<? extends Zombie> pEntityType, Level pLevel) {
         super(pEntityType, pLevel);
@@ -88,44 +97,44 @@ public class ZombieParasitador extends Zombie {
     public void tick() {
         super.tick();
         if (this.level().isClientSide()) {
-            this.setupAnimationStates();
-
             if (this.attackAnimationTimeout > 0) {
                 this.attackAnimationTimeout--;
             } else {
                 this.attackAnimationState.stop();
             }
-        }
-    }
-
-    private void setupAnimationStates() {
-        boolean isMoving = this.getDeltaMovement().horizontalDistanceSqr() > 1.0E-6D;
-        boolean isAttacking = this.attackAnimationTimeout > 0;
-
-        if (isAttacking) {
-            this.idleAnimationState.stop();
-            this.walkAnimationState.stop();
-        } else {
-            this.attackAnimationState.stop();
-            if (isMoving) {
-                this.idleAnimationState.stop();
-                this.walkAnimationState.startIfStopped(this.tickCount);
-            } else {
-                this.walkAnimationState.stop();
-                this.idleAnimationState.startIfStopped(this.tickCount);
-            }
+        } else if (this.ticksGolpe > 0 && --this.ticksGolpe == 0) {
+            golpear();
         }
     }
 
     @Override
     public boolean doHurtTarget(Entity pEntity) {
-        boolean hurt = super.doHurtTarget(pEntity);
-        if (hurt) {
+        if (TICKS_PREPARAR_GOLPE <= 0 || !(pEntity instanceof LivingEntity objetivo)) {
             this.level().broadcastEntityEvent(this, (byte) 4);
+            return golpeConPlaga(pEntity);
+        }
+        if (this.ticksGolpe > 0) return false;
 
-            if (pEntity instanceof Player player) {
-                player.addEffect(new MobEffectInstance(ModEffects.PLAGA.get(), 1200, 0, false, false, true));
-            }
+        this.objetivoGolpe = objetivo;
+        this.distanciaGolpe = this.distanceTo(objetivo);
+        this.ticksGolpe = TICKS_PREPARAR_GOLPE;
+        this.level().broadcastEntityEvent(this, (byte) 4);
+        return true;
+    }
+
+    private void golpear() {
+        LivingEntity objetivo = this.objetivoGolpe;
+        this.objetivoGolpe = null;
+        if (objetivo == null || !objetivo.isAlive() || !this.isAlive()) return;
+        if (this.distanceTo(objetivo) > this.distanciaGolpe + MARGEN_ESQUIVE && !this.isWithinMeleeAttackRange(objetivo)) return;
+
+        golpeConPlaga(objetivo);
+    }
+
+    private boolean golpeConPlaga(Entity pEntity) {
+        boolean hurt = super.doHurtTarget(pEntity);
+        if (hurt && pEntity instanceof Player player) {
+            player.addEffect(new MobEffectInstance(ModEffects.PLAGA.get(), 1200, 0, false, false, true));
         }
         return hurt;
     }
@@ -133,10 +142,8 @@ public class ZombieParasitador extends Zombie {
     @Override
     public void handleEntityEvent(byte pId) {
         if (pId == 4) {
-            if (this.attackAnimationTimeout <= 0) {
-                this.attackAnimationState.start(this.tickCount);
-                this.attackAnimationTimeout = 40;
-            }
+            this.attackAnimationState.start(this.tickCount);
+            this.attackAnimationTimeout = DURACION_ANIMACION_ATAQUE;
         } else {
             super.handleEntityEvent(pId);
         }

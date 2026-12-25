@@ -16,6 +16,7 @@ import net.saullmc.pezntz.entity.ai.PerseguirDirectoGoal;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.monster.Zombie;
+import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import org.jetbrains.annotations.Nullable;
@@ -31,16 +32,22 @@ public class ZombieHinchado extends Zombie {
 
     private static final EntityDataAccessor<Integer> DATA_VARIANT = SynchedEntityData.defineId(ZombieHinchado.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> ENRAGED = SynchedEntityData.defineId(ZombieHinchado.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Boolean> INFLANDO = SynchedEntityData.defineId(ZombieHinchado.class, EntityDataSerializers.BOOLEAN);
 
     private static final UUID ENRAGED_SPEED_MOD_ID = UUID.fromString("6a350106-90f7-4144-8395-58e1c6628b03");
     private static final AttributeModifier ENRAGED_SPEED_MOD = new AttributeModifier(ENRAGED_SPEED_MOD_ID, "Enraged speed boost", 0.15D, AttributeModifier.Operation.ADDITION);
 
-    public final AnimationState idleAnimationState = new AnimationState();
-    public final AnimationState walkAnimationState = new AnimationState();
-    public final AnimationState runAnimationState = new AnimationState();
-    public final AnimationState attackAnimationState = new AnimationState();
+    public static final double DISTANCIA_INFLAR = 7.0D;
 
-    public int attackAnimationTimeout = 0;
+    public static final double DISTANCIA_DESINFLAR = 10.0D;
+
+    public static final float VELOCIDAD_INFLAR = 0.06F;
+
+    public static final float VELOCIDAD_DESINFLAR = 0.03F;
+
+    public static final float VELOCIDAD_FURIA = 0.08F;
+
+    private float furia, furiaO, inflado, infladoO;
 
     public ZombieHinchado(EntityType<? extends Zombie> pEntityType, Level pLevel) {
         super(pEntityType, pLevel);
@@ -51,6 +58,7 @@ public class ZombieHinchado extends Zombie {
         super.defineSynchedData();
         this.entityData.define(DATA_VARIANT, 0);
         this.entityData.define(ENRAGED, false);
+        this.entityData.define(INFLANDO, false);
     }
 
     @Override
@@ -75,13 +83,11 @@ public class ZombieHinchado extends Zombie {
         super.tick();
 
         if (this.level().isClientSide()) {
-            setupAnimationStates();
-
-            if (this.attackAnimationTimeout > 0) {
-                this.attackAnimationTimeout--;
-            } else {
-                this.attackAnimationState.stop();
-            }
+            this.furiaO = this.furia;
+            this.furia = Mth.approach(this.furia, this.isEnraged() ? 1.0F : 0.0F, VELOCIDAD_FURIA);
+            this.infladoO = this.inflado;
+            boolean inflando = this.entityData.get(INFLANDO);
+            this.inflado = Mth.approach(this.inflado, inflando ? 1.0F : 0.0F, inflando ? VELOCIDAD_INFLAR : VELOCIDAD_DESINFLAR);
         } else {
             if (this.getHealth() <= this.getMaxHealth() * 0.3F && !this.isEnraged()) {
                 this.setEnraged(true);
@@ -90,43 +96,31 @@ public class ZombieHinchado extends Zombie {
                     speedAttr.addTransientModifier(ENRAGED_SPEED_MOD);
                 }
             }
+
+            LivingEntity objetivo = this.getTarget();
+            boolean inflando = this.entityData.get(INFLANDO);
+            if (objetivo == null || !objetivo.isAlive()) {
+                inflando = false;
+            } else {
+                double distancia = this.distanceTo(objetivo);
+                if (distancia <= DISTANCIA_INFLAR) inflando = true;
+                else if (distancia > DISTANCIA_DESINFLAR) inflando = false;
+            }
+            this.entityData.set(INFLANDO, inflando);
         }
     }
 
-    private void setupAnimationStates() {
-        boolean isMoving = this.walkAnimation.speed() > 0.015F;
-        boolean isEnraged = this.isEnraged();
+    public float getFuria(float parcial) {
+        return Mth.lerp(parcial, this.furiaO, this.furia);
+    }
 
-        if (isEnraged) {
-            this.idleAnimationState.stop();
-            this.walkAnimationState.stop();
-            this.runAnimationState.startIfStopped(this.tickCount);
-        } else {
-            this.runAnimationState.stop();
-
-            if (isMoving) {
-                this.idleAnimationState.stop();
-                this.walkAnimationState.startIfStopped(this.tickCount);
-            } else {
-                this.walkAnimationState.stop();
-                this.idleAnimationState.startIfStopped(this.tickCount);
-            }
-        }
+    public float getInflado(float parcial) {
+        return Mth.lerp(parcial, this.infladoO, this.inflado);
     }
 
     @Override
     public boolean doHurtTarget(Entity pEntity) {
         return false;
-    }
-
-    @Override
-    public void handleEntityEvent(byte pId) {
-        if (pId == 4) {
-            this.attackAnimationState.start(this.tickCount);
-            this.attackAnimationTimeout = 20;
-        } else {
-            super.handleEntityEvent(pId);
-        }
     }
 
     private boolean hasExploded = false;

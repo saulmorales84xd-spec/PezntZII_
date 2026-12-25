@@ -20,11 +20,19 @@ public class ZombieTanque extends Zombie {
 
     private static final EntityDataAccessor<Integer> DATA_VARIANT = SynchedEntityData.defineId(ZombieTanque.class, EntityDataSerializers.INT);
 
-    public final AnimationState idleAnimationState = new AnimationState();
-    public final AnimationState walkAnimationState = new AnimationState();
+    public static final int TICKS_PREPARAR_GOLPE = 9;
+
+    public static final int DURACION_ANIMACION_ATAQUE = 20;
+
+    public static final double MARGEN_ESQUIVE = 0.75D;
+
     public final AnimationState attackAnimationState = new AnimationState();
 
     public int attackAnimationTimeout = 0;
+
+    private int ticksGolpe = 0;
+    private LivingEntity objetivoGolpe;
+    private double distanciaGolpe;
 
     public ZombieTanque(EntityType<? extends Zombie> pEntityType, Level pLevel) {
         super(pEntityType, pLevel);
@@ -59,51 +67,48 @@ public class ZombieTanque extends Zombie {
         super.tick();
 
         if (this.level().isClientSide()) {
-            setupAnimationStates();
-
             if (this.attackAnimationTimeout > 0) {
                 this.attackAnimationTimeout--;
             } else {
                 this.attackAnimationState.stop();
             }
-        }
-    }
-
-    private void setupAnimationStates() {
-        boolean isMoving = this.walkAnimation.speed() > 0.015F;
-        boolean isAttacking = this.attackAnimationTimeout > 0;
-
-        if (isAttacking) {
-            this.idleAnimationState.stop();
-            this.walkAnimationState.stop();
-        } else {
-            this.attackAnimationState.stop();
-            if (isMoving) {
-                this.idleAnimationState.stop();
-                this.walkAnimationState.startIfStopped(this.tickCount);
-            } else {
-                this.walkAnimationState.stop();
-                this.idleAnimationState.startIfStopped(this.tickCount);
-            }
+        } else if (this.ticksGolpe > 0 && --this.ticksGolpe == 0) {
+            golpear();
         }
     }
 
     @Override
     public boolean doHurtTarget(Entity pEntity) {
-        boolean success = super.doHurtTarget(pEntity);
-        if (success) {
-            this.level().broadcastEntityEvent(this, (byte) 4);
+        if (TICKS_PREPARAR_GOLPE <= 0 || !(pEntity instanceof LivingEntity objetivo)) {
+            boolean success = super.doHurtTarget(pEntity);
+            if (success) {
+                this.level().broadcastEntityEvent(this, (byte) 4);
+            }
+            return success;
         }
-        return success;
+        if (this.ticksGolpe > 0) return false;
+
+        this.objetivoGolpe = objetivo;
+        this.distanciaGolpe = this.distanceTo(objetivo);
+        this.ticksGolpe = TICKS_PREPARAR_GOLPE;
+        this.level().broadcastEntityEvent(this, (byte) 4);
+        return true;
+    }
+
+    private void golpear() {
+        LivingEntity objetivo = this.objetivoGolpe;
+        this.objetivoGolpe = null;
+        if (objetivo == null || !objetivo.isAlive() || !this.isAlive()) return;
+        if (this.distanceTo(objetivo) > this.distanciaGolpe + MARGEN_ESQUIVE && !this.isWithinMeleeAttackRange(objetivo)) return;
+
+        super.doHurtTarget(objetivo);
     }
 
     @Override
     public void handleEntityEvent(byte pId) {
         if (pId == 4) {
-            if (this.attackAnimationTimeout <= 0) {
-                this.attackAnimationState.start(this.tickCount);
-                this.attackAnimationTimeout = 40;
-            }
+            this.attackAnimationState.start(this.tickCount);
+            this.attackAnimationTimeout = DURACION_ANIMACION_ATAQUE;
         } else {
             super.handleEntityEvent(pId);
         }

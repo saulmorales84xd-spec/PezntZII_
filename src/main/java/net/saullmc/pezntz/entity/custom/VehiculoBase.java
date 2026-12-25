@@ -31,6 +31,7 @@ import net.saullmc.pezntz.item.ModItems;
 import net.saullmc.pezntz.item.custom.BidonGasolina;
 import net.saullmc.pezntz.item.custom.KitVehiculos;
 import net.saullmc.pezntz.item.custom.LlaveVehiculo;
+import net.saullmc.pezntz.sound.ModSounds;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -365,7 +366,7 @@ public abstract class VehiculoBase extends PathfinderMob {
             this.setEncendido(true);
 
             jugador.displayClientMessage(
-                    Component.literal("Llave emparejada con este vehiculo").withStyle(ChatFormatting.GOLD), true);
+                    Component.literal("Llave emparejada con este vehículo").withStyle(ChatFormatting.GOLD), true);
             this.level().playSound(null, this.blockPosition(),
                     SoundEvents.IRON_DOOR_OPEN, SoundSource.NEUTRAL, 0.7F, 1.4F);
             return;
@@ -373,7 +374,7 @@ public abstract class VehiculoBase extends PathfinderMob {
 
         if (!LlaveVehiculo.sirvePara(llave, mio)) {
             jugador.displayClientMessage(
-                    Component.literal("Esta llave no es de este vehiculo").withStyle(ChatFormatting.RED), true);
+                    Component.literal("Esta llave no es de este vehículo").withStyle(ChatFormatting.RED), true);
             this.level().playSound(null, this.blockPosition(),
                     SoundEvents.IRON_DOOR_CLOSE, SoundSource.NEUTRAL, 0.5F, 0.8F);
             return;
@@ -386,9 +387,15 @@ public abstract class VehiculoBase extends PathfinderMob {
                 Component.literal(encender ? "Motor encendido" : "Motor apagado")
                         .withStyle(encender ? ChatFormatting.GREEN : ChatFormatting.GRAY), true);
 
-        this.level().playSound(null, this.blockPosition(),
-                encender ? SoundEvents.DISPENSER_LAUNCH : SoundEvents.DISPENSER_FAIL,
-                SoundSource.NEUTRAL, 0.8F, encender ? 1.2F : 0.9F);
+        if (this.usaCombustible()) {
+            this.level().playSound(null, this.blockPosition(),
+                    encender ? ModSounds.VEHICULO_ARRANQUE.get() : ModSounds.VEHICULO_APAGADO.get(),
+                    SoundSource.NEUTRAL, 1.0F, 1.0F);
+        } else {
+            this.level().playSound(null, this.blockPosition(),
+                    encender ? SoundEvents.DISPENSER_LAUNCH : SoundEvents.DISPENSER_FAIL,
+                    SoundSource.NEUTRAL, 0.8F, encender ? 1.2F : 0.9F);
+        }
     }
 
     @Override
@@ -408,7 +415,7 @@ public abstract class VehiculoBase extends PathfinderMob {
                     usarLlave(jugador, enMano);
                 } else {
                     jugador.displayClientMessage(
-                            Component.literal("Esa no es la llave de este vehiculo").withStyle(ChatFormatting.RED), true);
+                            Component.literal("Esa no es la llave de este vehículo").withStyle(ChatFormatting.RED), true);
                 }
             }
             return InteractionResult.sidedSuccess(this.level().isClientSide());

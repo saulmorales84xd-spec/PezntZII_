@@ -78,5 +78,134 @@
         "stream": false
       }
     ]
+  },
+  "rata_ambiente": {
+    "category": "hostile",
+    "subtitle": "subtitles.pezntz.rata_ambiente",
+    "sounds": [
+      {
+        "name": "pezntz:rata/ambiente1",
+        "stream": false
+      },
+      {
+        "name": "pezntz:rata/ambiente2",
+        "stream": false
+      },
+      {
+        "name": "pezntz:rata/ambiente3",
+        "stream": false
+      }
+    ]
+  },
+  "rata_dolor": {
+    "category": "hostile",
+    "subtitle": "subtitles.pezntz.rata_dolor",
+    "sounds": [
+      {
+        "name": "pezntz:rata/dolor1",
+        "stream": false
+      },
+      {
+        "name": "pezntz:rata/dolor2",
+        "stream": false
+      },
+      {
+        "name": "pezntz:rata/dolor3",
+        "stream": false
+      }
+    ]
+  },
+  "rata_muerte": {
+    "category": "hostile",
+    "subtitle": "subtitles.pezntz.rata_muerte",
+    "sounds": [
+      {
+        "name": "pezntz:rata/muerte1",
+        "stream": false
+      },
+      {
+        "name": "pezntz:rata/muerte2",
+        "stream": false
+      }
+    ]
+  },
+  "rata_pasos": {
+    "category": "hostile",
+    "subtitle": "subtitles.pezntz.rata_pasos",
+    "sounds": [
+      {
+        "name": "pezntz:rata/pasos1",
+        "stream": false
+      },
+      {
+        "name": "pezntz:rata/pasos2",
+        "stream": false
+      },
+      {
+        "name": "pezntz:rata/pasos3",
+        "stream": false
+      },
+      {
+        "name": "pezntz:rata/pasos4",
+        "stream": false
+      }
+    ]
+  },
+  "rata_ataque": {
+    "category": "hostile",
+    "subtitle": "subtitles.pezntz.rata_ataque",
+    "sounds": [
+      {
+        "name": "pezntz:rata/ataque1",
+        "stream": false
+      },
+      {
+        "name": "pezntz:rata/ataque2",
+        "stream": false
+      }
+    ]
+  },
+  "vehiculo_motor": {
+    "category": "neutral",
+    "subtitle": "subtitles.pezntz.vehiculo_motor",
+    "sounds": [
+      {
+        "name": "pezntz:vehiculo/motor",
+        "stream": false,
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "vehiculo_arranque": {
+    "category": "neutral",
+    "subtitle": "subtitles.pezntz.vehiculo_arranque",
+    "sounds": [
+      {
+        "name": "pezntz:vehiculo/arranque",
+        "stream": false,
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "vehiculo_apagado": {
+    "category": "neutral",
+    "subtitle": "subtitles.pezntz.vehiculo_apagado",
+    "sounds": [
+      {
+        "name": "pezntz:vehiculo/apagado",
+        "stream": false,
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "bicicleta_cadena": {
+    "category": "neutral",
+    "subtitle": "subtitles.pezntz.bicicleta_cadena",
+    "sounds": [
+      {
+        "name": "pezntz:vehiculo/bicicleta",
+        "stream": false
+      }
+    ]
   }
 }

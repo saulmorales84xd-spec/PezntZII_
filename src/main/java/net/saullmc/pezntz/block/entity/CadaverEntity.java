@@ -268,8 +268,8 @@ public class CadaverEntity extends BlockEntity implements MenuProvider {
     @Override
     public Component getDisplayName() {
         return this.duenioNombre.isEmpty()
-                ? Component.literal("Cadaver")
-                : Component.literal("Cadaver de " + this.duenioNombre);
+                ? Component.literal("Cadáver")
+                : Component.literal("Cadáver de " + this.duenioNombre);
     }
 
     @Nullable

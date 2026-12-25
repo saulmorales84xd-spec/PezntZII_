@@ -28,11 +28,16 @@ public class ZombieToxico extends Zombie implements RangedAttackMob {
 
     private static final EntityDataAccessor<Integer> DATA_VARIANT = SynchedEntityData.defineId(ZombieToxico.class, EntityDataSerializers.INT);
 
-    public final AnimationState idleAnimationState = new AnimationState();
-    public final AnimationState walkAnimationState = new AnimationState();
+    public static final int TICKS_PREPARAR_ESCUPITAJO = 8;
+
+    public static final int DURACION_ANIMACION_ATAQUE = 20;
+
     public final AnimationState attackAnimationState = new AnimationState();
 
     public int attackAnimationTimeout = 0;
+
+    private int ticksEscupitajo = 0;
+    private LivingEntity objetivoEscupitajo;
 
     public ZombieToxico(EntityType<? extends Zombie> pEntityType, Level pLevel) {
         super(pEntityType, pLevel);
@@ -66,36 +71,32 @@ public class ZombieToxico extends Zombie implements RangedAttackMob {
     public void tick() {
         super.tick();
         if (this.level().isClientSide()) {
-            setupAnimationStates();
             if (this.attackAnimationTimeout > 0) {
                 this.attackAnimationTimeout--;
             } else {
                 this.attackAnimationState.stop();
             }
-        }
-    }
-
-    private void setupAnimationStates() {
-        boolean isMoving = this.walkAnimation.speed() > 0.015F;
-        boolean isAttacking = this.attackAnimationTimeout > 0;
-
-        if (isAttacking) {
-            this.idleAnimationState.stop();
-            this.walkAnimationState.stop();
-        } else {
-            this.attackAnimationState.stop();
-            if (isMoving) {
-                this.idleAnimationState.stop();
-                this.walkAnimationState.startIfStopped(this.tickCount);
-            } else {
-                this.walkAnimationState.stop();
-                this.idleAnimationState.startIfStopped(this.tickCount);
+        } else if (this.ticksEscupitajo > 0 && --this.ticksEscupitajo == 0) {
+            LivingEntity objetivo = this.objetivoEscupitajo;
+            this.objetivoEscupitajo = null;
+            if (objetivo != null && objetivo.isAlive() && this.isAlive()) {
+                escupir(objetivo);
             }
         }
     }
 
     @Override
     public void performRangedAttack(LivingEntity pTarget, float pVelocity) {
+        this.level().broadcastEntityEvent(this, (byte) 4);
+        if (TICKS_PREPARAR_ESCUPITAJO <= 0) {
+            escupir(pTarget);
+            return;
+        }
+        this.objetivoEscupitajo = pTarget;
+        this.ticksEscupitajo = TICKS_PREPARAR_ESCUPITAJO;
+    }
+
+    private void escupir(LivingEntity pTarget) {
         BolaAcido projectile = new BolaAcido(this.level(), this);
 
         projectile.setTarget(pTarget);
@@ -114,17 +115,13 @@ public class ZombieToxico extends Zombie implements RangedAttackMob {
                 SoundEvents.SPLASH_POTION_THROW, SoundSource.HOSTILE, 1.0F, 0.4F / (this.getRandom().nextFloat() * 0.4F + 0.8F));
 
         this.level().addFreshEntity(projectile);
-
-        this.level().broadcastEntityEvent(this, (byte) 4);
     }
 
     @Override
     public void handleEntityEvent(byte pId) {
         if (pId == 4) {
-            if (this.attackAnimationTimeout <= 0) {
-                this.attackAnimationState.start(this.tickCount);
-                this.attackAnimationTimeout = 20;
-            }
+            this.attackAnimationState.start(this.tickCount);
+            this.attackAnimationTimeout = DURACION_ANIMACION_ATAQUE;
         } else {
             super.handleEntityEvent(pId);
         }

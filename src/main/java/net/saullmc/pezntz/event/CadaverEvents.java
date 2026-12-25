@@ -79,7 +79,7 @@ public class CadaverEvents {
 
         if (AVISAR_COORDENADAS) {
             player.sendSystemMessage(net.minecraft.network.chat.Component.literal(
-                    "Tu cadaver quedo en " + sitio.getX() + ", " + sitio.getY() + ", " + sitio.getZ()));
+                    "Tu cadáver quedó en " + sitio.getX() + ", " + sitio.getY() + ", " + sitio.getZ()));
         }
     }
 

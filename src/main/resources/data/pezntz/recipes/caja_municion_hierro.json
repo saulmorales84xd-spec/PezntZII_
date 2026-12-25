@@ -1,16 +1,28 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    "MCM",
-    "M M",
-    "MMM"
+    "TRC",
+    "IPI",
+    "BIB"
   ],
   "key": {
-    "M": {
-      "item": "pezntz:chatarra"
+    "T": {
+      "item": "pezntz:tuerca"
+    },
+    "R": {
+      "item": "pezntz:resorte"
     },
     "C": {
-      "item": "pezntz:placa_acero"
+      "item": "pezntz:clavos"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "P": {
+      "item": "pezntz:peznsinita_brute"
+    },
+    "B": {
+      "item": "minecraft:iron_block"
     }
   },
   "result": {

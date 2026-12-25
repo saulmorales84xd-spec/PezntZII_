@@ -23,7 +23,7 @@ public class CadaverAvisoOverlay {
     public static final String TEXTO =
             KEYS + "Shift + Click derecho " + GRIS + "para abrir la " + ITEMS + "mochila";
 
-    public static final String TEXTO_DUENIO = GRIS + "Cadaver de " + ZOM;
+    public static final String TEXTO_DUENIO = GRIS + "Cadáver de " + ZOM;
 
     public static final boolean SOLO_SI_HAY_MOCHILA = true;
 

@@ -73,7 +73,7 @@ public class ModCommands {
         HitResult mirando = jugador.pick(ALCANCE_MIRADA, 0.0F, false);
 
         if (mirando.getType() != HitResult.Type.BLOCK) {
-            source.sendFailure(Component.literal("No estas mirando ningun bloque"));
+            source.sendFailure(Component.literal("No estás mirando ningún bloque"));
             return 0;
         }
 

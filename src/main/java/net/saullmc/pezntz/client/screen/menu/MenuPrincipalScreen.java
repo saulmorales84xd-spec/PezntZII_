@@ -55,7 +55,7 @@ public class MenuPrincipalScreen extends Screen {
     private final FondoBorroso borroso = new FondoBorroso();
 
     public MenuPrincipalScreen() {
-        super(Component.literal("Menu"));
+        super(Component.literal("Menú"));
     }
 
     private static SoundEvent buscarSonido(String id) {

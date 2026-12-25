@@ -119,7 +119,7 @@ public class ModItems {
     public static final RegistryObject<Item> BIDON_GASOLINA = ITEMS.register("bidon_gasolina",
             () -> new BidonGasolina(new Item.Properties().stacksTo(1)));
 
-    public static final RegistryObject<Item> SOLICITUD_EMPLEO = ITEMS.register("solitud_empleo",
+    public static final RegistryObject<Item> SOLICITUD_EMPLEO = ITEMS.register("solicitud_empleo",
             () -> new Item(new Item.Properties()));
 
     public static final RegistryObject<Item> LATA_ATUN_CERRADA = ITEMS.register("lata_atun_cerrada",

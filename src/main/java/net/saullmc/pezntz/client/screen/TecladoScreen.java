@@ -105,7 +105,7 @@ public class TecladoScreen extends Screen {
     private int guiY;
 
     public TecladoScreen(BlockPos pos, boolean yaTieneCodigo) {
-        super(Component.literal(yaTieneCodigo ? "Introduce el codigo" : "Elige un codigo"));
+        super(Component.literal(yaTieneCodigo ? "Introduce el código" : "Elige un código"));
         this.pos = pos;
         this.yaTieneCodigo = yaTieneCodigo;
     }
@@ -301,7 +301,7 @@ public class TecladoScreen extends Screen {
 
     private void enviar() {
         if (codigo.length() != CofreCandadoEntity.DIGITOS) {
-            avisar("Faltan digitos");
+            avisar("Faltan dígitos");
             return;
         }
 

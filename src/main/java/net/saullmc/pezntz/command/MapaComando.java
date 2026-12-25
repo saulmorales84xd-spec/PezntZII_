@@ -108,7 +108,7 @@ public class MapaComando {
         int chunks = GeneradorMapa.chunksTotales();
 
         source.sendSuccess(() -> Component.literal("Generando mapa en " + x + " " + z + " con radio " + radio
-                + " (" + bpp + " bloques por pixel, " + lado + "x" + lado + " pixeles, " + chunks + " chunks)"), true);
+                + " (" + bpp + " bloques por píxel, " + lado + "x" + lado + " píxeles, " + chunks + " chunks)"), true);
         return 1;
     }
 
@@ -130,25 +130,25 @@ public class MapaComando {
         int centroZ = d.z0 + radio;
 
         source.sendSuccess(() -> Component.literal("Mapa en " + centroX + " " + centroZ + ", radio " + radio
-                + ", " + d.bpp + " bloques por pixel, " + d.lado + "x" + d.lado
-                + " pixeles, " + d.revision + " actualizaciones"), false);
+                + ", " + d.bpp + " bloques por píxel, " + d.lado + "x" + d.lado
+                + " píxeles, " + d.revision + " actualizaciones"), false);
         return 1;
     }
 
     private static int cancelar(CommandSourceStack source) {
         if (!GeneradorMapa.cancelar()) {
-            source.sendFailure(Component.literal("No se esta generando ningun mapa"));
+            source.sendFailure(Component.literal("No se está generando ningún mapa"));
             return 0;
         }
 
-        source.sendSuccess(() -> Component.literal("Generacion del mapa cancelada"), true);
+        source.sendSuccess(() -> Component.literal("Generación del mapa cancelada"), true);
         return 1;
     }
 
     private static int borrar(CommandSourceStack source) {
         boolean habia = MapaServidor.borrar(source.getServer());
 
-        source.sendSuccess(() -> Component.literal(habia ? "Mapa borrado" : "No habia mapa"), true);
+        source.sendSuccess(() -> Component.literal(habia ? "Mapa borrado" : "No había mapa"), true);
         return habia ? 1 : 0;
     }
 
@@ -179,7 +179,7 @@ public class MapaComando {
 
     private static int quitarMarcador(CommandSourceStack source, String nombre) {
         if (!MapaServidor.quitarMarcador(source.getServer(), nombre.trim())) {
-            source.sendFailure(Component.literal("No hay ningun marcador con ese nombre"));
+            source.sendFailure(Component.literal("No hay ningún marcador con ese nombre"));
             return 0;
         }
 

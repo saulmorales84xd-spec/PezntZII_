@@ -57,12 +57,12 @@ public class CodigoCofrePacket {
 
             if (!cofre.tieneCodigo()) {
                 if (!cofre.ponerCodigo(codigo)) {
-                    mensaje(jugador, "El codigo deben ser 4 numeros", ChatFormatting.RED);
+                    mensaje(jugador, "El código debe tener 4 números", ChatFormatting.RED);
                     return;
                 }
 
                 cofre.setDuenio(jugador);
-                mensaje(jugador, "Codigo guardado", ChatFormatting.GREEN);
+                mensaje(jugador, "Código guardado", ChatFormatting.GREEN);
                 sonido(jugador, SoundEvents.IRON_DOOR_CLOSE, 1.2F);
 
                 if (ABRIR_AL_PONER_CODIGO) {
@@ -75,7 +75,7 @@ public class CodigoCofrePacket {
                 sonido(jugador, SoundEvents.IRON_DOOR_OPEN, 1.2F);
                 CofreCandado.abrirContenido(jugador, cofre);
             } else {
-                mensaje(jugador, "Codigo incorrecto", ChatFormatting.RED);
+                mensaje(jugador, "Código incorrecto", ChatFormatting.RED);
                 sonido(jugador, SoundEvents.IRON_DOOR_CLOSE, 0.7F);
             }
         });

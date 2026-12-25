@@ -15,11 +15,11 @@ import net.saullmc.pezntz.entity.custom.ZombieTanque;
 public class ZombieTanqueRender extends MobRenderer<ZombieTanque, ZombieTanqueModel<ZombieTanque>> {
 
     private static final ResourceLocation[] TEXTURES = new ResourceLocation[]{
-            new ResourceLocation(PezntZMod.MOD_ID, "textures/entity/zombietanque/zombie_tanque_blanco.png"),
-            new ResourceLocation(PezntZMod.MOD_ID, "textures/entity/zombietanque/zombie_tanque_azul.png"),
-            new ResourceLocation(PezntZMod.MOD_ID, "textures/entity/zombietanque/zombie_tanque_rosa.png"),
-            new ResourceLocation(PezntZMod.MOD_ID, "textures/entity/zombietanque/zombie_tanque_verde.png"),
-            new ResourceLocation(PezntZMod.MOD_ID, "textures/entity/zombietanque/zombie_tanque_amarillo.png")
+            new ResourceLocation(PezntZMod.MOD_ID, "textures/entity/zombietanque/zombie_tanque_militar.png"),
+            new ResourceLocation(PezntZMod.MOD_ID, "textures/entity/zombietanque/zombie_tanque_preso.png"),
+            new ResourceLocation(PezntZMod.MOD_ID, "textures/entity/zombietanque/zombie_tanque_obrero.png"),
+            new ResourceLocation(PezntZMod.MOD_ID, "textures/entity/zombietanque/zombie_tanque_antidisturbios.png"),
+            new ResourceLocation(PezntZMod.MOD_ID, "textures/entity/zombietanque/zombie_tanque_carnicero.png")
     };
 
     public static final ResourceLocation OJOS = OjosBrillantesLayer.textura("zombietanque/zombie_tanque_ojos.png");
@@ -33,7 +33,7 @@ public class ZombieTanqueRender extends MobRenderer<ZombieTanque, ZombieTanqueMo
     @Override
     public ResourceLocation getTextureLocation(ZombieTanque pEntity) {
         int variant = pEntity.getVariant();
-        if(variant < 0 || variant > 4) {
+        if (variant < 0 || variant >= TEXTURES.length) {
             variant = 0;
         }
         return TEXTURES[variant];

@@ -35,7 +35,7 @@ public class HealingScreen extends Screen {
     private String lastHoveredPart = null;
 
     public HealingScreen() {
-        super(Component.literal("Menu Medico"));
+        super(Component.literal("Menú Médico"));
     }
 
     @Override

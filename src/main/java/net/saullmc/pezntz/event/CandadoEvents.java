@@ -81,7 +81,7 @@ public class CandadoEvents {
         }
 
         jugador.displayClientMessage(
-                Component.literal("Candado puesto. Vuelve a hacer click para elegir el codigo")
+                Component.literal("Candado puesto. Vuelve a hacer click para elegir el código")
                         .withStyle(ChatFormatting.GREEN), true);
     }
 

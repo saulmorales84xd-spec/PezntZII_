@@ -1,16 +1,28 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    "MCM",
-    "M M",
-    "MMM"
+    "TRC",
+    "IPI",
+    "BIB"
   ],
   "key": {
-    "M": {
-      "item": "pezntz:chatarra_reforzada"
+    "T": {
+      "item": "pezntz:tuerca"
+    },
+    "R": {
+      "item": "pezntz:resorte"
     },
     "C": {
+      "item": "pezntz:clavos"
+    },
+    "I": {
       "item": "minecraft:gold_ingot"
+    },
+    "P": {
+      "item": "pezntz:peznsinita_brute"
+    },
+    "B": {
+      "item": "minecraft:gold_block"
     }
   },
   "result": {

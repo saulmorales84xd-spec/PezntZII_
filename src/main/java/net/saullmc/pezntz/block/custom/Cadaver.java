@@ -101,12 +101,12 @@ public class Cadaver extends BaseEntityBlock {
 
     public static void abrir(ServerPlayer player, CadaverEntity cadaver, BlockPos pos, int seccion) {
         if (SOLO_EL_DUENIO && !cadaver.esDuenio(player)) {
-            player.displayClientMessage(Component.literal("Este cadaver no es tuyo"), true);
+            player.displayClientMessage(Component.literal("Este cadáver no es tuyo"), true);
             return;
         }
 
         if (seccion == CadaverMenu.SECCION_MOCHILA && !cadaver.teniaMochila()) {
-            player.displayClientMessage(Component.literal("Este cadaver no llevaba mochila"), true);
+            player.displayClientMessage(Component.literal("Este cadáver no llevaba mochila"), true);
             return;
         }
 

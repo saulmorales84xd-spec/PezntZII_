@@ -5,6 +5,7 @@ import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.player.Player;
+import net.saullmc.pezntz.effect.ModEffects;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -21,8 +22,10 @@ public class Coagulante extends JeringaItem {
         List<MobEffect> aQuitar = new ArrayList<>();
 
         for (MobEffectInstance instancia : receptor.getActiveEffects()) {
-            if (instancia.getEffect().getCategory() == MobEffectCategory.HARMFUL) {
-                aQuitar.add(instancia.getEffect());
+            MobEffect efecto = instancia.getEffect();
+            if (efecto == ModEffects.RADIACION.get() || efecto == ModEffects.Infeccion.get()) continue;
+            if (efecto.getCategory() == MobEffectCategory.HARMFUL) {
+                aQuitar.add(efecto);
             }
         }
 
