@@ -1,5 +1,6 @@
 package net.saullmc.pezntz.block;
 
+import net.minecraft.core.Direction;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
@@ -53,6 +54,9 @@ public class ModBlocks {
             () -> new Block(BlockBehaviour.Properties.copy(Blocks.STONE)));
 
     public static final RegistryObject<Block> METEORITO_PEZNSINITA = registerBlock("meteorito_peznsinita",
+            () -> new Block(BlockBehaviour.Properties.copy(Blocks.STONE)));
+
+    public static final RegistryObject<Block> BLOQUE_PEZNSINITA_BRUTE = registerBlock("bloque_peznsinita_brute",
             () -> new Block(BlockBehaviour.Properties.copy(Blocks.STONE)));
 
     public static final RegistryObject<Block> BRICKS_1 = registerBlock("bricks_1",
@@ -258,6 +262,33 @@ public class ModBlocks {
 
     public static final RegistryObject<Block> COFRE_CANDADO = registerBlock("cofre_candado",
             () -> new CofreCandado(BlockBehaviour.Properties.copy(Blocks.CHEST).strength(-1.0F, 3600000.0F).noOcclusion()));
+
+    public static final RegistryObject<Block> MESA = registerBlock("mesa",
+            () -> new Mesa(BlockBehaviour.Properties.copy(Blocks.OAK_PLANKS).strength(-1f).noOcclusion()));
+
+    public static final RegistryObject<Block> SILLA = registerBlock("silla",
+            () -> new Mueble(BlockBehaviour.Properties.copy(Blocks.OAK_PLANKS).strength(-1f).noOcclusion(),
+                    Direction.SOUTH, Mueble.SILLA));
+
+    public static final RegistryObject<Block> HIDRANTE = registerBlock("hidrante",
+            () -> new Mueble(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK).strength(-1f).noOcclusion(),
+                    Direction.SOUTH, Mueble.HIDRANTE));
+
+    public static final RegistryObject<Block> BOTE_RECICLAJE = registerBlock("bote_reciclaje",
+            () -> new Mueble(BlockBehaviour.Properties.copy(Blocks.STONE).strength(-1f).noOcclusion(),
+                    Direction.SOUTH, Mueble.BOTE_RECICLAJE));
+
+    public static final RegistryObject<Block> MACETA_ARBUSTO = registerBlock("maceta_arbusto",
+            () -> new Mueble(BlockBehaviour.Properties.copy(Blocks.FLOWER_POT).strength(-1f).noOcclusion(),
+                    Direction.SOUTH, Mueble.MACETA_ARBUSTO));
+
+    public static final RegistryObject<Block> MACETA_TROPICAL = registerBlock("maceta_tropical",
+            () -> new Mueble(BlockBehaviour.Properties.copy(Blocks.FLOWER_POT).strength(-1f).noOcclusion(),
+                    Direction.SOUTH, Mueble.MACETA_TROPICAL));
+
+    public static final RegistryObject<Block> CARRITO_COMPRAS = registerBlock("carrito_compras",
+            () -> new Mueble(BlockBehaviour.Properties.copy(Blocks.IRON_BARS).strength(-1f).noOcclusion(),
+                    Direction.EAST, Mueble.CARRITO));
 
     private static <T extends Block> RegistryObject<T> registerBlockConItemPropio(
             String name, Supplier<T> block, Function<RegistryObject<T>, Supplier<Item>> item) {

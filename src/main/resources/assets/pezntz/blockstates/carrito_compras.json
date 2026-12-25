@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "pezntz:block/carrito_compras", "y": 270 },
+    "facing=east":  { "model": "pezntz:block/carrito_compras" },
+    "facing=south": { "model": "pezntz:block/carrito_compras", "y": 90 },
+    "facing=west":  { "model": "pezntz:block/carrito_compras", "y": 180 }
+  }
+}

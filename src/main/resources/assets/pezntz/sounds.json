@@ -84,15 +84,15 @@
     "subtitle": "subtitles.pezntz.rata_ambiente",
     "sounds": [
       {
-        "name": "pezntz:rata/ambiente1",
+        "name": "pezntz:rata_ambiente1",
         "stream": false
       },
       {
-        "name": "pezntz:rata/ambiente2",
+        "name": "pezntz:rata_ambiente2",
         "stream": false
       },
       {
-        "name": "pezntz:rata/ambiente3",
+        "name": "pezntz:rata_ambiente3",
         "stream": false
       }
     ]
@@ -102,15 +102,15 @@
     "subtitle": "subtitles.pezntz.rata_dolor",
     "sounds": [
       {
-        "name": "pezntz:rata/dolor1",
+        "name": "pezntz:rata_dolor1",
         "stream": false
       },
       {
-        "name": "pezntz:rata/dolor2",
+        "name": "pezntz:rata_dolor2",
         "stream": false
       },
       {
-        "name": "pezntz:rata/dolor3",
+        "name": "pezntz:rata_dolor3",
         "stream": false
       }
     ]
@@ -120,11 +120,11 @@
     "subtitle": "subtitles.pezntz.rata_muerte",
     "sounds": [
       {
-        "name": "pezntz:rata/muerte1",
+        "name": "pezntz:rata_muerte1",
         "stream": false
       },
       {
-        "name": "pezntz:rata/muerte2",
+        "name": "pezntz:rata_muerte2",
         "stream": false
       }
     ]
@@ -134,19 +134,19 @@
     "subtitle": "subtitles.pezntz.rata_pasos",
     "sounds": [
       {
-        "name": "pezntz:rata/pasos1",
+        "name": "pezntz:rata_pasos1",
         "stream": false
       },
       {
-        "name": "pezntz:rata/pasos2",
+        "name": "pezntz:rata_pasos2",
         "stream": false
       },
       {
-        "name": "pezntz:rata/pasos3",
+        "name": "pezntz:rata_pasos3",
         "stream": false
       },
       {
-        "name": "pezntz:rata/pasos4",
+        "name": "pezntz:rata_pasos4",
         "stream": false
       }
     ]
@@ -156,11 +156,11 @@
     "subtitle": "subtitles.pezntz.rata_ataque",
     "sounds": [
       {
-        "name": "pezntz:rata/ataque1",
+        "name": "pezntz:rata_ataque1",
         "stream": false
       },
       {
-        "name": "pezntz:rata/ataque2",
+        "name": "pezntz:rata_ataque2",
         "stream": false
       }
     ]
@@ -170,7 +170,7 @@
     "subtitle": "subtitles.pezntz.vehiculo_motor",
     "sounds": [
       {
-        "name": "pezntz:vehiculo/motor",
+        "name": "pezntz:vehiculo_motor",
         "stream": false,
         "attenuation_distance": 24
       }
@@ -181,7 +181,7 @@
     "subtitle": "subtitles.pezntz.vehiculo_arranque",
     "sounds": [
       {
-        "name": "pezntz:vehiculo/arranque",
+        "name": "pezntz:vehiculo_arranque",
         "stream": false,
         "attenuation_distance": 24
       }
@@ -192,7 +192,7 @@
     "subtitle": "subtitles.pezntz.vehiculo_apagado",
     "sounds": [
       {
-        "name": "pezntz:vehiculo/apagado",
+        "name": "pezntz:vehiculo_apagado",
         "stream": false,
         "attenuation_distance": 24
       }
@@ -203,7 +203,7 @@
     "subtitle": "subtitles.pezntz.bicicleta_cadena",
     "sounds": [
       {
-        "name": "pezntz:vehiculo/bicicleta",
+        "name": "pezntz:bicicleta_cadena",
         "stream": false
       }
     ]

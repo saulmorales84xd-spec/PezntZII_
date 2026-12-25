@@ -150,6 +150,13 @@ public class ModCreativeModTabs {
                         pOutput.accept(ModBlocks.CUERPO_4.get());
                         pOutput.accept(ModBlocks.CUERPO_5.get());
                         pOutput.accept(ModBlocks.CUERPO_6.get());
+                        pOutput.accept(ModBlocks.MESA.get());
+                        pOutput.accept(ModBlocks.SILLA.get());
+                        pOutput.accept(ModBlocks.HIDRANTE.get());
+                        pOutput.accept(ModBlocks.BOTE_RECICLAJE.get());
+                        pOutput.accept(ModBlocks.MACETA_ARBUSTO.get());
+                        pOutput.accept(ModBlocks.MACETA_TROPICAL.get());
+                        pOutput.accept(ModBlocks.CARRITO_COMPRAS.get());
                         pOutput.accept(ModBlocks.ARBUSTO_ESTIMULANTE.get());
 
                         pOutput.accept(ModBlocks.BLOQUE_AZUFRE_1.get());
@@ -162,6 +169,7 @@ public class ModCreativeModTabs {
                         pOutput.accept(ModBlocks.DEEPSLATE_TITANIUM.get());
                         pOutput.accept(ModBlocks.METEORITO.get());
                         pOutput.accept(ModBlocks.METEORITO_PEZNSINITA.get());
+                        pOutput.accept(ModBlocks.BLOQUE_PEZNSINITA_BRUTE.get());
 
                         pOutput.accept(ModBlocks.BRICKS_1.get());
                         pOutput.accept(ModBlocks.BRICKS_2.get());

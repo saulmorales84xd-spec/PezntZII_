@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "pezntz:block/bote_reciclaje", "y": 180 },
+    "facing=east":  { "model": "pezntz:block/bote_reciclaje", "y": 270 },
+    "facing=south": { "model": "pezntz:block/bote_reciclaje" },
+    "facing=west":  { "model": "pezntz:block/bote_reciclaje", "y": 90 }
+  }
+}

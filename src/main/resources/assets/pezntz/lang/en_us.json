@@ -123,6 +123,7 @@
   "block.pezntz.deepslate_titanium": "Mena de Titanio de Pizarra Profunda",
   "block.pezntz.meteorito": "Meteorito",
   "block.pezntz.meteorito_peznsinita": "Meteorito de Peznsinita",
+  "block.pezntz.bloque_peznsinita_brute": "Bloque de Peznsinita en bruto",
 
   "block.pezntz.bricks_1": "Ladrillos",
   "block.pezntz.bricks_2": "Ladrillos",
@@ -193,6 +194,13 @@
   "block.pezntz.cuerpo_6": "Cuerpo",
   "block.pezntz.cadaver": "Cadáver",
   "block.pezntz.cofre_candado": "Cofre con Candado",
+  "block.pezntz.mesa": "Mesa",
+  "block.pezntz.silla": "Silla",
+  "block.pezntz.hidrante": "Hidrante",
+  "block.pezntz.bote_reciclaje": "Bote de Reciclaje",
+  "block.pezntz.maceta_arbusto": "Maceta con Arbusto",
+  "block.pezntz.maceta_tropical": "Maceta con Planta Tropical",
+  "block.pezntz.carrito_compras": "Carrito de Compras",
 
 
   "entity.pezntz.zombie_hinchado": "Hinchado",

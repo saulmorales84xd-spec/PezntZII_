@@ -101,6 +101,10 @@ public abstract class VehiculoBase extends PathfinderMob {
         return this.getCombustibleMaximo() > 0.0F;
     }
 
+    public boolean usaLlave() {
+        return true;
+    }
+
     public float getVelocidadMaxima() {
         return 0.6F;
     }
@@ -218,7 +222,7 @@ public abstract class VehiculoBase extends PathfinderMob {
     }
 
     public boolean estaEncendido() {
-        return this.entityData.get(ENCENDIDO);
+        return !this.usaLlave() || this.entityData.get(ENCENDIDO);
     }
 
     public void setEncendido(boolean encendido) {
@@ -409,7 +413,7 @@ public abstract class VehiculoBase extends PathfinderMob {
             return InteractionResult.sidedSuccess(this.level().isClientSide());
         }
 
-        if (enMano.getItem() instanceof LlaveVehiculo) {
+        if (enMano.getItem() instanceof LlaveVehiculo && this.usaLlave()) {
             if (!this.level().isClientSide()) {
                 if (enMano.is(this.getLlave())) {
                     usarLlave(jugador, enMano);

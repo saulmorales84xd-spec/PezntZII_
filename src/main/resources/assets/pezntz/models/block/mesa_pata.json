@@ -1,0 +1,55 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "tablero": "pezntz:block/mesa_tablero",
+    "madera": "pezntz:block/mesa_madera",
+    "pata": "pezntz:block/mesa_pata",
+    "particle": "pezntz:block/mesa_tablero"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        0,
+        1
+      ],
+      "to": [
+        3,
+        14,
+        3
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pata"
+        },
+        "south": {
+          "texture": "#pata"
+        },
+        "east": {
+          "texture": "#pata"
+        },
+        "west": {
+          "texture": "#pata"
+        },
+        "up": {
+          "texture": "#pata",
+          "uv": [
+            6,
+            0,
+            8,
+            2
+          ]
+        },
+        "down": {
+          "texture": "#pata",
+          "uv": [
+            6,
+            14,
+            8,
+            16
+          ]
+        }
+      }
+    }
+  ]
+}

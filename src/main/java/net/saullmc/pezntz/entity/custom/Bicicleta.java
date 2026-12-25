@@ -34,6 +34,11 @@ public class Bicicleta extends VehiculoBase {
     }
 
     @Override
+    public boolean usaLlave() {
+        return false;
+    }
+
+    @Override
     public float getVelocidadMaxima() {
         return 0.42F;
     }

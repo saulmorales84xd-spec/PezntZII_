@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PPP",
+    "PPP",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "pezntz:peznsinita_brute"
+    }
+  },
+  "result": {
+    "item": "pezntz:bloque_peznsinita_brute"
+  }
+}

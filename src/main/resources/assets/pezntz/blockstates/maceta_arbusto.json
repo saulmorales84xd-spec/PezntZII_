@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "pezntz:block/maceta_arbusto", "y": 180 },
+    "facing=east":  { "model": "pezntz:block/maceta_arbusto", "y": 270 },
+    "facing=south": { "model": "pezntz:block/maceta_arbusto" },
+    "facing=west":  { "model": "pezntz:block/maceta_arbusto", "y": 90 }
+  }
+}
