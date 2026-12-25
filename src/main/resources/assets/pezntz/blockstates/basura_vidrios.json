@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "pezntz:block/basura_vidrios", "y": 180 },
+    "facing=east":  { "model": "pezntz:block/basura_vidrios", "y": 270 },
+    "facing=south": { "model": "pezntz:block/basura_vidrios" },
+    "facing=west":  { "model": "pezntz:block/basura_vidrios", "y": 90 }
+  }
+}

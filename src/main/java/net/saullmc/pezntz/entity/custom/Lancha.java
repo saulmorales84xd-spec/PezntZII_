@@ -13,13 +13,13 @@ import net.saullmc.pezntz.item.ModItems;
 public class Lancha extends VehiculoBase {
 
     private static final float[][] ASIENTOS = {
-            { 1.80F, 0.45F,  0.00F},
-            { 0.60F, 0.45F, -0.60F},
-            { 0.60F, 0.45F,  0.60F},
-            {-0.60F, 0.45F, -0.60F},
-            {-0.60F, 0.45F,  0.60F},
-            {-1.80F, 0.45F, -0.60F},
-            {-1.80F, 0.45F,  0.60F},
+            { 1.74F, -0.25F,  0.000F},
+            { 0.49F, -0.25F, -0.625F},
+            { 0.49F, -0.25F,  0.625F},
+            {-0.89F, -0.25F, -0.625F},
+            {-0.89F, -0.25F,  0.625F},
+            {-2.26F, -0.25F, -0.625F},
+            {-2.26F, -0.25F,  0.625F},
     };
 
     private static final double CALADO = 0.22D;

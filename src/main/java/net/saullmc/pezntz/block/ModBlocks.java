@@ -56,7 +56,7 @@ public class ModBlocks {
     public static final RegistryObject<Block> METEORITO_PEZNSINITA = registerBlock("meteorito_peznsinita",
             () -> new Block(BlockBehaviour.Properties.copy(Blocks.STONE)));
 
-    public static final RegistryObject<Block> BLOQUE_PEZNSINITA_BRUTE = registerBlock("bloque_peznsinita_brute",
+    public static final RegistryObject<Block> PEZNSINITA_BLOCK = registerBlock("peznsinita_block",
             () -> new Block(BlockBehaviour.Properties.copy(Blocks.STONE)));
 
     public static final RegistryObject<Block> BRICKS_1 = registerBlock("bricks_1",
@@ -289,6 +289,46 @@ public class ModBlocks {
     public static final RegistryObject<Block> CARRITO_COMPRAS = registerBlock("carrito_compras",
             () -> new Mueble(BlockBehaviour.Properties.copy(Blocks.IRON_BARS).strength(-1f).noOcclusion(),
                     Direction.EAST, Mueble.CARRITO));
+
+    public static final RegistryObject<Block> TABLONES_VENTANA = registerBlock("tablones_ventana",
+            () -> new Mueble(BlockBehaviour.Properties.copy(Blocks.OAK_PLANKS).strength(-1f).noOcclusion(),
+                    Direction.SOUTH, Mueble.TABLONES_VENTANA));
+
+    public static final RegistryObject<Block> TARIMA = registerBlock("tarima",
+            () -> new Mueble(BlockBehaviour.Properties.copy(Blocks.OAK_PLANKS).strength(-1f).noOcclusion(),
+                    Direction.SOUTH, Mueble.TARIMA));
+
+    public static final RegistryObject<Block> LLANTAS = registerBlock("llantas",
+            () -> new Mueble(BlockBehaviour.Properties.copy(Blocks.BLACK_WOOL).strength(-1f).noOcclusion(),
+                    Direction.SOUTH, Mueble.LLANTAS));
+
+    public static final RegistryObject<Block> MACETA_CACTUS = registerBlock("maceta_cactus",
+            () -> new Mueble(BlockBehaviour.Properties.copy(Blocks.FLOWER_POT).strength(-1f).noOcclusion(),
+                    Direction.SOUTH, Mueble.MACETA_CACTUS));
+
+    public static final RegistryObject<Block> MACETA_SECA = registerBlock("maceta_seca",
+            () -> new Mueble(BlockBehaviour.Properties.copy(Blocks.FLOWER_POT).strength(-1f).noOcclusion(),
+                    Direction.SOUTH, Mueble.MACETA_SECA));
+
+    public static final RegistryObject<Block> BASURA_LATAS = registerBlock("basura_latas",
+            () -> new Mueble(BlockBehaviour.Properties.copy(Blocks.CHAIN).strength(-1f).noOcclusion().noCollission(),
+                    Direction.SOUTH, Mueble.BASURA));
+
+    public static final RegistryObject<Block> BASURA_PAPELES = registerBlock("basura_papeles",
+            () -> new Mueble(BlockBehaviour.Properties.copy(Blocks.WHITE_CARPET).strength(-1f).noOcclusion().noCollission(),
+                    Direction.SOUTH, Mueble.BASURA));
+
+    public static final RegistryObject<Block> BASURA_BOLSA = registerBlock("basura_bolsa",
+            () -> new Mueble(BlockBehaviour.Properties.copy(Blocks.BLACK_WOOL).strength(-1f).noOcclusion().noCollission(),
+                    Direction.SOUTH, Mueble.BOLSA_BASURA));
+
+    public static final RegistryObject<Block> BASURA_VIDRIOS = registerBlock("basura_vidrios",
+            () -> new Mueble(BlockBehaviour.Properties.copy(Blocks.GLASS).strength(-1f).noOcclusion().noCollission(),
+                    Direction.SOUTH, Mueble.BASURA));
+
+    public static final RegistryObject<Block> BASURA_ESCOMBRO = registerBlock("basura_escombro",
+            () -> new Mueble(BlockBehaviour.Properties.copy(Blocks.GRAVEL).strength(-1f).noOcclusion().noCollission(),
+                    Direction.SOUTH, Mueble.BASURA));
 
     private static <T extends Block> RegistryObject<T> registerBlockConItemPropio(
             String name, Supplier<T> block, Function<RegistryObject<T>, Supplier<Item>> item) {

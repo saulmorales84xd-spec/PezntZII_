@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "pezntz:block/tarima", "y": 180 },
+    "facing=east":  { "model": "pezntz:block/tarima", "y": 270 },
+    "facing=south": { "model": "pezntz:block/tarima" },
+    "facing=west":  { "model": "pezntz:block/tarima", "y": 90 }
+  }
+}

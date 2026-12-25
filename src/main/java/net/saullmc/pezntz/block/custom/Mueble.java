@@ -34,6 +34,20 @@ public class Mueble extends HorizontalDirectionalBlock {
 
     public static final VoxelShape CARRITO = Block.box(0, 0, 0, 16, 16, 15.5);
 
+    public static final VoxelShape TABLONES_VENTANA = Block.box(0, 0, 0, 16, 16, 2);
+
+    public static final VoxelShape TARIMA = Block.box(0, 0, 0, 16, 3.5, 16);
+
+    public static final VoxelShape LLANTAS = Block.box(1, 0, 1, 15, 9, 15);
+
+    public static final VoxelShape MACETA_CACTUS = Block.box(4.5, 0, 4.5, 11.5, 16, 11.5);
+
+    public static final VoxelShape MACETA_SECA = Block.box(4, 0, 4, 12, 16, 12);
+
+    public static final VoxelShape BASURA = Block.box(1, 0, 1, 15, 2, 15);
+
+    public static final VoxelShape BOLSA_BASURA = Block.box(3, 0, 3.5, 13, 11, 12.5);
+
     private final Map<Direction, VoxelShape> formas = new EnumMap<>(Direction.class);
 
     public Mueble(Properties propiedades, Direction frenteModelo, VoxelShape forma) {

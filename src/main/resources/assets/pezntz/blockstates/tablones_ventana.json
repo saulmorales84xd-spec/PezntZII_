@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "pezntz:block/tablones_ventana", "y": 180 },
+    "facing=east":  { "model": "pezntz:block/tablones_ventana", "y": 270 },
+    "facing=south": { "model": "pezntz:block/tablones_ventana" },
+    "facing=west":  { "model": "pezntz:block/tablones_ventana", "y": 90 }
+  }
+}

@@ -105,6 +105,8 @@ public abstract class VehiculoBase extends PathfinderMob {
         return true;
     }
 
+    public static final boolean NECESITA_LLAVE_PARA_MANEJAR = true;
+
     public float getVelocidadMaxima() {
         return 0.6F;
     }
@@ -165,6 +167,8 @@ public abstract class VehiculoBase extends PathfinderMob {
 
     private int ticksApagado = 0;
 
+    private boolean motorSonando = false;
+
     public boolean estaArdiendo() {
         return this.entityData.get(ARDIENDO);
     }
@@ -221,12 +225,16 @@ public abstract class VehiculoBase extends PathfinderMob {
         return !this.usaCombustible() || this.combustibleInfinito() || this.getCombustible() > 0.0F;
     }
 
-    public boolean estaEncendido() {
-        return !this.usaLlave() || this.entityData.get(ENCENDIDO);
+    public boolean estaDesbloqueado() {
+        return !NECESITA_LLAVE_PARA_MANEJAR || !this.usaLlave() || this.entityData.get(ENCENDIDO);
     }
 
-    public void setEncendido(boolean encendido) {
-        this.entityData.set(ENCENDIDO, encendido);
+    public void setDesbloqueado(boolean desbloqueado) {
+        this.entityData.set(ENCENDIDO, desbloqueado);
+    }
+
+    public boolean estaEncendido() {
+        return this.estaDesbloqueado() && this.isAlive() && this.getControllingPassenger() != null;
     }
 
     public float getGiroRueda() {
@@ -237,7 +245,7 @@ public abstract class VehiculoBase extends PathfinderMob {
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
         tag.putFloat("Combustible", this.getCombustible());
-        tag.putBoolean("Encendido", this.estaEncendido());
+        tag.putBoolean("Encendido", this.entityData.get(ENCENDIDO));
         tag.putInt("TicksExplotando", this.ticksExplotando);
         tag.putBoolean("Exploto", this.exploto);
         tag.putBoolean("Ardiendo", this.estaArdiendo());
@@ -249,7 +257,7 @@ public abstract class VehiculoBase extends PathfinderMob {
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
         this.setCombustible(tag.contains("Combustible") ? tag.getFloat("Combustible") : this.getCombustibleMaximo());
-        this.setEncendido(tag.getBoolean("Encendido"));
+        this.setDesbloqueado(tag.getBoolean("Encendido"));
         this.ticksExplotando = tag.getInt("TicksExplotando");
         this.exploto = tag.getBoolean("Exploto");
         this.setArdiendo(tag.getBoolean("Ardiendo"));
@@ -367,7 +375,7 @@ public abstract class VehiculoBase extends PathfinderMob {
 
         if (!LlaveVehiculo.estaEmparejada(llave)) {
             LlaveVehiculo.emparejar(llave, mio);
-            this.setEncendido(true);
+            this.setDesbloqueado(true);
 
             jugador.displayClientMessage(
                     Component.literal("Llave emparejada con este vehículo").withStyle(ChatFormatting.GOLD), true);
@@ -376,30 +384,23 @@ public abstract class VehiculoBase extends PathfinderMob {
             return;
         }
 
-        if (!LlaveVehiculo.sirvePara(llave, mio)) {
-            jugador.displayClientMessage(
-                    Component.literal("Esta llave no es de este vehículo").withStyle(ChatFormatting.RED), true);
-            this.level().playSound(null, this.blockPosition(),
-                    SoundEvents.IRON_DOOR_CLOSE, SoundSource.NEUTRAL, 0.5F, 0.8F);
-            return;
-        }
-
-        boolean encender = !this.estaEncendido();
-        this.setEncendido(encender);
-
         jugador.displayClientMessage(
-                Component.literal(encender ? "Motor encendido" : "Motor apagado")
-                        .withStyle(encender ? ChatFormatting.GREEN : ChatFormatting.GRAY), true);
+                Component.literal("Esta llave no es de este vehículo").withStyle(ChatFormatting.RED), true);
+        this.level().playSound(null, this.blockPosition(),
+                SoundEvents.IRON_DOOR_CLOSE, SoundSource.NEUTRAL, 0.5F, 0.8F);
+    }
 
-        if (this.usaCombustible()) {
-            this.level().playSound(null, this.blockPosition(),
-                    encender ? ModSounds.VEHICULO_ARRANQUE.get() : ModSounds.VEHICULO_APAGADO.get(),
-                    SoundSource.NEUTRAL, 1.0F, 1.0F);
-        } else {
-            this.level().playSound(null, this.blockPosition(),
-                    encender ? SoundEvents.DISPENSER_LAUNCH : SoundEvents.DISPENSER_FAIL,
-                    SoundSource.NEUTRAL, 0.8F, encender ? 1.2F : 0.9F);
-        }
+    private void sonidosDeMotor() {
+        if (!this.usaCombustible()) return;
+
+        boolean funcionando = this.estaEncendido() && this.tieneCombustible();
+        if (funcionando == this.motorSonando) return;
+        this.motorSonando = funcionando;
+
+        if (!this.isAlive()) return;
+        this.level().playSound(null, this.getX(), this.getY(), this.getZ(),
+                funcionando ? ModSounds.VEHICULO_ARRANQUE.get() : ModSounds.VEHICULO_APAGADO.get(),
+                SoundSource.NEUTRAL, 1.0F, 1.0F);
     }
 
     @Override
@@ -414,15 +415,24 @@ public abstract class VehiculoBase extends PathfinderMob {
         }
 
         if (enMano.getItem() instanceof LlaveVehiculo && this.usaLlave()) {
-            if (!this.level().isClientSide()) {
-                if (enMano.is(this.getLlave())) {
-                    usarLlave(jugador, enMano);
-                } else {
+            if (!enMano.is(this.getLlave())) {
+                if (!this.level().isClientSide()) {
                     jugador.displayClientMessage(
                             Component.literal("Esa no es la llave de este vehículo").withStyle(ChatFormatting.RED), true);
                 }
+                return InteractionResult.sidedSuccess(this.level().isClientSide());
             }
-            return InteractionResult.sidedSuccess(this.level().isClientSide());
+
+            if (!LlaveVehiculo.sirvePara(enMano, this.getUUID())) {
+                if (!this.level().isClientSide()) {
+                    usarLlave(jugador, enMano);
+                }
+                return InteractionResult.sidedSuccess(this.level().isClientSide());
+            }
+
+            if (!this.level().isClientSide()) {
+                this.setDesbloqueado(true);
+            }
         }
 
         if (jugador.isShiftKeyDown() && enMano.getItem() instanceof BidonGasolina
@@ -492,6 +502,8 @@ public abstract class VehiculoBase extends PathfinderMob {
 
         this.ultimaX = this.getX();
         this.ultimaZ = this.getZ();
+
+        this.sonidosDeMotor();
     }
 
     protected double calcularMovimientoVertical() {

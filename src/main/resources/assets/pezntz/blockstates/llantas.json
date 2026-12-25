@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "pezntz:block/llantas", "y": 180 },
+    "facing=east":  { "model": "pezntz:block/llantas", "y": 270 },
+    "facing=south": { "model": "pezntz:block/llantas" },
+    "facing=west":  { "model": "pezntz:block/llantas", "y": 90 }
+  }
+}

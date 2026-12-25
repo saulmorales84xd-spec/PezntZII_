@@ -13,7 +13,7 @@ public class Motocicleta extends VehiculoBase {
     public static final float MAX_COMBUSTIBLE = 2000.0F;
 
     private static final float[][] ASIENTOS = {
-            {-0.2F, 0.55F},
+            {-0.55F, 0.35F, 0.03F},
     };
 
     public Motocicleta(EntityType<? extends PathfinderMob> tipo, Level nivel) {

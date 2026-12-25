@@ -157,6 +157,16 @@ public class ModCreativeModTabs {
                         pOutput.accept(ModBlocks.MACETA_ARBUSTO.get());
                         pOutput.accept(ModBlocks.MACETA_TROPICAL.get());
                         pOutput.accept(ModBlocks.CARRITO_COMPRAS.get());
+                        pOutput.accept(ModBlocks.TABLONES_VENTANA.get());
+                        pOutput.accept(ModBlocks.TARIMA.get());
+                        pOutput.accept(ModBlocks.LLANTAS.get());
+                        pOutput.accept(ModBlocks.MACETA_CACTUS.get());
+                        pOutput.accept(ModBlocks.MACETA_SECA.get());
+                        pOutput.accept(ModBlocks.BASURA_LATAS.get());
+                        pOutput.accept(ModBlocks.BASURA_PAPELES.get());
+                        pOutput.accept(ModBlocks.BASURA_BOLSA.get());
+                        pOutput.accept(ModBlocks.BASURA_VIDRIOS.get());
+                        pOutput.accept(ModBlocks.BASURA_ESCOMBRO.get());
                         pOutput.accept(ModBlocks.ARBUSTO_ESTIMULANTE.get());
 
                         pOutput.accept(ModBlocks.BLOQUE_AZUFRE_1.get());
@@ -169,7 +179,7 @@ public class ModCreativeModTabs {
                         pOutput.accept(ModBlocks.DEEPSLATE_TITANIUM.get());
                         pOutput.accept(ModBlocks.METEORITO.get());
                         pOutput.accept(ModBlocks.METEORITO_PEZNSINITA.get());
-                        pOutput.accept(ModBlocks.BLOQUE_PEZNSINITA_BRUTE.get());
+                        pOutput.accept(ModBlocks.PEZNSINITA_BLOCK.get());
 
                         pOutput.accept(ModBlocks.BRICKS_1.get());
                         pOutput.accept(ModBlocks.BRICKS_2.get());
